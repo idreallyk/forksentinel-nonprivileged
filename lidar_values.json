@@ -1,0 +1,56 @@
+{
+  "lidar": "/World/forklift_b_ROS/body/sensors/front_2d_lidar/RPLidar_S2E",
+  "frames": [
+    {
+      "step": 8
+    },
+    {
+      "step": 16,
+      "flat": {
+        "beams": 3200,
+        "no_return_pct": 16.06,
+        "valid_beams": 2686,
+        "valid_min_m": 0.911,
+        "valid_max_m": 29.998,
+        "beyond_1m": 2502,
+        "beyond_5m": 2266
+      }
+    },
+    {
+      "step": 24,
+      "flat": {
+        "beams": 3200,
+        "no_return_pct": 16.38,
+        "valid_beams": 2676,
+        "valid_min_m": 0.913,
+        "valid_max_m": 29.999,
+        "beyond_1m": 2494,
+        "beyond_5m": 2261
+      }
+    },
+    {
+      "step": 32,
+      "flat": {
+        "beams": 3200,
+        "no_return_pct": 15.91,
+        "valid_beams": 2691,
+        "valid_min_m": 0.909,
+        "valid_max_m": 29.994,
+        "beyond_1m": 2508,
+        "beyond_5m": 2275
+      }
+    },
+    {
+      "step": 40,
+      "flat": {
+        "beams": 3200,
+        "no_return_pct": 16.12,
+        "valid_beams": 2684,
+        "valid_min_m": 0.913,
+        "valid_max_m": 29.992,
+        "beyond_1m": 2501,
+        "beyond_5m": 2269
+      }
+    }
+  ]
+}

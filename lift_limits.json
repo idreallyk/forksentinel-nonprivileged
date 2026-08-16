@@ -1,0 +1,11 @@
+{
+  "forklift_prim_valid": true,
+  "joints": [
+    {
+      "path": "/World/forklift_b_ROS/lift_joint",
+      "axis": "Z",
+      "lower": -0.14999999105930328,
+      "upper": 4.0
+    }
+  ]
+}

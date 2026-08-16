@@ -1,0 +1,2946 @@
+{
+ "task": {
+  "instruction_zh": "把A排货架地面层4号货位上的纸箱托盘运到B排货架地面层4号货位上",
+  "instruction_en": "Move the pallet loaded with a cardboard box from ground slot 4 of rack row A to ground slot 4 of rack row B.",
+  "source_slot": {
+   "rack_row": "A",
+   "row_index": 3,
+   "level": "ground",
+   "slot": 4,
+   "world_xy": [
+    -8.862,
+    15.628
+   ]
+  },
+  "target_slot": {
+   "rack_row": "B",
+   "level": "ground",
+   "slot": 4,
+   "world_xy": [
+    6.008,
+    15.628
+   ]
+  },
+  "cargo": {
+   "pallet_variant": 0,
+   "pallet_url": "pallet.usd",
+   "box_variant": 0,
+   "box_url": "SM_CardBoxA_01.usd"
+  }
+ },
+ "status": "success",
+ "scene": "C:\\Users\\70650\\Desktop\\Forklift_DATACOLLECTION\\full_warehouse.usd",
+ "fps": 15,
+ "physics_hz": 60,
+ "depth_format": "uint16 PNG, millimeters, 0=invalid",
+ "cameras": {
+  "ego": {
+   "prim": "/World/forklift_b_ROS/lift/ego_cam",
+   "type": "first_person_rgbd",
+   "mount": "forklift lift link (随货叉升降的驾驶舱视角)",
+   "resolution": [
+    848,
+    480
+   ],
+   "cameraProjection": [
+    1.3361965938967573,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2.360613982550938,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5.000025074631552e-06,
+    -1.0,
+    0.0,
+    0.0,
+    0.05000025074631552,
+    0.0
+   ],
+   "cameraViewTransform_last": [
+    -0.0076755220904071945,
+    0.6157795023495376,
+    -0.787881140050195,
+    0.0,
+    -0.9999705427449783,
+    -0.004727922360923329,
+    0.006046519036786812,
+    0.0,
+    -1.7183763734479776e-06,
+    0.7879043414249629,
+    0.615797652448223,
+    0.0,
+    15.702589184681942,
+    -2.933849912349296,
+    1.8085579553344155,
+    1.0
+   ]
+  },
+  "follow": {
+   "prim": "/World/follow_cam",
+   "type": "follow_rgb_video",
+   "resolution": [
+    848,
+    480
+   ],
+   "cameraProjection": [
+    1.7179671468185143,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    3.0350752927127083,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5.000250012500625e-05,
+    -1.0,
+    0.0,
+    0.0,
+    0.5000250012500626,
+    0.0
+   ],
+   "cameraViewTransform_last": [
+    0.9999999999720974,
+    -5.3757604315781165e-06,
+    5.187137817002918e-06,
+    -0.0,
+    7.470287742010418e-06,
+    0.7196189246033393,
+    -0.6943692125209241,
+    0.0,
+    6.491448749520144e-17,
+    0.6943692125402987,
+    0.7196189246234186,
+    -0.0,
+    -2.451951267984345,
+    -11.981026092729643,
+    2.2501571290399607,
+    1.0
+   ]
+  }
+ },
+ "seed": 2295,
+ "rgb_format": "jpg quality=92",
+ "calibration": {
+  "drive_sign": -1.0,
+  "steer_sign": 1.0
+ },
+ "num_frames": 2499,
+ "frames_file": "frames.jsonl",
+ "nonprivileged_pose": {
+  "enabled": true,
+  "updates": 486,
+  "refines_skipped_stationary": 1177,
+  "update_min_d_m": 0.1,
+  "update_min_a_rad": 0.05,
+  "final_position_error_m": 0.1194,
+  "final_heading_error_deg": 3.552,
+  "nav_skills": [
+   "align_to_pose",
+   "nav_to_pose",
+   "reverse_distance",
+   "reverse_line_to",
+   "turn_to_heading"
+  ]
+ },
+ "lidar_recording": {
+  "scans": 2486,
+  "beams": 3200,
+  "no_return_pct": 31.41,
+  "valid_pct": 68.59,
+  "beyond_1m_pct": 57.4,
+  "max_range_m": 30.0,
+  "scan_varies_across_frames": true,
+  "geometry": {
+   "annotator": "IsaacComputeRTXLidarFlatScan",
+   "lidar_prim": "/World/forklift_b_ROS/body/sensors/front_2d_lidar/RPLidar_S2E",
+   "azimuth_range_rad": [
+    -180.0,
+    179.8874969482422
+   ],
+   "depth_range_m": [
+    0.05000000074505806,
+    30.0
+   ],
+   "horizontal_fov_deg": 360.0,
+   "horizontal_resolution_deg": 0.11249999701976776,
+   "num_cols": 3200,
+   "num_rows": 1,
+   "rotation_rate_hz": 10.0
+  }
+ },
+ "depth_pose_head": {
+  "checkpoint_metrics": {
+   "e_lat_rmse_mm": 1.5372,
+   "e_lat_p95_mm": 3.1835,
+   "e_yaw_rmse_deg": 0.0682,
+   "e_yaw_p95_deg": 0.1385,
+   "e_long_rmse_mm": 6.2439,
+   "e_long_p95_mm": 15.5604,
+   "frames": 9718.0,
+   "step": 30000.0
+  },
+  "calls": 454,
+  "resolution_hw": [
+   160,
+   288
+  ],
+  "targets": [
+   "e_lat_m",
+   "e_yaw_rad",
+   "e_long_m"
+  ]
+ },
+ "depth_docking": {
+  "commands": 335,
+  "prediction_misses": 0,
+  "e_long_out_of_training_support": 0,
+  "lowered_at": {
+   "e_long_m": -0.5471,
+   "e_lat_mm": 13.941,
+   "e_yaw_deg": 1.6122,
+   "target_height_m": -0.141,
+   "measured_height_m": -0.1418
+  },
+  "retries": [
+   {
+    "at_e_long_m": -0.5464,
+    "at_e_lat_mm": 27.424,
+    "at_e_yaw_deg": 1.195,
+    "backed_off_to_e_long_m": -1.0964
+   },
+   {
+    "at_e_long_m": -0.5456,
+    "at_e_lat_mm": 15.102,
+    "at_e_yaw_deg": 1.5983,
+    "backed_off_to_e_long_m": -1.0956
+   },
+   {
+    "at_e_long_m": -0.5463,
+    "at_e_lat_mm": 14.134,
+    "at_e_yaw_deg": 1.6309,
+    "backed_off_to_e_long_m": -1.0963
+   }
+  ],
+  "retry_count": 3,
+  "align_commands": 252,
+  "insert_commands": 83,
+  "final_e_lat_mm": 11.4,
+  "final_e_yaw_deg": 0.8982,
+  "final_e_long_mm": 219.766,
+  "max_abs_e_lat_mm": 40.795,
+  "steer_saturated_frac": 0.0,
+  "insert_entry_e_lat_mm": 12.08,
+  "insert_entry_e_yaw_deg": 1.6222
+ },
+ "place_pose_head": {
+  "checkpoint_metrics": {
+   "e_lat_rmse_mm": 3.4152,
+   "e_lat_p95_mm": 5.5603,
+   "e_yaw_rmse_deg": 0.1382,
+   "e_yaw_p95_deg": 0.1442,
+   "e_long_rmse_mm": 8.8603,
+   "e_long_p95_mm": 14.3057,
+   "frames": 10003.0,
+   "step": 22500.0
+  },
+  "calls": 100,
+  "resolution_hw": [
+   160,
+   288
+  ],
+  "targets": [
+   "e_lat_m",
+   "e_yaw_rad",
+   "e_long_m"
+  ]
+ },
+ "place_docking": {
+  "commands": 99,
+  "prediction_misses": 0,
+  "e_long_out_of_training_support": 0,
+  "final_e_lat_mm": -5.282,
+  "final_e_yaw_deg": -0.8304,
+  "final_e_long_mm": 167.088,
+  "max_abs_e_lat_mm": 17.042,
+  "steer_saturated_frac": 0.0
+ },
+ "advisory_gate_events": [],
+ "atomic_skills": {
+  "schema_version": "forksentinel_atomic_skills_v1",
+  "fail_closed": true,
+  "halted": false,
+  "registered_skills": [
+   "acquire_cargo",
+   "align_to_pose",
+   "dock_linear",
+   "nav_to_pose",
+   "release_cargo",
+   "reverse_distance",
+   "reverse_line_to",
+   "set_fork_height",
+   "settle",
+   "turn_to_heading",
+   "verify_cargo",
+   "verify_delivery"
+  ],
+  "active": {
+   "schema_version": "forksentinel_atomic_skills_v1",
+   "active_skill": null,
+   "active_skill_id": null,
+   "active_skill_sequence": null,
+   "active_skill_step": null,
+   "active_skill_elapsed_s": null,
+   "active_skill_progress": null,
+   "active_skill_progress_details": {},
+   "active_skill_goal_pose": null,
+   "active_skill_assist_used": false,
+   "active_skill_min_clearance_m": null,
+   "active_skill_max_tilt_deg": null
+  },
+  "failure_skill_id": null,
+  "trace": [
+   {
+    "schema_version": "forksentinel_atomic_skills_v1",
+    "skill_id": "001:nav_to_pose",
+    "sequence": 1,
+    "name": "nav_to_pose",
+    "status": "success",
+    "reason": "goal pose reached and stop hold completed",
+    "failure_kind": null,
+    "spec": {
+     "name": "nav_to_pose",
+     "goal_pose": {
+      "x": -6.054016904441411,
+      "y": 13.859233253665396,
+      "heading": 1.5707963267948966
+     },
+     "timeout_s": 160.0,
+     "max_steps": 9600,
+     "params": {
+      "allow_reverse": false,
+      "loaded": false,
+      "speed": 0.6,
+      "planner_goal_tolerance_m": 0.3,
+      "planner_heading_tolerance_rad": 0.10471975511965978,
+      "tracker_position_tolerance_m": 0.3,
+      "tracker_heading_tolerance_rad": 0.10471975511965978,
+      "terminal_handoff_m": 6.0,
+      "terminal_line_k_lat": 2.5,
+      "terminal_line_k_hdg": 4.3,
+      "terminal_line_axis": "y",
+      "terminal_line_value": -6.054016904441411,
+      "terminal_line_direction": 1.5707963267948966,
+      "terminal_line_stop": 13.817233253665396,
+      "terminal_line_speed": 0.35,
+      "terminal_line_timeout_s": 60.0,
+      "lookahead": 0.8,
+      "wheelbase_gain": 1.2,
+      "planning_clearance_m": 0.15,
+      "max_expansions": 180000
+     },
+     "position_tolerance_m": null,
+     "heading_tolerance_rad": null,
+     "enforce_goal": false,
+     "allow_assist": false,
+     "require_cargo_before": false,
+     "require_cargo_after": false,
+     "tags": {}
+    },
+    "start_time_s": 0.0,
+    "end_time_s": 34.499999999999325,
+    "duration_s": 34.499999999999325,
+    "wall_duration_s": 275.65600000001723,
+    "start_step": 0,
+    "end_step": 2070,
+    "steps": 2070,
+    "start_pose": {
+     "x": -4.1896233558654785,
+     "y": 2.9959771633148193,
+     "yaw": -0.002119590052318099,
+     "heading": 3.1394730635374746
+    },
+    "end_pose": {
+     "x": -6.04730749130249,
+     "y": 13.918228149414062,
+     "yaw": -1.57785858122838,
+     "heading": 1.563734072361413
+    },
+    "goal_pose": {
+     "x": -6.054016904441411,
+     "y": 13.859233253665396,
+     "heading": 1.5707963267948966
+    },
+    "goal_position_error_m": 0.05937519641285209,
+    "goal_heading_error_rad": 0.007062254433483517,
+    "cargo_before": {
+     "attached": false,
+     "pallet": {
+      "position": [
+       -8.862417221069336,
+       15.628232955932617,
+       0.004999995231628418
+      ],
+      "quaternion_wxyz": [
+       0.7071068286895752,
+       0.0,
+       1.1292697462902956e-13,
+       0.7071067094802856
+      ],
+      "yaw": 1.5707961239789638
+     },
+     "box": {
+      "position": [
+       -8.862417221069336,
+       15.628232955932617,
+       0.14950567483901978
+      ],
+      "quaternion_wxyz": [
+       0.7071068286895752,
+       0.0,
+       0.0,
+       0.7071067094802856
+      ],
+      "yaw": 1.5707961239789638
+     }
+    },
+    "cargo_after": {
+     "attached": false,
+     "pallet": {
+      "position": [
+       -8.862417221069336,
+       15.628232955932617,
+       0.004999995231628418
+      ],
+      "quaternion_wxyz": [
+       0.7071068286895752,
+       0.0,
+       1.1292697462902956e-13,
+       0.7071067094802856
+      ],
+      "yaw": 1.5707961239789638
+     },
+     "box": {
+      "position": [
+       -8.862417221069336,
+       15.628232955932617,
+       0.14950567483901978
+      ],
+      "quaternion_wxyz": [
+       0.7071068286895752,
+       0.0,
+       0.0,
+       0.7071067094802856
+      ],
+      "yaw": 1.5707961239789638
+     }
+    },
+    "cargo_attached_before": false,
+    "cargo_attached_after": false,
+    "assist_used": false,
+    "assist_reasons": [],
+    "stop_command_sent": false,
+    "path": "<397 points, dropped>",
+    "path_points": 397,
+    "path_length_m": 13.133152681188704,
+    "planned_path": "<19 points, dropped>",
+    "planned_path_points": 19,
+    "planned_path_length_m": 6.293994330536396,
+    "gear_changes": 0,
+    "min_clearance_m": 0.7292893338022742,
+    "max_tilt_deg": 0.05874821395954709,
+    "details": {
+     "planner_expansions": 24,
+     "planned_path_length_m": 6.293994330536396,
+     "planned_gear_changes": 0,
+     "planning_clearance_m": 0.15,
+     "cusp_stop_commands": 0,
+     "tracker_passed_goal": false,
+     "mesh_path": "C:\\Users\\70650\\Desktop\\Forklift——20260810\\Forklift_ANOMALY\\mesh_occupancy.npz",
+     "last_progress": "control",
+     "last_progress_details": {
+      "allow_reverse": false,
+      "loaded": false,
+      "path_points": 19,
+      "expansions": 24,
+      "gear_changes": 0,
+      "tracker_index": 18,
+      "tracker_segment": 0,
+      "tracker_gear": 1,
+      "axis": "y"
+     }
+    }
+   },
+   {
+    "schema_version": "forksentinel_atomic_skills_v1",
+    "skill_id": "002:align_to_pose",
+    "sequence": 2,
+    "name": "align_to_pose",
+    "status": "success",
+    "reason": "aligned to docking pose",
+    "failure_kind": null,
+    "spec": {
+     "name": "align_to_pose",
+     "goal_pose": {
+      "x": -6.016416904441411,
+      "y": 15.628233253665396,
+      "heading": -3.141592653589793
+     },
+     "timeout_s": 90.0,
+     "max_steps": 5400,
+     "params": {
+      "turn_velocity": 0.4,
+      "snap_frames": 90,
+      "turn_overshoot_rad": 0.09878563566287905,
+      "heading_trim_tolerance_rad": 0.03490658503988659
+     },
+     "position_tolerance_m": null,
+     "heading_tolerance_rad": null,
+     "enforce_goal": false,
+     "allow_assist": false,
+     "require_cargo_before": false,
+     "require_cargo_after": false,
+     "tags": {}
+    },
+    "start_time_s": 34.499999999999325,
+    "end_time_s": 41.39999999999893,
+    "duration_s": 6.899999999999608,
+    "wall_duration_s": 60.95299999997951,
+    "start_step": 2070,
+    "end_step": 2484,
+    "steps": 414,
+    "start_pose": {
+     "x": -6.04730749130249,
+     "y": 13.918228149414062,
+     "yaw": -1.57785858122838,
+     "heading": 1.563734072361413
+    },
+    "end_pose": {
+     "x": -6.014122486114502,
+     "y": 15.700577735900879,
+     "yaw": 0.015472176346536859,
+     "heading": -3.1261204772432567
+    },
+    "goal_pose": {
+     "x": -6.016416904441411,
+     "y": 15.628233253665396,
+     "heading": -3.141592653589793
+    },
+    "goal_position_error_m": 0.07238085703678114,
+    "goal_heading_error_rad": 0.015472176346536415,
+    "cargo_before": {
+     "attached": false,
+     "pallet": {
+      "position": [
+       -8.862417221069336,
+       15.628232955932617,
+       0.004999995231628418
+      ],
+      "quaternion_wxyz": [
+       0.7071068286895752,
+       0.0,
+       1.1292697462902956e-13,
+       0.7071067094802856
+      ],
+      "yaw": 1.5707961239789638
+     },
+     "box": {
+      "position": [
+       -8.862417221069336,
+       15.628232955932617,
+       0.14950567483901978
+      ],
+      "quaternion_wxyz": [
+       0.7071068286895752,
+       0.0,
+       0.0,
+       0.7071067094802856
+      ],
+      "yaw": 1.5707961239789638
+     }
+    },
+    "cargo_after": {
+     "attached": false,
+     "pallet": {
+      "position": [
+       -8.862417221069336,
+       15.628232955932617,
+       0.004999995231628418
+      ],
+      "quaternion_wxyz": [
+       0.7071068286895752,
+       0.0,
+       1.1292697462902956e-13,
+       0.7071067094802856
+      ],
+      "yaw": 1.5707961239789638
+     },
+     "box": {
+      "position": [
+       -8.862417221069336,
+       15.628232955932617,
+       0.14950567483901978
+      ],
+      "quaternion_wxyz": [
+       0.7071068286895752,
+       0.0,
+       0.0,
+       0.7071067094802856
+      ],
+      "yaw": 1.5707961239789638
+     }
+    },
+    "cargo_attached_before": false,
+    "cargo_attached_after": false,
+    "assist_used": false,
+    "assist_reasons": [],
+    "stop_command_sent": false,
+    "path": "<83 points, dropped>",
+    "path_points": 83,
+    "path_length_m": 1.9953779487663,
+    "planned_path": "<0 points, dropped>",
+    "planned_path_points": 0,
+    "planned_path_length_m": 0.0,
+    "gear_changes": 0,
+    "min_clearance_m": 0.0,
+    "max_tilt_deg": 0.03806051771583814,
+    "details": {
+     "last_progress": "fine_heading_trim_done",
+     "last_progress_details": {
+      "target_heading": -3.141592653589793,
+      "commanded_heading": -3.042807017926914,
+      "passes": 0,
+      "heading_error_deg": 0.23718000832321115
+     }
+    }
+   },
+   {
+    "schema_version": "forksentinel_atomic_skills_v1",
+    "skill_id": "003:set_fork_height",
+    "sequence": 3,
+    "name": "set_fork_height",
+    "status": "success",
+    "reason": "fork height settled",
+    "failure_kind": null,
+    "spec": {
+     "name": "set_fork_height",
+     "goal_pose": null,
+     "timeout_s": 20.0,
+     "max_steps": 900,
+     "params": {
+      "height": 0.0,
+      "settle_steps": 60,
+      "arm_physical_cargo": false
+     },
+     "position_tolerance_m": null,
+     "heading_tolerance_rad": null,
+     "enforce_goal": false,
+     "allow_assist": false,
+     "require_cargo_before": false,
+     "require_cargo_after": false,
+     "tags": {}
+    },
+    "start_time_s": 41.39999999999893,
+    "end_time_s": 42.399999999998876,
+    "duration_s": 0.9999999999999432,
+    "wall_duration_s": 8.39100000000326,
+    "start_step": 2484,
+    "end_step": 2544,
+    "steps": 60,
+    "start_pose": {
+     "x": -6.014122486114502,
+     "y": 15.700577735900879,
+     "yaw": 0.015472176346536859,
+     "heading": -3.1261204772432567
+    },
+    "end_pose": {
+     "x": -6.0378031730651855,
+     "y": 15.70031452178955,
+     "yaw": 0.015230300343202163,
+     "heading": -3.1263623532465914
+    },
+    "goal_pose": null,
+    "goal_position_error_m": null,
+    "goal_heading_error_rad": null,
+    "cargo_before": {
+     "attached": false,
+     "pallet": {
+      "position": [
+       -8.862417221069336,
+       15.628232955932617,
+       0.004999995231628418
+      ],
+      "quaternion_wxyz": [
+       0.7071068286895752,
+       0.0,
+       1.1292697462902956e-13,
+       0.7071067094802856
+      ],
+      "yaw": 1.5707961239789638
+     },
+     "box": {
+      "position": [
+       -8.862417221069336,
+       15.628232955932617,
+       0.14950567483901978
+      ],
+      "quaternion_wxyz": [
+       0.7071068286895752,
+       0.0,
+       0.0,
+       0.7071067094802856
+      ],
+      "yaw": 1.5707961239789638
+     }
+    },
+    "cargo_after": {
+     "attached": false,
+     "pallet": {
+      "position": [
+       -8.862417221069336,
+       15.628232955932617,
+       0.004999995231628418
+      ],
+      "quaternion_wxyz": [
+       0.7071068286895752,
+       0.0,
+       1.1292697462902956e-13,
+       0.7071067094802856
+      ],
+      "yaw": 1.5707961239789638
+     },
+     "box": {
+      "position": [
+       -8.862417221069336,
+       15.628232955932617,
+       0.14950567483901978
+      ],
+      "quaternion_wxyz": [
+       0.7071068286895752,
+       0.0,
+       0.0,
+       0.7071067094802856
+      ],
+      "yaw": 1.5707961239789638
+     }
+    },
+    "cargo_attached_before": false,
+    "cargo_attached_after": false,
+    "assist_used": false,
+    "assist_reasons": [],
+    "stop_command_sent": false,
+    "path": "<2 points, dropped>",
+    "path_points": 2,
+    "path_length_m": 0.023682149736134143,
+    "planned_path": "<0 points, dropped>",
+    "planned_path_points": 0,
+    "planned_path_length_m": 0.0,
+    "gear_changes": 0,
+    "min_clearance_m": 0.029289323371461354,
+    "max_tilt_deg": 0.018686858669216173,
+    "details": {
+     "target_height_m": 0.0,
+     "measured_height_m": -0.0033389681484550238,
+     "height_error_m": 0.0033389681484550238,
+     "last_progress": "control",
+     "last_progress_details": {
+      "target_height_m": 0.0
+     }
+    }
+   },
+   {
+    "schema_version": "forksentinel_atomic_skills_v1",
+    "skill_id": "004:dock_linear",
+    "sequence": 4,
+    "name": "dock_linear",
+    "status": "success",
+    "reason": "linear dock endpoint reached under depth guidance",
+    "failure_kind": null,
+    "spec": {
+     "name": "dock_linear",
+     "goal_pose": {
+      "x": -6.882416904441411,
+      "y": 15.628233253665396,
+      "heading": -3.141592653589793
+     },
+     "timeout_s": 95.0,
+     "max_steps": 5700,
+     "params": {
+      "line": 15.628233253665396,
+      "axis": "x",
+      "direction": 3.141592653589793,
+      "stop": -6.882416904441411,
+      "speed": 0.35,
+      "controller_timeout_s": 75.0,
+      "depth_guided": true,
+      "depth_insert_height_m": -0.141,
+      "settle_steps": 60
+     },
+     "position_tolerance_m": null,
+     "heading_tolerance_rad": null,
+     "enforce_goal": false,
+     "allow_assist": false,
+     "require_cargo_before": false,
+     "require_cargo_after": false,
+     "tags": {}
+    },
+    "start_time_s": 42.399999999998876,
+    "end_time_s": 73.96666666666376,
+    "duration_s": 31.56666666666488,
+    "wall_duration_s": 263.98399999999674,
+    "start_step": 2544,
+    "end_step": 4438,
+    "steps": 1894,
+    "start_pose": {
+     "x": -6.0378031730651855,
+     "y": 15.70031452178955,
+     "yaw": 0.015230300343202163,
+     "heading": -3.1263623532465914
+    },
+    "end_pose": {
+     "x": -6.94940185546875,
+     "y": 15.676070213317871,
+     "yaw": 0.01714630460353561,
+     "heading": -3.1244463489862575
+    },
+    "goal_pose": {
+     "x": -6.882416904441411,
+     "y": 15.628233253665396,
+     "heading": -3.141592653589793
+    },
+    "goal_position_error_m": 0.08231256509748414,
+    "goal_heading_error_rad": 0.01714630460353561,
+    "cargo_before": {
+     "attached": false,
+     "pallet": {
+      "position": [
+       -8.862417221069336,
+       15.628232955932617,
+       0.004999995231628418
+      ],
+      "quaternion_wxyz": [
+       0.7071068286895752,
+       0.0,
+       1.1292697462902956e-13,
+       0.7071067094802856
+      ],
+      "yaw": 1.5707961239789638
+     },
+     "box": {
+      "position": [
+       -8.862417221069336,
+       15.628232955932617,
+       0.14950567483901978
+      ],
+      "quaternion_wxyz": [
+       0.7071068286895752,
+       0.0,
+       0.0,
+       0.7071067094802856
+      ],
+      "yaw": 1.5707961239789638
+     }
+    },
+    "cargo_after": {
+     "attached": false,
+     "pallet": {
+      "position": [
+       -8.862617492675781,
+       15.628235816955566,
+       1.519918441772461e-06
+      ],
+      "quaternion_wxyz": [
+       0.7070394158363342,
+       -6.808477337472141e-09,
+       3.0202038647786367e-09,
+       0.7071741223335266
+      ],
+      "yaw": 1.5709868053972282
+     },
+     "box": {
+      "position": [
+       -8.862640380859375,
+       15.628240585327148,
+       0.13800141215324402
+      ],
+      "quaternion_wxyz": [
+       0.7070385813713074,
+       7.065190099631025e-10,
+       3.6587692875400535e-09,
+       0.707175076007843
+      ],
+      "yaw": 1.5709895030217353
+     }
+    },
+    "cargo_attached_before": false,
+    "cargo_attached_after": false,
+    "assist_used": false,
+    "assist_reasons": [],
+    "stop_command_sent": false,
+    "path": "<139 points, dropped>",
+    "path_points": 139,
+    "path_length_m": 4.380467156712593,
+    "planned_path": "<0 points, dropped>",
+    "planned_path_points": 0,
+    "planned_path_length_m": 0.0,
+    "gear_changes": 0,
+    "min_clearance_m": 0.0,
+    "max_tilt_deg": 0.08550488907693725,
+    "details": {
+     "depth_docking": {
+      "commands": 335,
+      "prediction_misses": 0,
+      "e_long_out_of_training_support": 0,
+      "lowered_at": {
+       "e_long_m": -0.5471,
+       "e_lat_mm": 13.941,
+       "e_yaw_deg": 1.6122,
+       "target_height_m": -0.141,
+       "measured_height_m": -0.1418
+      },
+      "retries": [
+       {
+        "at_e_long_m": -0.5464,
+        "at_e_lat_mm": 27.424,
+        "at_e_yaw_deg": 1.195,
+        "backed_off_to_e_long_m": -1.0964
+       },
+       {
+        "at_e_long_m": -0.5456,
+        "at_e_lat_mm": 15.102,
+        "at_e_yaw_deg": 1.5983,
+        "backed_off_to_e_long_m": -1.0956
+       },
+       {
+        "at_e_long_m": -0.5463,
+        "at_e_lat_mm": 14.134,
+        "at_e_yaw_deg": 1.6309,
+        "backed_off_to_e_long_m": -1.0963
+       }
+      ],
+      "retry_count": 3,
+      "align_commands": 252,
+      "insert_commands": 83,
+      "final_e_lat_mm": 11.4,
+      "final_e_yaw_deg": 0.8982,
+      "final_e_long_mm": 219.766,
+      "max_abs_e_lat_mm": 40.795,
+      "steer_saturated_frac": 0.0,
+      "insert_entry_e_lat_mm": 12.08,
+      "insert_entry_e_yaw_deg": 1.6222
+     },
+     "last_progress": "control",
+     "last_progress_details": {}
+    }
+   },
+   {
+    "schema_version": "forksentinel_atomic_skills_v1",
+    "skill_id": "005:acquire_cargo",
+    "sequence": 5,
+    "name": "acquire_cargo",
+    "status": "success",
+    "reason": "cargo lifted by fork contact and carry gate passed",
+    "failure_kind": null,
+    "spec": {
+     "name": "acquire_cargo",
+     "goal_pose": null,
+     "timeout_s": 30.0,
+     "max_steps": 1800,
+     "params": {},
+     "position_tolerance_m": null,
+     "heading_tolerance_rad": null,
+     "enforce_goal": false,
+     "allow_assist": true,
+     "require_cargo_before": false,
+     "require_cargo_after": true,
+     "tags": {}
+    },
+    "start_time_s": 73.96666666666376,
+    "end_time_s": 76.96666666666358,
+    "duration_s": 2.9999999999998295,
+    "wall_duration_s": 25.687999999994645,
+    "start_step": 4438,
+    "end_step": 4618,
+    "steps": 180,
+    "start_pose": {
+     "x": -6.94940185546875,
+     "y": 15.676070213317871,
+     "yaw": 0.01714630460353561,
+     "heading": -3.1244463489862575
+    },
+    "end_pose": {
+     "x": -6.9528727531433105,
+     "y": 15.676011085510254,
+     "yaw": 0.017145801614811162,
+     "heading": -3.124446851974982
+    },
+    "goal_pose": null,
+    "goal_position_error_m": null,
+    "goal_heading_error_rad": null,
+    "cargo_before": {
+     "attached": false,
+     "pallet": {
+      "position": [
+       -8.862617492675781,
+       15.628235816955566,
+       1.519918441772461e-06
+      ],
+      "quaternion_wxyz": [
+       0.7070394158363342,
+       -6.808477337472141e-09,
+       3.0202038647786367e-09,
+       0.7071741223335266
+      ],
+      "yaw": 1.5709868053972282
+     },
+     "box": {
+      "position": [
+       -8.862640380859375,
+       15.628240585327148,
+       0.13800141215324402
+      ],
+      "quaternion_wxyz": [
+       0.7070385813713074,
+       7.065190099631025e-10,
+       3.6587692875400535e-09,
+       0.707175076007843
+      ],
+      "yaw": 1.5709895030217353
+     }
+    },
+    "cargo_after": {
+     "attached": true,
+     "pallet": {
+      "position": [
+       -8.865849494934082,
+       15.628130912780762,
+       0.49010443687438965
+      ],
+      "quaternion_wxyz": [
+       0.7070174813270569,
+       -6.0315818700473756e-05,
+       -6.33556192042306e-05,
+       0.707196056842804
+      ],
+      "yaw": 1.5710488604561585
+     },
+     "box": {
+      "position": [
+       -8.8659029006958,
+       15.628132820129395,
+       0.6281041502952576
+      ],
+      "quaternion_wxyz": [
+       0.7070167064666748,
+       -6.137433956610039e-05,
+       -6.327970913844183e-05,
+       0.707196831703186
+      ],
+      "yaw": 1.5710510523509518
+     }
+    },
+    "cargo_attached_before": false,
+    "cargo_attached_after": true,
+    "assist_used": false,
+    "assist_reasons": [],
+    "stop_command_sent": false,
+    "path": "<2 points, dropped>",
+    "path_points": 2,
+    "path_length_m": 0.0034714012682061732,
+    "planned_path": "<0 points, dropped>",
+    "planned_path_points": 0,
+    "planned_path_length_m": 0.0,
+    "gear_changes": 0,
+    "min_clearance_m": 0.0,
+    "max_tilt_deg": 0.010890288444998834,
+    "details": {
+     "carry_mode": "dynamic_contact_only",
+     "pallet_forward_m": 1.9135,
+     "pallet_lateral_m": 0.0151,
+     "pallet_height_m": 0.4901,
+     "last_progress": "control",
+     "last_progress_details": {}
+    }
+   },
+   {
+    "schema_version": "forksentinel_atomic_skills_v1",
+    "skill_id": "006:reverse_distance",
+    "sequence": 6,
+    "name": "reverse_distance",
+    "status": "success",
+    "reason": "reverse distance completed",
+    "failure_kind": null,
+    "spec": {
+     "name": "reverse_distance",
+     "goal_pose": {
+      "x": -6.016416904441411,
+      "y": 15.628233253665396,
+      "heading": -3.141592653589793
+     },
+     "timeout_s": 35.0,
+     "max_steps": 2100,
+     "params": {
+      "distance_m": 0.8659999999999997,
+      "direction": 3.141592653589793,
+      "speed": 0.5,
+      "controller_timeout_s": 25.0,
+      "loaded": true
+     },
+     "position_tolerance_m": null,
+     "heading_tolerance_rad": null,
+     "enforce_goal": false,
+     "allow_assist": true,
+     "require_cargo_before": true,
+     "require_cargo_after": true,
+     "tags": {}
+    },
+    "start_time_s": 76.96666666666358,
+    "end_time_s": 79.19999999999679,
+    "duration_s": 2.2333333333332064,
+    "wall_duration_s": 19.28100000001723,
+    "start_step": 4618,
+    "end_step": 4752,
+    "steps": 134,
+    "start_pose": {
+     "x": -6.9528727531433105,
+     "y": 15.676011085510254,
+     "yaw": 0.017145801614811162,
+     "heading": -3.124446851974982
+    },
+    "end_pose": {
+     "x": -5.961305618286133,
+     "y": 15.665531158447266,
+     "yaw": 0.001515738570919023,
+     "heading": -3.1400769150188736
+    },
+    "goal_pose": {
+     "x": -6.016416904441411,
+     "y": 15.628233253665396,
+     "heading": -3.141592653589793
+    },
+    "goal_position_error_m": 0.06654613108818855,
+    "goal_heading_error_rad": 0.001515738570919467,
+    "cargo_before": {
+     "attached": true,
+     "pallet": {
+      "position": [
+       -8.865849494934082,
+       15.628130912780762,
+       0.49010443687438965
+      ],
+      "quaternion_wxyz": [
+       0.7070174813270569,
+       -6.0315818700473756e-05,
+       -6.33556192042306e-05,
+       0.707196056842804
+      ],
+      "yaw": 1.5710488604561585
+     },
+     "box": {
+      "position": [
+       -8.8659029006958,
+       15.628132820129395,
+       0.6281041502952576
+      ],
+      "quaternion_wxyz": [
+       0.7070167064666748,
+       -6.137433956610039e-05,
+       -6.327970913844183e-05,
+       0.707196831703186
+      ],
+      "yaw": 1.5710510523509518
+     }
+    },
+    "cargo_after": {
+     "attached": true,
+     "pallet": {
+      "position": [
+       -7.874802589416504,
+       15.647558212280273,
+       0.4901069104671478
+      ],
+      "quaternion_wxyz": [
+       0.7125223278999329,
+       -6.019529973855242e-05,
+       -6.288705480983481e-05,
+       0.70164954662323
+      ],
+      "yaw": 1.5554199037920937
+     },
+     "box": {
+      "position": [
+       -7.874847888946533,
+       15.647549629211426,
+       0.6281061172485352
+      ],
+      "quaternion_wxyz": [
+       0.7125210165977478,
+       -5.880137177882716e-05,
+       -6.258649955270812e-05,
+       0.701650857925415
+      ],
+      "yaw": 1.5554235840180544
+     }
+    },
+    "cargo_attached_before": true,
+    "cargo_attached_after": true,
+    "assist_used": false,
+    "assist_reasons": [],
+    "stop_command_sent": false,
+    "path": "<31 points, dropped>",
+    "path_points": 31,
+    "path_length_m": 0.9921451558863094,
+    "planned_path": "<0 points, dropped>",
+    "planned_path_points": 0,
+    "planned_path_length_m": 0.0,
+    "gear_changes": 0,
+    "min_clearance_m": 0.0,
+    "max_tilt_deg": 0.016950438620533317,
+    "details": {
+     "last_progress": "control",
+     "last_progress_details": {
+      "distance_m": 0.8659999999999997
+     }
+    }
+   },
+   {
+    "schema_version": "forksentinel_atomic_skills_v1",
+    "skill_id": "007:turn_to_heading",
+    "sequence": 7,
+    "name": "turn_to_heading",
+    "status": "success",
+    "reason": "heading turn completed",
+    "failure_kind": null,
+    "spec": {
+     "name": "turn_to_heading",
+     "goal_pose": {
+      "x": -5.959416904441411,
+      "y": 13.951233253665396,
+      "heading": 1.5707963267948966
+     },
+     "timeout_s": 35.0,
+     "max_steps": 2100,
+     "params": {
+      "heading": 1.5707963267948966,
+      "turn_velocity": -0.45,
+      "controller_timeout_s": 25.0,
+      "loaded": true
+     },
+     "position_tolerance_m": null,
+     "heading_tolerance_rad": null,
+     "enforce_goal": false,
+     "allow_assist": true,
+     "require_cargo_before": true,
+     "require_cargo_after": true,
+     "tags": {}
+    },
+    "start_time_s": 79.19999999999679,
+    "end_time_s": 84.91666666666313,
+    "duration_s": 5.716666666666342,
+    "wall_duration_s": 49.89100000000326,
+    "start_step": 4752,
+    "end_step": 5095,
+    "steps": 343,
+    "start_pose": {
+     "x": -5.961305618286133,
+     "y": 15.665531158447266,
+     "yaw": 0.001515738570919023,
+     "heading": -3.1400769150188736
+    },
+    "end_pose": {
+     "x": -5.951050758361816,
+     "y": 13.968816757202148,
+     "yaw": -1.4972970130675374,
+     "heading": 1.6442956405222553
+    },
+    "goal_pose": {
+     "x": -5.959416904441411,
+     "y": 13.951233253665396,
+     "heading": 1.5707963267948966
+    },
+    "goal_position_error_m": 0.019472339275292024,
+    "goal_heading_error_rad": 0.07349931372735874,
+    "cargo_before": {
+     "attached": true,
+     "pallet": {
+      "position": [
+       -7.874802589416504,
+       15.647558212280273,
+       0.4901069104671478
+      ],
+      "quaternion_wxyz": [
+       0.7125223278999329,
+       -6.019529973855242e-05,
+       -6.288705480983481e-05,
+       0.70164954662323
+      ],
+      "yaw": 1.5554199037920937
+     },
+     "box": {
+      "position": [
+       -7.874847888946533,
+       15.647549629211426,
+       0.6281061172485352
+      ],
+      "quaternion_wxyz": [
+       0.7125210165977478,
+       -5.880137177882716e-05,
+       -6.258649955270812e-05,
+       0.701650857925415
+      ],
+      "yaw": 1.5554235840180544
+     }
+    },
+    "cargo_after": {
+     "attached": true,
+     "pallet": {
+      "position": [
+       -6.106990814208984,
+       15.87588882446289,
+       0.49083492159843445
+      ],
+      "quaternion_wxyz": [
+       0.9995993375778198,
+       8.431474270764738e-05,
+       -0.00040615457692183554,
+       0.028300167992711067
+      ],
+      "yaw": 0.05660783670781927
+     },
+     "box": {
+      "position": [
+       -6.107161998748779,
+       15.875868797302246,
+       0.6288386583328247
+      ],
+      "quaternion_wxyz": [
+       0.9995992183685303,
+       8.694903954165056e-05,
+       -0.00042032389319501817,
+       0.028305212035775185
+      ],
+      "yaw": 0.05661792690206572
+     }
+    },
+    "cargo_attached_before": true,
+    "cargo_attached_after": true,
+    "assist_used": false,
+    "assist_reasons": [],
+    "stop_command_sent": false,
+    "path": "<85 points, dropped>",
+    "path_points": 85,
+    "path_length_m": 1.8694165646021563,
+    "planned_path": "<0 points, dropped>",
+    "planned_path_points": 0,
+    "planned_path_length_m": 0.0,
+    "gear_changes": 0,
+    "min_clearance_m": 0.0,
+    "max_tilt_deg": 0.047585103237975934,
+    "details": {
+     "last_progress": "control",
+     "last_progress_details": {
+      "target_heading": 1.5707963267948966
+     }
+    }
+   },
+   {
+    "schema_version": "forksentinel_atomic_skills_v1",
+    "skill_id": "008:reverse_line_to",
+    "sequence": 8,
+    "name": "reverse_line_to",
+    "status": "success",
+    "reason": "reverse aisle exit completed",
+    "failure_kind": null,
+    "spec": {
+     "name": "reverse_line_to",
+     "goal_pose": {
+      "x": -5.959416904441411,
+      "y": 7.6,
+      "heading": 1.5707963267948966
+     },
+     "timeout_s": 55.0,
+     "max_steps": 3300,
+     "params": {
+      "line_x": -5.959416904441411,
+      "stop_y": 7.6,
+      "speed": 0.6,
+      "controller_timeout_s": 45.0,
+      "loaded": true
+     },
+     "position_tolerance_m": null,
+     "heading_tolerance_rad": null,
+     "enforce_goal": false,
+     "allow_assist": true,
+     "require_cargo_before": true,
+     "require_cargo_after": true,
+     "tags": {}
+    },
+    "start_time_s": 84.91666666666313,
+    "end_time_s": 95.84999999999584,
+    "duration_s": 10.933333333332712,
+    "wall_duration_s": 94.29699999999139,
+    "start_step": 5095,
+    "end_step": 5751,
+    "steps": 656,
+    "start_pose": {
+     "x": -5.951050758361816,
+     "y": 13.968816757202148,
+     "yaw": -1.4972970130675374,
+     "heading": 1.6442956405222553
+    },
+    "end_pose": {
+     "x": -5.965418338775635,
+     "y": 7.497576713562012,
+     "yaw": -1.5728033355270399,
+     "heading": 1.5687893180627537
+    },
+    "goal_pose": {
+     "x": -5.959416904441411,
+     "y": 7.6,
+     "heading": 1.5707963267948966
+    },
+    "goal_position_error_m": 0.10259896110013066,
+    "goal_heading_error_rad": 0.0020070087321428787,
+    "cargo_before": {
+     "attached": true,
+     "pallet": {
+      "position": [
+       -6.106990814208984,
+       15.87588882446289,
+       0.49083492159843445
+      ],
+      "quaternion_wxyz": [
+       0.9995993375778198,
+       8.431474270764738e-05,
+       -0.00040615457692183554,
+       0.028300167992711067
+      ],
+      "yaw": 0.05660783670781927
+     },
+     "box": {
+      "position": [
+       -6.107161998748779,
+       15.875868797302246,
+       0.6288386583328247
+      ],
+      "quaternion_wxyz": [
+       0.9995992183685303,
+       8.694903954165056e-05,
+       -0.00042032389319501817,
+       0.028305212035775185
+      ],
+      "yaw": 0.05661792690206572
+     }
+    },
+    "cargo_after": {
+     "attached": true,
+     "pallet": {
+      "position": [
+       -5.976649761199951,
+       9.41112232208252,
+       0.4901113212108612
+      ],
+      "quaternion_wxyz": [
+       0.9999553561210632,
+       -8.690828690305352e-05,
+       -1.0697680181692704e-06,
+       -0.009449963457882404
+      ],
+      "yaw": -0.018900208192414603
+     },
+     "box": {
+      "position": [
+       -5.97664737701416,
+       9.41116714477539,
+       0.6281110048294067
+      ],
+      "quaternion_wxyz": [
+       0.9999553561210632,
+       -8.688104571774602e-05,
+       -6.744340907971491e-07,
+       -0.009450308978557587
+      ],
+      "yaw": -0.018900899395049676
+     }
+    },
+    "cargo_attached_before": true,
+    "cargo_attached_after": true,
+    "assist_used": false,
+    "assist_reasons": [],
+    "stop_command_sent": false,
+    "path": "<212 points, dropped>",
+    "path_points": 212,
+    "path_length_m": 6.4715353416891945,
+    "planned_path": "<0 points, dropped>",
+    "planned_path_points": 0,
+    "planned_path_length_m": 0.0,
+    "gear_changes": 0,
+    "min_clearance_m": 0.7292893338022742,
+    "max_tilt_deg": 0.047585103237975934,
+    "details": {
+     "last_progress": "control",
+     "last_progress_details": {
+      "stop_y": 7.6
+     }
+    }
+   },
+   {
+    "schema_version": "forksentinel_atomic_skills_v1",
+    "skill_id": "009:verify_cargo",
+    "sequence": 9,
+    "name": "verify_cargo",
+    "status": "success",
+    "reason": "physical carry gate passed",
+    "failure_kind": null,
+    "spec": {
+     "name": "verify_cargo",
+     "goal_pose": null,
+     "timeout_s": 2.0,
+     "max_steps": 60,
+     "params": {},
+     "position_tolerance_m": null,
+     "heading_tolerance_rad": null,
+     "enforce_goal": false,
+     "allow_assist": false,
+     "require_cargo_before": true,
+     "require_cargo_after": true,
+     "tags": {}
+    },
+    "start_time_s": 95.84999999999584,
+    "end_time_s": 95.84999999999584,
+    "duration_s": 0.0,
+    "wall_duration_s": 0.0,
+    "start_step": 5751,
+    "end_step": 5751,
+    "steps": 0,
+    "start_pose": {
+     "x": -5.965418338775635,
+     "y": 7.497576713562012,
+     "yaw": -1.5728033355270399,
+     "heading": 1.5687893180627537
+    },
+    "end_pose": {
+     "x": -5.965418338775635,
+     "y": 7.497576713562012,
+     "yaw": -1.5728033355270399,
+     "heading": 1.5687893180627537
+    },
+    "goal_pose": null,
+    "goal_position_error_m": null,
+    "goal_heading_error_rad": null,
+    "cargo_before": {
+     "attached": true,
+     "pallet": {
+      "position": [
+       -5.976649761199951,
+       9.41112232208252,
+       0.4901113212108612
+      ],
+      "quaternion_wxyz": [
+       0.9999553561210632,
+       -8.690828690305352e-05,
+       -1.0697680181692704e-06,
+       -0.009449963457882404
+      ],
+      "yaw": -0.018900208192414603
+     },
+     "box": {
+      "position": [
+       -5.97664737701416,
+       9.41116714477539,
+       0.6281110048294067
+      ],
+      "quaternion_wxyz": [
+       0.9999553561210632,
+       -8.688104571774602e-05,
+       -6.744340907971491e-07,
+       -0.009450308978557587
+      ],
+      "yaw": -0.018900899395049676
+     }
+    },
+    "cargo_after": {
+     "attached": true,
+     "pallet": {
+      "position": [
+       -5.976649761199951,
+       9.41112232208252,
+       0.4901113212108612
+      ],
+      "quaternion_wxyz": [
+       0.9999553561210632,
+       -8.690828690305352e-05,
+       -1.0697680181692704e-06,
+       -0.009449963457882404
+      ],
+      "yaw": -0.018900208192414603
+     },
+     "box": {
+      "position": [
+       -5.97664737701416,
+       9.41116714477539,
+       0.6281110048294067
+      ],
+      "quaternion_wxyz": [
+       0.9999553561210632,
+       -8.688104571774602e-05,
+       -6.744340907971491e-07,
+       -0.009450308978557587
+      ],
+      "yaw": -0.018900899395049676
+     }
+    },
+    "cargo_attached_before": true,
+    "cargo_attached_after": true,
+    "assist_used": false,
+    "assist_reasons": [],
+    "stop_command_sent": false,
+    "path": "<2 points, dropped>",
+    "path_points": 2,
+    "path_length_m": 0.0,
+    "planned_path": "<0 points, dropped>",
+    "planned_path_points": 0,
+    "planned_path_length_m": 0.0,
+    "gear_changes": 0,
+    "min_clearance_m": 1.2020815419970068,
+    "max_tilt_deg": 0.009942776432262296,
+    "details": {
+     "last_progress": "verify_carry",
+     "last_progress_details": {}
+    }
+   },
+   {
+    "schema_version": "forksentinel_atomic_skills_v1",
+    "skill_id": "010:turn_to_heading",
+    "sequence": 10,
+    "name": "turn_to_heading",
+    "status": "success",
+    "reason": "heading turn completed",
+    "failure_kind": null,
+    "spec": {
+     "name": "turn_to_heading",
+     "goal_pose": null,
+     "timeout_s": 35.0,
+     "max_steps": 2100,
+     "params": {
+      "heading": 0.0,
+      "turn_velocity": 0.4,
+      "controller_timeout_s": 25.0,
+      "loaded": true
+     },
+     "position_tolerance_m": null,
+     "heading_tolerance_rad": null,
+     "enforce_goal": false,
+     "allow_assist": true,
+     "require_cargo_before": true,
+     "require_cargo_after": true,
+     "tags": {
+      "purpose": "enter the south transport corridor"
+     }
+    },
+    "start_time_s": 95.84999999999584,
+    "end_time_s": 102.91666666666211,
+    "duration_s": 7.066666666666265,
+    "wall_duration_s": 57.51500000001397,
+    "start_step": 5751,
+    "end_step": 6175,
+    "steps": 424,
+    "start_pose": {
+     "x": -5.965418338775635,
+     "y": 7.497576713562012,
+     "yaw": -1.5728033355270399,
+     "heading": 1.5687893180627537
+    },
+    "end_pose": {
+     "x": -5.940507411956787,
+     "y": 9.327593803405762,
+     "yaw": -3.0558032111988402,
+     "heading": 0.08578944239095287
+    },
+    "goal_pose": null,
+    "goal_position_error_m": null,
+    "goal_heading_error_rad": null,
+    "cargo_before": {
+     "attached": true,
+     "pallet": {
+      "position": [
+       -5.976649761199951,
+       9.41112232208252,
+       0.4901113212108612
+      ],
+      "quaternion_wxyz": [
+       0.9999553561210632,
+       -8.690828690305352e-05,
+       -1.0697680181692704e-06,
+       -0.009449963457882404
+      ],
+      "yaw": -0.018900208192414603
+     },
+     "box": {
+      "position": [
+       -5.97664737701416,
+       9.41116714477539,
+       0.6281110048294067
+      ],
+      "quaternion_wxyz": [
+       0.9999553561210632,
+       -8.688104571774602e-05,
+       -6.744340907971491e-07,
+       -0.009450308978557587
+      ],
+      "yaw": -0.018900899395049676
+     }
+    },
+    "cargo_after": {
+     "attached": true,
+     "pallet": {
+      "position": [
+       -4.035322189331055,
+       9.50659465789795,
+       0.4901427924633026
+      ],
+      "quaternion_wxyz": [
+       0.731041431427002,
+       -7.350757368840277e-05,
+       3.7440069718286395e-05,
+       -0.6823331713676453
+      ],
+      "yaw": -1.501898957255625
+     },
+     "box": {
+      "position": [
+       -4.03526496887207,
+       9.50653076171875,
+       0.628141462802887
+      ],
+      "quaternion_wxyz": [
+       0.7310376167297363,
+       -7.810283568687737e-05,
+       3.7482939660549164e-05,
+       -0.6823371648788452
+      ],
+      "yaw": -1.5019098746586166
+     }
+    },
+    "cargo_attached_before": true,
+    "cargo_attached_after": true,
+    "assist_used": false,
+    "assist_reasons": [],
+    "stop_command_sent": false,
+    "path": "<84 points, dropped>",
+    "path_points": 84,
+    "path_length_m": 2.0123424735909574,
+    "planned_path": "<0 points, dropped>",
+    "planned_path_points": 0,
+    "planned_path_length_m": 0.0,
+    "gear_changes": 0,
+    "min_clearance_m": 0.029289323371461354,
+    "max_tilt_deg": 0.029757734307336543,
+    "details": {
+     "heading_error_rad": 0.10402224946299876,
+     "last_progress": "control",
+     "last_progress_details": {
+      "target_heading": 0.0
+     }
+    }
+   },
+   {
+    "schema_version": "forksentinel_atomic_skills_v1",
+    "skill_id": "011:nav_to_pose",
+    "sequence": 11,
+    "name": "nav_to_pose",
+    "status": "success",
+    "reason": "goal pose reached and stop hold completed",
+    "failure_kind": null,
+    "spec": {
+     "name": "nav_to_pose",
+     "goal_pose": {
+      "x": 3.0464830955585924,
+      "y": 13.703933253665395,
+      "heading": 1.5707963267948966
+     },
+     "timeout_s": 190.0,
+     "max_steps": 11400,
+     "params": {
+      "allow_reverse": false,
+      "loaded": true,
+      "speed": 0.55,
+      "planner_goal_tolerance_m": 0.3,
+      "planner_heading_tolerance_rad": 0.10471975511965978,
+      "tracker_position_tolerance_m": 0.3,
+      "tracker_heading_tolerance_rad": 0.10471975511965978,
+      "terminal_handoff_m": 6.0,
+      "terminal_line_k_lat": 2.5,
+      "terminal_line_k_hdg": 4.3,
+      "terminal_line_axis": "y",
+      "terminal_line_value": 3.0464830955585924,
+      "terminal_line_direction": 1.5707963267948966,
+      "terminal_line_stop": 13.661933253665396,
+      "terminal_line_speed": 0.35,
+      "terminal_line_timeout_s": 60.0,
+      "lookahead": 0.8,
+      "wheelbase_gain": 1.2,
+      "planning_clearance_m": 0.15,
+      "max_expansions": 180000
+     },
+     "position_tolerance_m": null,
+     "heading_tolerance_rad": null,
+     "enforce_goal": false,
+     "allow_assist": true,
+     "require_cargo_before": true,
+     "require_cargo_after": true,
+     "tags": {}
+    },
+    "start_time_s": 102.91666666666211,
+    "end_time_s": 139.7000000000033,
+    "duration_s": 36.783333333341204,
+    "wall_duration_s": 309.1719999999914,
+    "start_step": 6175,
+    "end_step": 8382,
+    "steps": 2207,
+    "start_pose": {
+     "x": -5.940507411956787,
+     "y": 9.327593803405762,
+     "yaw": -3.0558032111988402,
+     "heading": 0.08578944239095287
+    },
+    "end_pose": {
+     "x": 3.0395703315734863,
+     "y": 13.76047420501709,
+     "yaw": -1.578256274983493,
+     "heading": 1.5633363786062997
+    },
+    "goal_pose": {
+     "x": 3.0464830955585924,
+     "y": 13.703933253665395,
+     "heading": 1.5707963267948966
+    },
+    "goal_position_error_m": 0.05696196525461922,
+    "goal_heading_error_rad": 0.007459948188596854,
+    "cargo_before": {
+     "attached": true,
+     "pallet": {
+      "position": [
+       -4.035322189331055,
+       9.50659465789795,
+       0.4901427924633026
+      ],
+      "quaternion_wxyz": [
+       0.731041431427002,
+       -7.350757368840277e-05,
+       3.7440069718286395e-05,
+       -0.6823331713676453
+      ],
+      "yaw": -1.501898957255625
+     },
+     "box": {
+      "position": [
+       -4.03526496887207,
+       9.50653076171875,
+       0.628141462802887
+      ],
+      "quaternion_wxyz": [
+       0.7310376167297363,
+       -7.810283568687737e-05,
+       3.7482939660549164e-05,
+       -0.6823371648788452
+      ],
+      "yaw": -1.5019098746586166
+     }
+    },
+    "cargo_after": {
+     "attached": true,
+     "pallet": {
+      "position": [
+       3.0401737689971924,
+       15.674186706542969,
+       0.49010759592056274
+      ],
+      "quaternion_wxyz": [
+       0.9999154806137085,
+       -8.604662434663624e-05,
+       5.383768097999564e-07,
+       -0.013001542538404465
+      ],
+      "yaw": -0.026003817929445866
+     },
+     "box": {
+      "position": [
+       3.0402610301971436,
+       15.67424201965332,
+       0.6281076669692993
+      ],
+      "quaternion_wxyz": [
+       0.9999154210090637,
+       -8.609182259533554e-05,
+       1.3603728348243749e-06,
+       -0.013008052483201027
+      ],
+      "yaw": -0.02601683971366461
+     }
+    },
+    "cargo_attached_before": true,
+    "cargo_attached_after": true,
+    "assist_used": false,
+    "assist_reasons": [],
+    "stop_command_sent": false,
+    "path": "<455 points, dropped>",
+    "path_points": 455,
+    "path_length_m": 15.341739377875088,
+    "planned_path": "<28 points, dropped>",
+    "planned_path_points": 28,
+    "planned_path_length_m": 9.44035851727868,
+    "gear_changes": 0,
+    "min_clearance_m": 0.2455170857725653,
+    "max_tilt_deg": 0.09085294804542589,
+    "details": {
+     "planner_expansions": 1445,
+     "planned_path_length_m": 9.44035851727868,
+     "planned_gear_changes": 0,
+     "planning_clearance_m": 0.15,
+     "cusp_stop_commands": 0,
+     "tracker_passed_goal": false,
+     "mesh_path": "C:\\Users\\70650\\Desktop\\Forklift——20260810\\Forklift_ANOMALY\\mesh_occupancy.npz",
+     "last_progress": "control",
+     "last_progress_details": {
+      "allow_reverse": false,
+      "loaded": true,
+      "path_points": 28,
+      "expansions": 1445,
+      "gear_changes": 0,
+      "tracker_index": 26,
+      "tracker_segment": 0,
+      "tracker_gear": 1,
+      "axis": "y"
+     }
+    }
+   },
+   {
+    "schema_version": "forksentinel_atomic_skills_v1",
+    "skill_id": "012:align_to_pose",
+    "sequence": 12,
+    "name": "align_to_pose",
+    "status": "success",
+    "reason": "aligned to docking pose",
+    "failure_kind": null,
+    "spec": {
+     "name": "align_to_pose",
+     "goal_pose": {
+      "x": 3.1615830955585924,
+      "y": 15.628233253665396,
+      "heading": 0.0
+     },
+     "timeout_s": 90.0,
+     "max_steps": 5400,
+     "params": {
+      "turn_velocity": 0.4,
+      "snap_frames": 90,
+      "loaded": true,
+      "turn_overshoot_rad": 0.09878563566287905,
+      "heading_trim_tolerance_rad": 0.03490658503988659
+     },
+     "position_tolerance_m": null,
+     "heading_tolerance_rad": null,
+     "enforce_goal": false,
+     "allow_assist": true,
+     "require_cargo_before": true,
+     "require_cargo_after": true,
+     "tags": {}
+    },
+    "start_time_s": 139.7000000000033,
+    "end_time_s": 147.1833333333426,
+    "duration_s": 7.483333333339289,
+    "wall_duration_s": 70.60899999999674,
+    "start_step": 8382,
+    "end_step": 8831,
+    "steps": 449,
+    "start_pose": {
+     "x": 3.0395703315734863,
+     "y": 13.76047420501709,
+     "yaw": -1.578256274983493,
+     "heading": 1.5633363786062997
+    },
+    "end_pose": {
+     "x": 3.174633264541626,
+     "y": 15.692848205566406,
+     "yaw": 3.1196792538381803,
+     "heading": -0.021913399751612772
+    },
+    "goal_pose": {
+     "x": 3.1615830955585924,
+     "y": 15.628233253665396,
+     "heading": 0.0
+    },
+    "goal_position_error_m": 0.06591963986290877,
+    "goal_heading_error_rad": 0.021913399751612772,
+    "cargo_before": {
+     "attached": true,
+     "pallet": {
+      "position": [
+       3.0401737689971924,
+       15.674186706542969,
+       0.49010759592056274
+      ],
+      "quaternion_wxyz": [
+       0.9999154806137085,
+       -8.604662434663624e-05,
+       5.383768097999564e-07,
+       -0.013001542538404465
+      ],
+      "yaw": -0.026003817929445866
+     },
+     "box": {
+      "position": [
+       3.0402610301971436,
+       15.67424201965332,
+       0.6281076669692993
+      ],
+      "quaternion_wxyz": [
+       0.9999154210090637,
+       -8.609182259533554e-05,
+       1.3603728348243749e-06,
+       -0.013008052483201027
+      ],
+      "yaw": -0.02601683971366461
+     }
+    },
+    "cargo_after": {
+     "attached": true,
+     "pallet": {
+      "position": [
+       5.088128566741943,
+       15.6646089553833,
+       0.4901405870914459
+      ],
+      "quaternion_wxyz": [
+       0.6926596760749817,
+       -7.178379746619612e-05,
+       4.117369826417416e-05,
+       -0.721264660358429
+      ],
+      "yaw": -1.6112527798426466
+     },
+     "box": {
+      "position": [
+       5.088179588317871,
+       15.664536476135254,
+       0.6281393766403198
+      ],
+      "quaternion_wxyz": [
+       0.6926555633544922,
+       -7.586008723592386e-05,
+       4.1618764953454956e-05,
+       -0.7212685346603394
+      ],
+      "yaw": -1.6112639712478887
+     }
+    },
+    "cargo_attached_before": true,
+    "cargo_attached_after": true,
+    "assist_used": false,
+    "assist_reasons": [],
+    "stop_command_sent": false,
+    "path": "<90 points, dropped>",
+    "path_points": 90,
+    "path_length_m": 2.156278175511045,
+    "planned_path": "<0 points, dropped>",
+    "planned_path_points": 0,
+    "planned_path_length_m": 0.0,
+    "gear_changes": 0,
+    "min_clearance_m": 0.0,
+    "max_tilt_deg": 0.028959872332148407,
+    "details": {
+     "last_progress": "fine_heading_trim_done",
+     "last_progress_details": {
+      "target_heading": 0.0,
+      "commanded_heading": -0.09878563566287905,
+      "passes": 0,
+      "heading_error_deg": -0.296390009426357
+     }
+    }
+   },
+   {
+    "schema_version": "forksentinel_atomic_skills_v1",
+    "skill_id": "013:dock_linear",
+    "sequence": 13,
+    "name": "dock_linear",
+    "status": "success",
+    "reason": "destination dock endpoint reached under depth guidance",
+    "failure_kind": null,
+    "spec": {
+     "name": "dock_linear",
+     "goal_pose": {
+      "x": 4.027583095558592,
+      "y": 15.628233253665396,
+      "heading": 0.0
+     },
+     "timeout_s": 110.0,
+     "max_steps": 6600,
+     "params": {
+      "line": 15.628233253665396,
+      "axis": "x",
+      "direction": 0.0,
+      "stop": 4.027583095558592,
+      "speed": 0.35,
+      "controller_timeout_s": 90.0,
+      "loaded": true,
+      "place_guided": true
+     },
+     "position_tolerance_m": null,
+     "heading_tolerance_rad": null,
+     "enforce_goal": false,
+     "allow_assist": true,
+     "require_cargo_before": true,
+     "require_cargo_after": true,
+     "tags": {}
+    },
+    "start_time_s": 147.1833333333426,
+    "end_time_s": 153.95000000001465,
+    "duration_s": 6.766666666672052,
+    "wall_duration_s": 65.53200000000652,
+    "start_step": 8831,
+    "end_step": 9237,
+    "steps": 406,
+    "start_pose": {
+     "x": 3.174633264541626,
+     "y": 15.692848205566406,
+     "yaw": 3.1196792538381803,
+     "heading": -0.021913399751612772
+    },
+    "end_pose": {
+     "x": 4.042285442352295,
+     "y": 15.677590370178223,
+     "yaw": 3.113590663539175,
+     "heading": -0.028001990050618986
+    },
+    "goal_pose": {
+     "x": 4.027583095558592,
+     "y": 15.628233253665396,
+     "heading": 0.0
+    },
+    "goal_position_error_m": 0.051500329627130005,
+    "goal_heading_error_rad": 0.028001990050618986,
+    "cargo_before": {
+     "attached": true,
+     "pallet": {
+      "position": [
+       5.088128566741943,
+       15.6646089553833,
+       0.4901405870914459
+      ],
+      "quaternion_wxyz": [
+       0.6926596760749817,
+       -7.178379746619612e-05,
+       4.117369826417416e-05,
+       -0.721264660358429
+      ],
+      "yaw": -1.6112527798426466
+     },
+     "box": {
+      "position": [
+       5.088179588317871,
+       15.664536476135254,
+       0.6281393766403198
+      ],
+      "quaternion_wxyz": [
+       0.6926555633544922,
+       -7.586008723592386e-05,
+       4.1618764953454956e-05,
+       -0.7212685346603394
+      ],
+      "yaw": -1.6112639712478887
+     }
+    },
+    "cargo_after": {
+     "attached": true,
+     "pallet": {
+      "position": [
+       5.955580234527588,
+       15.637677192687988,
+       0.49010658264160156
+      ],
+      "quaternion_wxyz": [
+       0.6904603242874146,
+       -6.167086394270882e-05,
+       6.167945684865117e-05,
+       -0.7233702540397644
+      ],
+      "yaw": -1.6173421889278883
+     },
+     "box": {
+      "position": [
+       5.955632209777832,
+       15.637577056884766,
+       0.6281061172485352
+      ],
+      "quaternion_wxyz": [
+       0.6904551982879639,
+       -5.875517672393471e-05,
+       6.343882705550641e-05,
+       -0.7233752608299255
+      ],
+      "yaw": -1.6173566841448817
+     }
+    },
+    "cargo_attached_before": true,
+    "cargo_attached_after": true,
+    "assist_used": false,
+    "assist_reasons": [],
+    "stop_command_sent": false,
+    "path": "<30 points, dropped>",
+    "path_points": 30,
+    "path_length_m": 0.867789652518137,
+    "planned_path": "<0 points, dropped>",
+    "planned_path_points": 0,
+    "planned_path_length_m": 0.0,
+    "gear_changes": 0,
+    "min_clearance_m": 0.0,
+    "max_tilt_deg": 0.010058308421347752,
+    "details": {
+     "place_docking": {
+      "commands": 99,
+      "prediction_misses": 0,
+      "e_long_out_of_training_support": 0,
+      "final_e_lat_mm": -5.282,
+      "final_e_yaw_deg": -0.8304,
+      "final_e_long_mm": 167.088,
+      "max_abs_e_lat_mm": 17.042,
+      "steer_saturated_frac": 0.0
+     },
+     "last_progress": "control",
+     "last_progress_details": {}
+    }
+   },
+   {
+    "schema_version": "forksentinel_atomic_skills_v1",
+    "skill_id": "014:release_cargo",
+    "sequence": 14,
+    "name": "release_cargo",
+    "status": "success",
+    "reason": "cargo set down on the rack by fork contact",
+    "failure_kind": null,
+    "spec": {
+     "name": "release_cargo",
+     "goal_pose": null,
+     "timeout_s": 25.0,
+     "max_steps": 1500,
+     "params": {
+      "height": -0.17,
+      "relax_m": 0.008,
+      "settle_steps": 180,
+      "relax_steps": 120,
+      "post_release_steps": 60
+     },
+     "position_tolerance_m": null,
+     "heading_tolerance_rad": null,
+     "enforce_goal": false,
+     "allow_assist": true,
+     "require_cargo_before": true,
+     "require_cargo_after": false,
+     "tags": {}
+    },
+    "start_time_s": 153.95000000001465,
+    "end_time_s": 161.70000000002082,
+    "duration_s": 7.7500000000061675,
+    "wall_duration_s": 72.85899999999674,
+    "start_step": 9237,
+    "end_step": 9702,
+    "steps": 465,
+    "start_pose": {
+     "x": 4.042285442352295,
+     "y": 15.677590370178223,
+     "yaw": 3.113590663539175,
+     "heading": -0.028001990050618986
+    },
+    "end_pose": {
+     "x": 4.068536758422852,
+     "y": 15.676304817199707,
+     "yaw": 3.1137480484464017,
+     "heading": -0.027844605143391377
+    },
+    "goal_pose": null,
+    "goal_position_error_m": null,
+    "goal_heading_error_rad": null,
+    "cargo_before": {
+     "attached": true,
+     "pallet": {
+      "position": [
+       5.955580234527588,
+       15.637677192687988,
+       0.49010658264160156
+      ],
+      "quaternion_wxyz": [
+       0.6904603242874146,
+       -6.167086394270882e-05,
+       6.167945684865117e-05,
+       -0.7233702540397644
+      ],
+      "yaw": -1.6173421889278883
+     },
+     "box": {
+      "position": [
+       5.955632209777832,
+       15.637577056884766,
+       0.6281061172485352
+      ],
+      "quaternion_wxyz": [
+       0.6904551982879639,
+       -5.875517672393471e-05,
+       6.343882705550641e-05,
+       -0.7233752608299255
+      ],
+      "yaw": -1.6173566841448817
+     }
+    },
+    "cargo_after": {
+     "attached": false,
+     "pallet": {
+      "position": [
+       5.965540409088135,
+       15.638683319091797,
+       -2.3096799850463867e-07
+      ],
+      "quaternion_wxyz": [
+       0.689959704875946,
+       9.482573659624904e-08,
+       9.673681233834941e-08,
+       -0.7238478660583496
+      ],
+      "yaw": -1.6187261359360279
+     },
+     "box": {
+      "position": [
+       5.949837684631348,
+       15.629059791564941,
+       0.13799935579299927
+      ],
+      "quaternion_wxyz": [
+       0.6908742189407349,
+       -3.661452865344472e-07,
+       -3.012207798747113e-07,
+       -0.7229750156402588
+      ],
+      "yaw": -1.6161976663293813
+     }
+    },
+    "cargo_attached_before": true,
+    "cargo_attached_after": false,
+    "assist_used": false,
+    "assist_reasons": [],
+    "stop_command_sent": false,
+    "path": "<2 points, dropped>",
+    "path_points": 2,
+    "path_length_m": 0.026282774623255355,
+    "planned_path": "<0 points, dropped>",
+    "planned_path_points": 0,
+    "planned_path_length_m": 0.0,
+    "gear_changes": 0,
+    "min_clearance_m": 0.0,
+    "max_tilt_deg": 1.61424680192679,
+    "details": {
+     "release_mode": "dynamic_contact_only",
+     "last_progress": "control",
+     "last_progress_details": {}
+    }
+   },
+   {
+    "schema_version": "forksentinel_atomic_skills_v1",
+    "skill_id": "015:reverse_distance",
+    "sequence": 15,
+    "name": "reverse_distance",
+    "status": "success",
+    "reason": "reverse distance completed",
+    "failure_kind": null,
+    "spec": {
+     "name": "reverse_distance",
+     "goal_pose": {
+      "x": 2.527583095558592,
+      "y": 15.628233253665396,
+      "heading": 0.0
+     },
+     "timeout_s": 40.0,
+     "max_steps": 2400,
+     "params": {
+      "distance_m": 1.5,
+      "direction": 0.0,
+      "speed": 0.5,
+      "controller_timeout_s": 30.0,
+      "loaded": false
+     },
+     "position_tolerance_m": null,
+     "heading_tolerance_rad": null,
+     "enforce_goal": false,
+     "allow_assist": false,
+     "require_cargo_before": false,
+     "require_cargo_after": false,
+     "tags": {}
+    },
+    "start_time_s": 161.70000000002082,
+    "end_time_s": 165.10000000002353,
+    "duration_s": 3.4000000000027057,
+    "wall_duration_s": 31.89100000000326,
+    "start_step": 9702,
+    "end_step": 9906,
+    "steps": 204,
+    "start_pose": {
+     "x": 4.068536758422852,
+     "y": 15.676304817199707,
+     "yaw": 3.1137480484464017,
+     "heading": -0.027844605143391377
+    },
+    "end_pose": {
+     "x": 2.469149589538574,
+     "y": 15.683996200561523,
+     "yaw": 3.134027329805516,
+     "heading": -0.007565323784277211
+    },
+    "goal_pose": {
+     "x": 2.527583095558592,
+     "y": 15.628233253665396,
+     "heading": 0.0
+    },
+    "goal_position_error_m": 0.08077116361878033,
+    "goal_heading_error_rad": 0.007565323784277211,
+    "cargo_before": {
+     "attached": false,
+     "pallet": {
+      "position": [
+       5.965540409088135,
+       15.638683319091797,
+       -2.3096799850463867e-07
+      ],
+      "quaternion_wxyz": [
+       0.689959704875946,
+       9.482573659624904e-08,
+       9.673681233834941e-08,
+       -0.7238478660583496
+      ],
+      "yaw": -1.6187261359360279
+     },
+     "box": {
+      "position": [
+       5.949837684631348,
+       15.629059791564941,
+       0.13799935579299927
+      ],
+      "quaternion_wxyz": [
+       0.6908742189407349,
+       -3.661452865344472e-07,
+       -3.012207798747113e-07,
+       -0.7229750156402588
+      ],
+      "yaw": -1.6161976663293813
+     }
+    },
+    "cargo_after": {
+     "attached": false,
+     "pallet": {
+      "position": [
+       5.965543746948242,
+       15.638687133789062,
+       -2.905726432800293e-07
+      ],
+      "quaternion_wxyz": [
+       0.6899597644805908,
+       1.6611920727882534e-07,
+       8.200117918022443e-08,
+       -0.7238478064537048
+      ],
+      "yaw": -1.618725963361913
+     },
+     "box": {
+      "position": [
+       5.949838161468506,
+       15.629058837890625,
+       0.13799965381622314
+      ],
+      "quaternion_wxyz": [
+       0.6908742785453796,
+       5.257640101063998e-09,
+       -1.574412209492948e-07,
+       -0.722974956035614
+      ],
+      "yaw": -1.6161974939625245
+     }
+    },
+    "cargo_attached_before": false,
+    "cargo_attached_after": false,
+    "assist_used": false,
+    "assist_reasons": [],
+    "stop_command_sent": false,
+    "path": "<49 points, dropped>",
+    "path_points": 49,
+    "path_length_m": 1.5995929317544832,
+    "planned_path": "<0 points, dropped>",
+    "planned_path_points": 0,
+    "planned_path_length_m": 0.0,
+    "gear_changes": 0,
+    "min_clearance_m": 0.0,
+    "max_tilt_deg": 0.010072228943382461,
+    "details": {
+     "last_progress": "control",
+     "last_progress_details": {
+      "distance_m": 1.5
+     }
+    }
+   },
+   {
+    "schema_version": "forksentinel_atomic_skills_v1",
+    "skill_id": "016:set_fork_height",
+    "sequence": 16,
+    "name": "set_fork_height",
+    "status": "success",
+    "reason": "fork height settled",
+    "failure_kind": null,
+    "spec": {
+     "name": "set_fork_height",
+     "goal_pose": null,
+     "timeout_s": 5.0,
+     "max_steps": 180,
+     "params": {
+      "height": 0.0,
+      "settle_steps": 45
+     },
+     "position_tolerance_m": null,
+     "heading_tolerance_rad": null,
+     "enforce_goal": false,
+     "allow_assist": false,
+     "require_cargo_before": false,
+     "require_cargo_after": false,
+     "tags": {}
+    },
+    "start_time_s": 165.10000000002353,
+    "end_time_s": 165.85000000002412,
+    "duration_s": 0.7500000000005969,
+    "wall_duration_s": 7.062000000005355,
+    "start_step": 9906,
+    "end_step": 9951,
+    "steps": 45,
+    "start_pose": {
+     "x": 2.469149589538574,
+     "y": 15.683996200561523,
+     "yaw": 3.134027329805516,
+     "heading": -0.007565323784277211
+    },
+    "end_pose": {
+     "x": 2.4516239166259766,
+     "y": 15.684234619140625,
+     "yaw": 3.133913480090829,
+     "heading": -0.007679173498964076
+    },
+    "goal_pose": null,
+    "goal_position_error_m": null,
+    "goal_heading_error_rad": null,
+    "cargo_before": {
+     "attached": false,
+     "pallet": {
+      "position": [
+       5.965543746948242,
+       15.638687133789062,
+       -2.905726432800293e-07
+      ],
+      "quaternion_wxyz": [
+       0.6899597644805908,
+       1.6611920727882534e-07,
+       8.200117918022443e-08,
+       -0.7238478064537048
+      ],
+      "yaw": -1.618725963361913
+     },
+     "box": {
+      "position": [
+       5.949838161468506,
+       15.629058837890625,
+       0.13799965381622314
+      ],
+      "quaternion_wxyz": [
+       0.6908742785453796,
+       5.257640101063998e-09,
+       -1.574412209492948e-07,
+       -0.722974956035614
+      ],
+      "yaw": -1.6161974939625245
+     }
+    },
+    "cargo_after": {
+     "attached": false,
+     "pallet": {
+      "position": [
+       5.965540409088135,
+       15.638689041137695,
+       -6.332993507385254e-07
+      ],
+      "quaternion_wxyz": [
+       0.689959704875946,
+       8.732604328542948e-08,
+       1.0900043889705557e-07,
+       -0.7238478660583496
+      ],
+      "yaw": -1.6187261359360332
+     },
+     "box": {
+      "position": [
+       5.949837684631348,
+       15.629056930541992,
+       0.13799893856048584
+      ],
+      "quaternion_wxyz": [
+       0.6908742189407349,
+       -1.4489106092696602e-07,
+       7.91789034337853e-09,
+       -0.7229750156402588
+      ],
+      "yaw": -1.6161976663291902
+     }
+    },
+    "cargo_attached_before": false,
+    "cargo_attached_after": false,
+    "assist_used": false,
+    "assist_reasons": [],
+    "stop_command_sent": false,
+    "path": "<2 points, dropped>",
+    "path_points": 2,
+    "path_length_m": 0.017527294556154982,
+    "planned_path": "<0 points, dropped>",
+    "planned_path_points": 0,
+    "planned_path_length_m": 0.0,
+    "gear_changes": 0,
+    "min_clearance_m": 0.0,
+    "max_tilt_deg": 0.010030341008206963,
+    "details": {
+     "target_height_m": 0.0,
+     "measured_height_m": -0.011377684772014618,
+     "height_error_m": 0.011377684772014618,
+     "last_progress": "control",
+     "last_progress_details": {
+      "target_height_m": 0.0
+     }
+    }
+   },
+   {
+    "schema_version": "forksentinel_atomic_skills_v1",
+    "skill_id": "017:settle",
+    "sequence": 17,
+    "name": "settle",
+    "status": "success",
+    "reason": "settle hold completed",
+    "failure_kind": null,
+    "spec": {
+     "name": "settle",
+     "goal_pose": null,
+     "timeout_s": 3.0,
+     "max_steps": 120,
+     "params": {
+      "steps": 45
+     },
+     "position_tolerance_m": null,
+     "heading_tolerance_rad": null,
+     "enforce_goal": false,
+     "allow_assist": false,
+     "require_cargo_before": false,
+     "require_cargo_after": false,
+     "tags": {}
+    },
+    "start_time_s": 165.85000000002412,
+    "end_time_s": 166.60000000002472,
+    "duration_s": 0.7500000000005969,
+    "wall_duration_s": 7.202999999979511,
+    "start_step": 9951,
+    "end_step": 9996,
+    "steps": 45,
+    "start_pose": {
+     "x": 2.4516239166259766,
+     "y": 15.684234619140625,
+     "yaw": 3.133913480090829,
+     "heading": -0.007679173498964076
+    },
+    "end_pose": {
+     "x": 2.451892852783203,
+     "y": 15.684229850769043,
+     "yaw": 3.1339165277529517,
+     "heading": -0.007676125836841408
+    },
+    "goal_pose": null,
+    "goal_position_error_m": null,
+    "goal_heading_error_rad": null,
+    "cargo_before": {
+     "attached": false,
+     "pallet": {
+      "position": [
+       5.965540409088135,
+       15.638689041137695,
+       -6.332993507385254e-07
+      ],
+      "quaternion_wxyz": [
+       0.689959704875946,
+       8.732604328542948e-08,
+       1.0900043889705557e-07,
+       -0.7238478660583496
+      ],
+      "yaw": -1.6187261359360332
+     },
+     "box": {
+      "position": [
+       5.949837684631348,
+       15.629056930541992,
+       0.13799893856048584
+      ],
+      "quaternion_wxyz": [
+       0.6908742189407349,
+       -1.4489106092696602e-07,
+       7.91789034337853e-09,
+       -0.7229750156402588
+      ],
+      "yaw": -1.6161976663291902
+     }
+    },
+    "cargo_after": {
+     "attached": false,
+     "pallet": {
+      "position": [
+       5.965542316436768,
+       15.63868522644043,
+       -4.6938657760620117e-07
+      ],
+      "quaternion_wxyz": [
+       0.6899597644805908,
+       1.0499206837266684e-07,
+       8.292886377603281e-08,
+       -0.7238478064537048
+      ],
+      "yaw": -1.6187259633619129
+     },
+     "box": {
+      "position": [
+       5.949836730957031,
+       15.629057884216309,
+       0.13799938559532166
+      ],
+      "quaternion_wxyz": [
+       0.6908742189407349,
+       -1.0219662271993002e-07,
+       -1.0136297987628495e-06,
+       -0.722974956035614
+      ],
+      "yaw": -1.6161974978761078
+     }
+    },
+    "cargo_attached_before": false,
+    "cargo_attached_after": false,
+    "assist_used": false,
+    "assist_reasons": [],
+    "stop_command_sent": false,
+    "path": "<2 points, dropped>",
+    "path_points": 2,
+    "path_length_m": 0.0002689784267024675,
+    "planned_path": "<0 points, dropped>",
+    "planned_path_points": 0,
+    "planned_path_length_m": 0.0,
+    "gear_changes": 0,
+    "min_clearance_m": 0.0,
+    "max_tilt_deg": 0.009976597789342559,
+    "details": {
+     "last_progress": "control",
+     "last_progress_details": {
+      "steps": 45
+     }
+    }
+   },
+   {
+    "schema_version": "forksentinel_atomic_skills_v1",
+    "skill_id": "018:verify_delivery",
+    "sequence": 18,
+    "name": "verify_delivery",
+    "status": "success",
+    "reason": "delivery gate passed",
+    "failure_kind": null,
+    "spec": {
+     "name": "verify_delivery",
+     "goal_pose": null,
+     "timeout_s": 2.0,
+     "max_steps": 60,
+     "params": {
+      "destination_xy": [
+       6.007583095558592,
+       15.628233253665396
+      ],
+      "expected_pallet_z_m": 0.0,
+      "max_abs_pallet_z_m": 0.25,
+      "max_pallet_tilt_deg": 5.0,
+      "max_box_xy_m": 0.35,
+      "min_base_to_pallet_m": 2.5
+     },
+     "position_tolerance_m": 0.35,
+     "heading_tolerance_rad": 0.17453292519943295,
+     "enforce_goal": true,
+     "allow_assist": false,
+     "require_cargo_before": false,
+     "require_cargo_after": false,
+     "tags": {}
+    },
+    "start_time_s": 166.60000000002472,
+    "end_time_s": 166.60000000002472,
+    "duration_s": 0.0,
+    "wall_duration_s": 0.0,
+    "start_step": 9996,
+    "end_step": 9996,
+    "steps": 0,
+    "start_pose": {
+     "x": 2.451892852783203,
+     "y": 15.684229850769043,
+     "yaw": 3.1339165277529517,
+     "heading": -0.007676125836841408
+    },
+    "end_pose": {
+     "x": 2.451892852783203,
+     "y": 15.684229850769043,
+     "yaw": 3.1339165277529517,
+     "heading": -0.007676125836841408
+    },
+    "goal_pose": null,
+    "goal_position_error_m": 0.043320559138358763,
+    "goal_heading_error_rad": 0.04792943375108338,
+    "cargo_before": {
+     "attached": false,
+     "pallet": {
+      "position": [
+       5.965542316436768,
+       15.63868522644043,
+       -4.6938657760620117e-07
+      ],
+      "quaternion_wxyz": [
+       0.6899597644805908,
+       1.0499206837266684e-07,
+       8.292886377603281e-08,
+       -0.7238478064537048
+      ],
+      "yaw": -1.6187259633619129
+     },
+     "box": {
+      "position": [
+       5.949836730957031,
+       15.629057884216309,
+       0.13799938559532166
+      ],
+      "quaternion_wxyz": [
+       0.6908742189407349,
+       -1.0219662271993002e-07,
+       -1.0136297987628495e-06,
+       -0.722974956035614
+      ],
+      "yaw": -1.6161974978761078
+     }
+    },
+    "cargo_after": {
+     "attached": false,
+     "pallet": {
+      "position": [
+       5.965542316436768,
+       15.63868522644043,
+       -4.6938657760620117e-07
+      ],
+      "quaternion_wxyz": [
+       0.6899597644805908,
+       1.0499206837266684e-07,
+       8.292886377603281e-08,
+       -0.7238478064537048
+      ],
+      "yaw": -1.6187259633619129
+     },
+     "box": {
+      "position": [
+       5.949836730957031,
+       15.629057884216309,
+       0.13799938559532166
+      ],
+      "quaternion_wxyz": [
+       0.6908742189407349,
+       -1.0219662271993002e-07,
+       -1.0136297987628495e-06,
+       -0.722974956035614
+      ],
+      "yaw": -1.6161974978761078
+     }
+    },
+    "cargo_attached_before": false,
+    "cargo_attached_after": false,
+    "assist_used": false,
+    "assist_reasons": [],
+    "stop_command_sent": false,
+    "path": "<2 points, dropped>",
+    "path_points": 2,
+    "path_length_m": 0.0,
+    "planned_path": "<0 points, dropped>",
+    "planned_path_points": 0,
+    "planned_path_length_m": 0.0,
+    "gear_changes": 0,
+    "min_clearance_m": 0.0,
+    "max_tilt_deg": 0.009888346241725049,
+    "details": {
+     "pallet": {
+      "position": [
+       5.965542316436768,
+       15.63868522644043,
+       -4.6938657760620117e-07
+      ],
+      "quaternion_wxyz": [
+       0.6899597644805908,
+       1.0499206837266684e-07,
+       8.292886377603281e-08,
+       -0.7238478064537048
+      ],
+      "yaw": -1.6187259633619129
+     },
+     "box": {
+      "position": [
+       5.949836730957031,
+       15.629057884216309,
+       0.13799938559532166
+      ],
+      "quaternion_wxyz": [
+       0.6908742189407349,
+       -1.0219662271993002e-07,
+       -1.0136297987628495e-06,
+       -0.722974956035614
+      ],
+      "yaw": -1.6161974978761078
+     },
+     "destination_xy": [
+      6.007583095558592,
+      15.628233253665396
+     ],
+     "delivery_xy_error_m": 0.043320559138358763,
+     "pallet_abs_z_m": 4.6938657760620117e-07,
+     "pallet_yaw_error_deg": 2.7461542683889597,
+     "pallet_tilt_deg": 1.5272767283331427e-05,
+     "box_pallet_xy_m": 0.018421485650230534,
+     "box_pallet_dz_m": 0.13799985498189926,
+     "base_to_pallet_m": 3.513944630502623,
+     "failures": [],
+     "last_progress": "starting",
+     "last_progress_details": {}
+    }
+   }
+  ]
+ },
+ "atomic_integration": {
+  "schema": "forksentinel_atomic_collector_adapter_v1",
+  "mesh_path": "C:\\Users\\70650\\Desktop\\Forklift——20260810\\Forklift_ANOMALY\\mesh_occupancy.npz",
+  "assist_events": [],
+  "assist_event_count": 0,
+  "coordinate_contract": "pose=(x,y,yaw,heading); positive semantic velocity follows heading; semantic steer is multiplied by calibrated steer_sign exactly once"
+ },
+ "atomic_provenance": {
+  "runner": "C:\\Users\\70650\\Desktop\\Forklift——20260810\\Forklift_ANOMALY\\run_atomic_fulltask.py",
+  "runner_sha256": "c9a228953de536df1f867af6c89e42a830a41aba38e0fd59a6ff0e63fee7154d",
+  "collector": "C:\\Users\\70650\\Desktop\\Forklift_DATACOLLECTION\\collect_episode.py",
+  "collector_sha256": "bec8b9a9feaff2948d29dbf0c826a1cf145a7f9fa40c612a785cfd55ee2d3a13",
+  "mesh": "C:\\Users\\70650\\Desktop\\Forklift——20260810\\Forklift_ANOMALY\\mesh_occupancy.npz",
+  "mesh_sha256": "d90b6070d057bb77e20603839bf4c2789f2389c05423258bfefb2f288f842804"
+ }
+}

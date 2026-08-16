@@ -1,0 +1,216 @@
+{
+  "assets_root": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1",
+  "tested": 32,
+  "loaded": 4,
+  "person_shaped": [],
+  "all": [
+    {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/People/Characters/male_adult_construction_01/male_adult_construction_01.usd",
+      "loaded": false,
+      "size": null,
+      "error": null
+    },
+    {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/People/Characters/male_adult_construction_01.usd",
+      "loaded": false,
+      "size": null,
+      "error": null
+    },
+    {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/People/Characters/male_adult_construction_02/male_adult_construction_02.usd",
+      "loaded": false,
+      "size": null,
+      "error": null
+    },
+    {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/People/Characters/male_adult_construction_02.usd",
+      "loaded": false,
+      "size": null,
+      "error": null
+    },
+    {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/People/Characters/male_adult_construction_05/male_adult_construction_05.usd",
+      "loaded": false,
+      "size": null,
+      "error": null
+    },
+    {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/People/Characters/male_adult_construction_05.usd",
+      "loaded": false,
+      "size": null,
+      "error": null
+    },
+    {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/People/Characters/female_adult_business_02/female_adult_business_02.usd",
+      "loaded": false,
+      "size": null,
+      "error": null
+    },
+    {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/People/Characters/female_adult_business_02.usd",
+      "loaded": false,
+      "size": null,
+      "error": null
+    },
+    {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/People/Characters/male_adult_police_04/male_adult_police_04.usd",
+      "loaded": true,
+      "size": [
+        2.051,
+        0.531,
+        1.92
+      ],
+      "error": null
+    },
+    {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/People/Characters/male_adult_police_04.usd",
+      "loaded": false,
+      "size": null,
+      "error": null
+    },
+    {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/People/Characters/F_Business_02/F_Business_02.usd",
+      "loaded": true,
+      "size": [
+        1.765,
+        0.441,
+        1.731
+      ],
+      "error": null
+    },
+    {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/People/Characters/F_Business_02.usd",
+      "loaded": false,
+      "size": null,
+      "error": null
+    },
+    {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/People/Characters/M_Business_02/M_Business_02.usd",
+      "loaded": false,
+      "size": null,
+      "error": null
+    },
+    {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/People/Characters/M_Business_02.usd",
+      "loaded": false,
+      "size": null,
+      "error": null
+    },
+    {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/People/Characters/male_adult_construction_01/male_adult_construction_01.usd",
+      "loaded": false,
+      "size": null,
+      "error": null
+    },
+    {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/People/Characters/male_adult_construction_01.usd",
+      "loaded": false,
+      "size": null,
+      "error": null
+    },
+    {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/People/Characters/male_adult_construction_02/male_adult_construction_02.usd",
+      "loaded": false,
+      "size": null,
+      "error": null
+    },
+    {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/People/Characters/male_adult_construction_02.usd",
+      "loaded": false,
+      "size": null,
+      "error": null
+    },
+    {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/People/Characters/male_adult_construction_05/male_adult_construction_05.usd",
+      "loaded": false,
+      "size": null,
+      "error": null
+    },
+    {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/People/Characters/male_adult_construction_05.usd",
+      "loaded": false,
+      "size": null,
+      "error": null
+    },
+    {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/People/Characters/female_adult_business_02/female_adult_business_02.usd",
+      "loaded": false,
+      "size": null,
+      "error": null
+    },
+    {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/People/Characters/female_adult_business_02.usd",
+      "loaded": false,
+      "size": null,
+      "error": null
+    },
+    {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/People/Characters/male_adult_police_04/male_adult_police_04.usd",
+      "loaded": false,
+      "size": null,
+      "error": null
+    },
+    {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/People/Characters/male_adult_police_04.usd",
+      "loaded": false,
+      "size": null,
+      "error": null
+    },
+    {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/People/Characters/F_Business_02/F_Business_02.usd",
+      "loaded": false,
+      "size": null,
+      "error": null
+    },
+    {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/People/Characters/F_Business_02.usd",
+      "loaded": false,
+      "size": null,
+      "error": null
+    },
+    {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/People/Characters/M_Business_02/M_Business_02.usd",
+      "loaded": false,
+      "size": null,
+      "error": null
+    },
+    {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/People/Characters/M_Business_02.usd",
+      "loaded": false,
+      "size": null,
+      "error": null
+    },
+    {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/Mounts/thorlabs_table.usd",
+      "loaded": false,
+      "size": null,
+      "error": null
+    },
+    {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Environments/Simple_Warehouse/Props/S_TrafficCone.usd",
+      "loaded": true,
+      "size": [
+        0.336,
+        0.334,
+        0.463
+      ],
+      "error": null
+    },
+    {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Environments/Simple_Warehouse/Props/SM_PushCart_A1.usd",
+      "loaded": false,
+      "size": null,
+      "error": null
+    },
+    {
+      "url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Environments/Simple_Warehouse/Props/S_WetFloorSign.usd",
+      "loaded": true,
+      "size": [
+        0.267,
+        0.232,
+        0.644
+      ],
+      "error": null
+    }
+  ]
+}

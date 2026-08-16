@@ -1,0 +1,618 @@
+{
+  "scene": "C:\\Users\\70650\\Desktop\\Forklift_DATACOLLECTION\\full_warehouse.usd",
+  "destination_world_xy": [
+    6.01,
+    15.63
+  ],
+  "column_half_width_m": 0.45,
+  "surfaces": [
+    {
+      "path": "/World/full_warehouse/SM_floor54/SM_floor02/SM_floor02",
+      "type": "Mesh",
+      "x": [
+        3.5976,
+        9.5976
+      ],
+      "y": [
+        14.5482,
+        20.5482
+      ],
+      "z": [
+        -0.0,
+        0.0
+      ],
+      "top_z": 0.0,
+      "has_collision": true,
+      "clear_above_m": 0.21
+    },
+    {
+      "path": "/World/full_warehouse/GroundPlane/CollisionMesh",
+      "type": "Mesh",
+      "x": [
+        -23.4024,
+        26.5976
+      ],
+      "y": [
+        -23.0518,
+        26.9482
+      ],
+      "z": [
+        0.0,
+        0.0
+      ],
+      "top_z": 0.0,
+      "has_collision": false,
+      "clear_above_m": 0.21
+    },
+    {
+      "path": "/World/full_warehouse/SM_PaletteA_423/SM_PaletteA_01",
+      "type": "Mesh",
+      "x": [
+        5.4708,
+        6.4737
+      ],
+      "y": [
+        14.9821,
+        16.1954
+      ],
+      "z": [
+        0.0,
+        0.2112
+      ],
+      "top_z": 0.2112,
+      "has_collision": true,
+      "clear_above_m": 0.7439
+    },
+    {
+      "path": "/World/full_warehouse/Box_38952/SM_CardBoxA_01/SM_CardBoxA_01",
+      "type": "Mesh",
+      "x": [
+        5.5671,
+        6.4483
+      ],
+      "y": [
+        15.8329,
+        16.4666
+      ],
+      "z": [
+        0.21,
+        0.835
+      ],
+      "top_z": 0.835,
+      "has_collision": true,
+      "clear_above_m": 0.1201
+    },
+    {
+      "path": "/World/full_warehouse/Box_38954/SM_CardBoxA_01/SM_CardBoxA_01",
+      "type": "Mesh",
+      "x": [
+        5.5488,
+        6.4513
+      ],
+      "y": [
+        15.0417,
+        15.7058
+      ],
+      "z": [
+        0.21,
+        0.835
+      ],
+      "top_z": 0.835,
+      "has_collision": true,
+      "clear_above_m": 0.1201
+    },
+    {
+      "path": "/World/full_warehouse/SM_RackShelf_227/SM_RackShelf_01/SM_RackShelf_01/Section0",
+      "type": "Mesh",
+      "x": [
+        5.5957,
+        6.4269
+      ],
+      "y": [
+        15.0085,
+        18.6955
+      ],
+      "z": [
+        1.176,
+        1.2475
+      ],
+      "top_z": 1.2475,
+      "has_collision": true,
+      "clear_above_m": 0.0525
+    },
+    {
+      "path": "/World/full_warehouse/SM_RackShelf_227/SM_RackShelf_01/SM_RackShelf_01/Section1",
+      "type": "Mesh",
+      "x": [
+        5.5518,
+        6.4707
+      ],
+      "y": [
+        14.9475,
+        18.7564
+      ],
+      "z": [
+        1.2475,
+        1.3
+      ],
+      "top_z": 1.3,
+      "has_collision": true,
+      "clear_above_m": 0.25
+    },
+    {
+      "path": "/World/full_warehouse/SM_RackShelf_227/SM_RackShelf_01/SM_RackShelf_01/Section2",
+      "type": "Mesh",
+      "x": [
+        5.4729,
+        6.5497
+      ],
+      "y": [
+        14.852,
+        18.852
+      ],
+      "z": [
+        0.9551,
+        1.3254
+      ],
+      "top_z": 1.3254,
+      "has_collision": true,
+      "clear_above_m": 0.2246
+    },
+    {
+      "path": "/World/full_warehouse/Box_42666/SM_CardBoxC_01/SM_CardBoxC_01",
+      "type": "Mesh",
+      "x": [
+        5.4927,
+        5.9955
+      ],
+      "y": [
+        15.6072,
+        16.1101
+      ],
+      "z": [
+        1.3,
+        1.55
+      ],
+      "top_z": 1.55,
+      "has_collision": true,
+      "clear_above_m": 0.25
+    },
+    {
+      "path": "/World/full_warehouse/Box_42668/SM_CardBoxC_01/SM_CardBoxC_01",
+      "type": "Mesh",
+      "x": [
+        5.4939,
+        6.0054
+      ],
+      "y": [
+        15.1002,
+        15.6116
+      ],
+      "z": [
+        1.3,
+        1.55
+      ],
+      "top_z": 1.55,
+      "has_collision": true,
+      "clear_above_m": 0.25
+    },
+    {
+      "path": "/World/full_warehouse/Box_42680/SM_CardBoxC_01/SM_CardBoxC_01",
+      "type": "Mesh",
+      "x": [
+        6.0192,
+        6.5314
+      ],
+      "y": [
+        15.6097,
+        16.1219
+      ],
+      "z": [
+        1.3,
+        1.55
+      ],
+      "top_z": 1.55,
+      "has_collision": true,
+      "clear_above_m": 0.25
+    },
+    {
+      "path": "/World/full_warehouse/Box_42682/SM_CardBoxC_01/SM_CardBoxC_01",
+      "type": "Mesh",
+      "x": [
+        6.0289,
+        6.5392
+      ],
+      "y": [
+        15.0942,
+        15.6045
+      ],
+      "z": [
+        1.3,
+        1.55
+      ],
+      "top_z": 1.55,
+      "has_collision": true,
+      "clear_above_m": 0.25
+    },
+    {
+      "path": "/World/full_warehouse/Box_42694/SM_CardBoxC_01/SM_CardBoxC_01",
+      "type": "Mesh",
+      "x": [
+        5.4919,
+        6.0048
+      ],
+      "y": [
+        15.601,
+        16.1139
+      ],
+      "z": [
+        1.55,
+        1.8
+      ],
+      "top_z": 1.8,
+      "has_collision": true,
+      "clear_above_m": 0.6551
+    },
+    {
+      "path": "/World/full_warehouse/Box_42696/SM_CardBoxC_01/SM_CardBoxC_01",
+      "type": "Mesh",
+      "x": [
+        5.5003,
+        6.011
+      ],
+      "y": [
+        15.0876,
+        15.5984
+      ],
+      "z": [
+        1.55,
+        1.8
+      ],
+      "top_z": 1.8,
+      "has_collision": true,
+      "clear_above_m": 0.6551
+    },
+    {
+      "path": "/World/full_warehouse/Box_42708/SM_CardBoxC_01/SM_CardBoxC_01",
+      "type": "Mesh",
+      "x": [
+        6.0249,
+        6.5306
+      ],
+      "y": [
+        15.6092,
+        16.1149
+      ],
+      "z": [
+        1.55,
+        1.8
+      ],
+      "top_z": 1.8,
+      "has_collision": true,
+      "clear_above_m": 0.6551
+    },
+    {
+      "path": "/World/full_warehouse/Box_42710/SM_CardBoxC_01/SM_CardBoxC_01",
+      "type": "Mesh",
+      "x": [
+        6.0136,
+        6.5217
+      ],
+      "y": [
+        15.1054,
+        15.6135
+      ],
+      "z": [
+        1.55,
+        1.8
+      ],
+      "top_z": 1.8,
+      "has_collision": true,
+      "clear_above_m": 0.6551
+    },
+    {
+      "path": "/World/full_warehouse/Box_42732/SM_CardBoxD_04/SM_CardBoxD_04",
+      "type": "Mesh",
+      "x": [
+        5.4974,
+        5.885
+      ],
+      "y": [
+        15.8285,
+        16.0903
+      ],
+      "z": [
+        1.8,
+        1.9487
+      ],
+      "top_z": 1.9487,
+      "has_collision": true,
+      "clear_above_m": 0.5064
+    },
+    {
+      "path": "/World/full_warehouse/Box_42734/SM_CardBoxD_04/SM_CardBoxD_04",
+      "type": "Mesh",
+      "x": [
+        5.6336,
+        6.0139
+      ],
+      "y": [
+        15.5711,
+        15.8215
+      ],
+      "z": [
+        1.8,
+        1.9487
+      ],
+      "top_z": 1.9487,
+      "has_collision": true,
+      "clear_above_m": 0.5064
+    },
+    {
+      "path": "/World/full_warehouse/Box_42736/SM_CardBoxD_04/SM_CardBoxD_04",
+      "type": "Mesh",
+      "x": [
+        5.5793,
+        5.9629
+      ],
+      "y": [
+        15.3239,
+        15.5795
+      ],
+      "z": [
+        1.8,
+        1.9487
+      ],
+      "top_z": 1.9487,
+      "has_collision": true,
+      "clear_above_m": 0.5064
+    },
+    {
+      "path": "/World/full_warehouse/Box_42738/SM_CardBoxD_04/SM_CardBoxD_04",
+      "type": "Mesh",
+      "x": [
+        5.595,
+        5.9835
+      ],
+      "y": [
+        15.062,
+        15.3251
+      ],
+      "z": [
+        1.8,
+        1.9487
+      ],
+      "top_z": 1.9487,
+      "has_collision": true,
+      "clear_above_m": 0.5064
+    },
+    {
+      "path": "/World/full_warehouse/Box_42760/SM_CardBoxD_04/SM_CardBoxD_04",
+      "type": "Mesh",
+      "x": [
+        6.0671,
+        6.4495
+      ],
+      "y": [
+        15.8501,
+        16.1038
+      ],
+      "z": [
+        1.8,
+        1.9487
+      ],
+      "top_z": 1.9487,
+      "has_collision": true,
+      "clear_above_m": 0.5064
+    },
+    {
+      "path": "/World/full_warehouse/Box_42762/SM_CardBoxD_04/SM_CardBoxD_04",
+      "type": "Mesh",
+      "x": [
+        6.0887,
+        6.4694
+      ],
+      "y": [
+        15.596,
+        15.8472
+      ],
+      "z": [
+        1.8,
+        1.9487
+      ],
+      "top_z": 1.9487,
+      "has_collision": true,
+      "clear_above_m": 0.5064
+    },
+    {
+      "path": "/World/full_warehouse/Box_42764/SM_CardBoxD_04/SM_CardBoxD_04",
+      "type": "Mesh",
+      "x": [
+        6.0842,
+        6.4724
+      ],
+      "y": [
+        15.3404,
+        15.6029
+      ],
+      "z": [
+        1.8,
+        1.9487
+      ],
+      "top_z": 1.9487,
+      "has_collision": true,
+      "clear_above_m": 0.5064
+    },
+    {
+      "path": "/World/full_warehouse/Box_42766/SM_CardBoxD_04/SM_CardBoxD_04",
+      "type": "Mesh",
+      "x": [
+        6.0329,
+        6.4185
+      ],
+      "y": [
+        15.0741,
+        15.3327
+      ],
+      "z": [
+        1.8,
+        1.9487
+      ],
+      "top_z": 1.9487,
+      "has_collision": true,
+      "clear_above_m": 0.5064
+    },
+    {
+      "path": "/World/full_warehouse/SM_RackShelf_228/SM_RackShelf_01/SM_RackShelf_01/Section0",
+      "type": "Mesh",
+      "x": [
+        5.5957,
+        6.4269
+      ],
+      "y": [
+        15.0085,
+        18.6955
+      ],
+      "z": [
+        2.676,
+        2.7475
+      ],
+      "top_z": 2.7475,
+      "has_collision": true,
+      "clear_above_m": 0.0525
+    },
+    {
+      "path": "/World/full_warehouse/SM_RackShelf_228/SM_RackShelf_01/SM_RackShelf_01/Section1",
+      "type": "Mesh",
+      "x": [
+        5.5518,
+        6.4707
+      ],
+      "y": [
+        14.9475,
+        18.7564
+      ],
+      "z": [
+        2.7475,
+        2.8
+      ],
+      "top_z": 2.8,
+      "has_collision": true,
+      "clear_above_m": 0.26
+    },
+    {
+      "path": "/World/full_warehouse/SM_RackShelf_228/SM_RackShelf_01/SM_RackShelf_01/Section2",
+      "type": "Mesh",
+      "x": [
+        5.4729,
+        6.5497
+      ],
+      "y": [
+        14.852,
+        18.852
+      ],
+      "z": [
+        2.4551,
+        2.8254
+      ],
+      "top_z": 2.8254,
+      "has_collision": true,
+      "clear_above_m": 0.2346
+    },
+    {
+      "path": "/World/full_warehouse/SM_PaletteA_417/SM_PaletteA_02",
+      "type": "Mesh",
+      "x": [
+        5.5712,
+        6.4254
+      ],
+      "y": [
+        15.1098,
+        16.3582
+      ],
+      "z": [
+        2.8,
+        3.0087
+      ],
+      "top_z": 3.0087,
+      "has_collision": true,
+      "clear_above_m": 0.0513
+    },
+    {
+      "path": "/World/full_warehouse/Box_42642/SM_CardBoxD_04",
+      "type": "Mesh",
+      "x": [
+        5.5173,
+        5.8979
+      ],
+      "y": [
+        15.8262,
+        16.0771
+      ],
+      "z": [
+        3.06,
+        3.2087
+      ],
+      "top_z": 3.2087,
+      "has_collision": true,
+      "clear_above_m": null
+    },
+    {
+      "path": "/World/full_warehouse/Box_42652/SM_CardBoxD_05",
+      "type": "Mesh",
+      "x": [
+        5.8976,
+        6.2776
+      ],
+      "y": [
+        15.8267,
+        16.0767
+      ],
+      "z": [
+        3.06,
+        3.2087
+      ],
+      "top_z": 3.2087,
+      "has_collision": true,
+      "clear_above_m": null
+    },
+    {
+      "path": "/World/full_warehouse/Box_42654/SM_CardBoxD_05",
+      "type": "Mesh",
+      "x": [
+        6.0176,
+        6.3976
+      ],
+      "y": [
+        15.5757,
+        15.8257
+      ],
+      "z": [
+        3.06,
+        3.2087
+      ],
+      "top_z": 3.2087,
+      "has_collision": true,
+      "clear_above_m": null
+    },
+    {
+      "path": "/World/full_warehouse/Box_42644/SM_CardBoxC_02",
+      "type": "Mesh",
+      "x": [
+        5.5097,
+        6.0254
+      ],
+      "y": [
+        15.3179,
+        15.8336
+      ],
+      "z": [
+        3.06,
+        3.3709
+      ],
+      "top_z": 3.3709,
+      "has_collision": true,
+      "clear_above_m": null
+    }
+  ]
+}

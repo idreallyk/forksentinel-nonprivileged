@@ -1,0 +1,61 @@
+{
+  "lidar_prim": "/World/forklift_b_ROS/body/sensors/front_2d_lidar/RPLidar_S2E",
+  "prim_valid": true,
+  "prim_type": "OmniLidar",
+  "render_product": "<omni.replicator.core.scripts.utils.viewport_manager.HydraTexture object at 0x0000024CB768BF90>",
+  "annotators": {
+    "IsaacComputeRTXLidarFlatScan": {
+      "keys": [
+        "azimuthRange",
+        "depthRange",
+        "horizontalFov",
+        "horizontalResolution",
+        "intensitiesData",
+        "linearDepthData",
+        "numCols",
+        "numRows",
+        "rotationRate"
+      ]
+    },
+    "IsaacCreateRTXLidarScanBuffer": {
+      "keys": [
+        "azimuth",
+        "beamId",
+        "data",
+        "distance",
+        "elevation",
+        "emitterId",
+        "index",
+        "info",
+        "intensity",
+        "materialId",
+        "normal",
+        "objectId",
+        "timestamp",
+        "velocity"
+      ],
+      "data": {
+        "shape": [
+          3008,
+          3
+        ],
+        "dtype": "float32",
+        "finite_count": 9024
+      },
+      "distance": {
+        "shape": [
+          0
+        ],
+        "dtype": "float64",
+        "finite_count": 0
+      },
+      "azimuth": {
+        "shape": [
+          0
+        ],
+        "dtype": "float64",
+        "finite_count": 0
+      }
+    }
+  }
+}

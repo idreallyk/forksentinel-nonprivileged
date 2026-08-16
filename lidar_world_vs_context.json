@@ -1,0 +1,63 @@
+{
+  "scene": "C:\\Users\\70650\\Desktop\\Forklift_DATACOLLECTION\\full_warehouse.usd",
+  "results": [
+    {
+      "driver": "SimulationContext",
+      "frames": [
+        {
+          "step": 20,
+          "beams": 3200,
+          "valid": 2686,
+          "min_m": 0.911,
+          "max_m": 29.998,
+          "beyond_5m": 2266
+        },
+        {
+          "step": 40,
+          "beams": 3200,
+          "valid": 2683,
+          "min_m": 0.913,
+          "max_m": 29.992,
+          "beyond_5m": 2268
+        },
+        {
+          "step": 60,
+          "beams": 3200,
+          "valid": 2671,
+          "min_m": 0.914,
+          "max_m": 29.977,
+          "beyond_5m": 2253
+        }
+      ]
+    },
+    {
+      "driver": "World",
+      "frames": [
+        {
+          "step": 20,
+          "beams": 3200,
+          "valid": 2695,
+          "min_m": 0.908,
+          "max_m": 29.996,
+          "beyond_5m": 2279
+        },
+        {
+          "step": 40,
+          "beams": 3200,
+          "valid": 2669,
+          "min_m": 0.912,
+          "max_m": 29.982,
+          "beyond_5m": 2257
+        },
+        {
+          "step": 60,
+          "beams": 3200,
+          "valid": 2677,
+          "min_m": 0.913,
+          "max_m": 29.974,
+          "beyond_5m": 2264
+        }
+      ]
+    }
+  ]
+}

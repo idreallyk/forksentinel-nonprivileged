@@ -1,0 +1,36 @@
+# The NWPCA standard is copyrighted industry material.  The thresholds this
+# project consumes are recorded in refs/NWPCA_thresholds.md with a citation;
+# the document itself is not redistributed.
+refs/*.pdf
+refs/*.txt
+
+# Episode output: image sequences and lidar archives, gigabytes per run.  The
+# numbers that matter live in each run's meta.json, and the ones worth keeping
+# are summarised in results/.
+runs/
+
+# Training caches: rebuildable from the episodes with train_place_head.py.
+place_cache/
+pickup_r3_cache/
+place_head_v2/
+place_head_scratch/
+place_head_finetune/
+pickup_r3_head/
+
+__pycache__/
+*.pyc
+*.bak
+*.bak.py
+
+# Rendered video and raw logs from earlier phases: large, and superseded by
+# results/ (the numbers) and docs/ (the figures worth keeping).
+videos/
+logs/
+logs_full/
+*.mp4
+
+# Scratch probes and one-off plots from earlier phases.
+costmap.png
+costmap_face.png
+reachable.png
+smoke2_plan_vs_executed.png

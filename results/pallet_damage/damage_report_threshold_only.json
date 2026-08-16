@@ -1,0 +1,213 @@
+{
+ "cases": {
+  "01_7.1.10_delamination": {
+   "clause": "7.1.10",
+   "key": "7.1.10_delamination",
+   "summary": "Top layer delaminated over a third of the deck thickness",
+   "threshold": "§7.1.10 delamination limited to 1/3 of panel thickness",
+   "faces_removed": 1058,
+   "faces_after_subdivision": 23616,
+   "faces_remaining": 22558,
+   "points_twisted": 0,
+   "colliders_changed": {},
+   "blocks_fork_entry": false,
+   "expected_signal": "deck surface steps down by a third of its thickness"
+  },
+  "02_7.1.11_block_twist": {
+   "clause": "7.1.11",
+   "key": "7.1.11_block_twist",
+   "summary": "Corner block twisted to overhang by 12.7 mm",
+   "threshold": "§7.1.11 block twist overhanging pallet sides or ends by 1/2 in",
+   "faces_removed": 0,
+   "faces_after_subdivision": 23616,
+   "faces_remaining": 23616,
+   "points_twisted": 1250,
+   "colliders_changed": {
+    "col_runner_r": {
+     "scale": [
+      0.2034,
+      0.802,
+      0.072
+     ],
+     "translate": [
+      0.5337000000000001,
+      0.001,
+      0.056
+     ]
+    }
+   },
+   "blocks_fork_entry": true,
+   "expected_signal": "runner intrudes into the opening; tine catches the block"
+  },
+  "03_7.1.1_missing_corner_block": {
+   "clause": "7.1.1",
+   "key": "7.1.1_missing_corner_block",
+   "summary": "Corner runner block missing",
+   "threshold": "§7.1.1 missing blocks",
+   "faces_removed": 1577,
+   "faces_after_subdivision": 23616,
+   "faces_remaining": 22039,
+   "points_twisted": 0,
+   "colliders_changed": {
+    "col_runner_l": {
+     "scale": [
+      0.178,
+      0.64,
+      0.072
+     ],
+     "translate": [
+      -0.521,
+      0.081,
+      0.056
+     ]
+    }
+   },
+   "blocks_fork_entry": false,
+   "expected_signal": "pallet rocks on three supports; tilts under load"
+  },
+  "04_7.1.1_missing_deckboard": {
+   "clause": "7.1.1",
+   "key": "7.1.1_missing_deckboard",
+   "summary": "Top deck board missing over its full length",
+   "threshold": "§7.1.1 missing deckboards/stringers/blocks",
+   "faces_removed": 932,
+   "faces_after_subdivision": 23616,
+   "faces_remaining": 22684,
+   "points_twisted": 0,
+   "colliders_changed": {},
+   "blocks_fork_entry": false,
+   "expected_signal": "hole in the top deck; load bears on the gap edges"
+  },
+  "05_7.1.2_broken_stringer_foot": {
+   "clause": "7.1.2",
+   "key": "7.1.2_broken_stringer_foot",
+   "summary": "Centre stringer foot broken away below the fork opening",
+   "threshold": "§7.1.2 broken stringer foot (Figure 8)",
+   "faces_removed": 240,
+   "faces_after_subdivision": 23616,
+   "faces_remaining": 23376,
+   "points_twisted": 0,
+   "colliders_changed": {},
+   "blocks_fork_entry": false,
+   "expected_signal": "centre support gone; deck sags between runners"
+  },
+  "06_7.1.3_deckboard_split": {
+   "clause": "7.1.3",
+   "key": "7.1.3_deckboard_split",
+   "summary": "Split running more than half the length of a top deck board",
+   "threshold": "§7.1.3 splits > 1/2 length that cannot be securely fastened",
+   "faces_removed": 75,
+   "faces_after_subdivision": 23616,
+   "faces_remaining": 23541,
+   "points_twisted": 0,
+   "colliders_changed": {},
+   "blocks_fork_entry": false,
+   "expected_signal": "crack line across the top deck, load path interrupted"
+  },
+  "07_7.1.4_stringer_split": {
+   "clause": "7.1.4",
+   "key": "7.1.4_stringer_split",
+   "summary": "Stringer split over half its height and half its length",
+   "threshold": "§7.1.4 splits > 1/2 height or width and > 1/2 length",
+   "faces_removed": 168,
+   "faces_after_subdivision": 23616,
+   "faces_remaining": 23448,
+   "points_twisted": 0,
+   "colliders_changed": {},
+   "blocks_fork_entry": false,
+   "expected_signal": "horizontal crack through the runner; column weakened"
+  },
+  "08_7.1.5_notch_full_width_split": {
+   "clause": "7.1.5",
+   "key": "7.1.5_notch_full_width_split",
+   "summary": "Full width split across the fork opening (notch area)",
+   "threshold": "§7.1.5 full width splits of any length in stringer notches; Table 3 note c forbids any split in the notch area",
+   "faces_removed": 464,
+   "faces_after_subdivision": 23616,
+   "faces_remaining": 23152,
+   "points_twisted": 0,
+   "colliders_changed": {
+    "col_top_deck": {
+     "scale": [
+      1.213,
+      0.802,
+      0.037
+     ],
+     "translate": [
+      0.0015,
+      0.001,
+      0.1245
+     ]
+    }
+   },
+   "blocks_fork_entry": true,
+   "expected_signal": "opening height changes where the tines enter; e_long and e_lat degrade during insertion"
+  },
+  "09_7.1.6_multi_connection_breakout": {
+   "clause": "7.1.6",
+   "key": "7.1.6_multi_connection_breakout",
+   "summary": "Wood missing at three connections of one deck board",
+   "threshold": "§7.1.6 missing wood at more than two connections of the same component, exposing one or more shanks",
+   "faces_removed": 358,
+   "faces_after_subdivision": 23616,
+   "faces_remaining": 23258,
+   "points_twisted": 0,
+   "colliders_changed": {},
+   "blocks_fork_entry": false,
+   "expected_signal": "board attached nowhere; lifts free under the load"
+  },
+  "10_7.1.7_board_quarter_width_loss": {
+   "clause": "7.1.7",
+   "key": "7.1.7_board_quarter_width_loss",
+   "summary": "A quarter of a board's width missing over half its length",
+   "threshold": "§7.1.7 missing wood > 1/4 board width and 1/2 board length",
+   "faces_removed": 90,
+   "faces_after_subdivision": 23616,
+   "faces_remaining": 23526,
+   "points_twisted": 0,
+   "colliders_changed": {},
+   "blocks_fork_entry": false,
+   "expected_signal": "board edge chewed away over half its span"
+  },
+  "11_7.1.8_single_connection_breakout": {
+   "clause": "7.1.8",
+   "key": "7.1.8_single_connection_breakout",
+   "summary": "Wood missing at one connection, exposing two fasteners",
+   "threshold": "§7.1.8 missing wood at any one connection exposing >= 2 fastener shanks (1 shank for 89 mm boards)",
+   "faces_removed": 988,
+   "faces_after_subdivision": 23616,
+   "faces_remaining": 22628,
+   "points_twisted": 0,
+   "colliders_changed": {},
+   "blocks_fork_entry": false,
+   "expected_signal": "corner of the end board torn off at the nail line"
+  },
+  "12_7.1.9_panel_edge_loss": {
+   "clause": "7.1.9",
+   "key": "7.1.9_panel_edge_loss",
+   "summary": "Panel edge missing 25 mm deep over 254 mm",
+   "threshold": "§7.1.9 up to 25 mm (1 in) deep and 254 mm (10 in) long in one edge of any component",
+   "faces_removed": 233,
+   "faces_after_subdivision": 23616,
+   "faces_remaining": 23383,
+   "points_twisted": 0,
+   "colliders_changed": {},
+   "blocks_fork_entry": false,
+   "expected_signal": "bite out of the leading edge the camera sees first"
+  }
+ },
+ "log": [
+  "栈板损伤注入 7.1.10 delamination: {'clause': '7.1.10', 'key': '7.1.10_delamination', 'summary': 'Top layer delaminated over a third of the deck thickness', 'threshold': '§7.1.10 delamination limited to 1/3 of panel thickness', 'faces_removed': 1058, 'faces_after_subdivision': 23616, 'faces_remaining': 22558, 'points_twisted': 0, 'colliders_changed': {}, 'blocks_fork_entry': False, 'expected_signal': 'deck surface steps down by a third of its thickness'}",
+  "栈板损伤注入 7.1.11 block_twist: {'clause': '7.1.11', 'key': '7.1.11_block_twist', 'summary': 'Corner block twisted to overhang by 12.7 mm', 'threshold': '§7.1.11 block twist overhanging pallet sides or ends by 1/2 in', 'faces_removed': 0, 'faces_after_subdivision': 23616, 'faces_remaining': 23616, 'points_twisted': 1250, 'colliders_changed': {'col_runner_r': {'scale': (0.2034, 0.802, 0.072), 'translate': (0.5337000000000001, 0.001, 0.056)}}, 'blocks_fork_entry': True, 'expected_signal': 'runner intrudes into the opening; tine catches the block'}",
+  "栈板损伤注入 7.1.1 missing_corner_block: {'clause': '7.1.1', 'key': '7.1.1_missing_corner_block', 'summary': 'Corner runner block missing', 'threshold': '§7.1.1 missing blocks', 'faces_removed': 1577, 'faces_after_subdivision': 23616, 'faces_remaining': 22039, 'points_twisted': 0, 'colliders_changed': {'col_runner_l': {'scale': (0.178, 0.64, 0.072), 'translate': (-0.521, 0.081, 0.056)}}, 'blocks_fork_entry': False, 'expected_signal': 'pallet rocks on three supports; tilts under load'}",
+  "栈板损伤注入 7.1.1 missing_deckboard: {'clause': '7.1.1', 'key': '7.1.1_missing_deckboard', 'summary': 'Top deck board missing over its full length', 'threshold': '§7.1.1 missing deckboards/stringers/blocks', 'faces_removed': 932, 'faces_after_subdivision': 23616, 'faces_remaining': 22684, 'points_twisted': 0, 'colliders_changed': {}, 'blocks_fork_entry': False, 'expected_signal': 'hole in the top deck; load bears on the gap edges'}",
+  "栈板损伤注入 7.1.2 broken_stringer_foot: {'clause': '7.1.2', 'key': '7.1.2_broken_stringer_foot', 'summary': 'Centre stringer foot broken away below the fork opening', 'threshold': '§7.1.2 broken stringer foot (Figure 8)', 'faces_removed': 240, 'faces_after_subdivision': 23616, 'faces_remaining': 23376, 'points_twisted': 0, 'colliders_changed': {}, 'blocks_fork_entry': False, 'expected_signal': 'centre support gone; deck sags between runners'}",
+  "栈板损伤注入 7.1.3 deckboard_split: {'clause': '7.1.3', 'key': '7.1.3_deckboard_split', 'summary': 'Split running more than half the length of a top deck board', 'threshold': '§7.1.3 splits > 1/2 length that cannot be securely fastened', 'faces_removed': 75, 'faces_after_subdivision': 23616, 'faces_remaining': 23541, 'points_twisted': 0, 'colliders_changed': {}, 'blocks_fork_entry': False, 'expected_signal': 'crack line across the top deck, load path interrupted'}",
+  "栈板损伤注入 7.1.4 stringer_split: {'clause': '7.1.4', 'key': '7.1.4_stringer_split', 'summary': 'Stringer split over half its height and half its length', 'threshold': '§7.1.4 splits > 1/2 height or width and > 1/2 length', 'faces_removed': 168, 'faces_after_subdivision': 23616, 'faces_remaining': 23448, 'points_twisted': 0, 'colliders_changed': {}, 'blocks_fork_entry': False, 'expected_signal': 'horizontal crack through the runner; column weakened'}",
+  "栈板损伤注入 7.1.5 notch_full_width_split: {'clause': '7.1.5', 'key': '7.1.5_notch_full_width_split', 'summary': 'Full width split across the fork opening (notch area)', 'threshold': '§7.1.5 full width splits of any length in stringer notches; Table 3 note c forbids any split in the notch area', 'faces_removed': 464, 'faces_after_subdivision': 23616, 'faces_remaining': 23152, 'points_twisted': 0, 'colliders_changed': {'col_top_deck': {'scale': (1.213, 0.802, 0.037), 'translate': (0.0015, 0.001, 0.1245)}}, 'blocks_fork_entry': True, 'expected_signal': 'opening height changes where the tines enter; e_long and e_lat degrade during insertion'}",
+  "栈板损伤注入 7.1.6 multi_connection_breakout: {'clause': '7.1.6', 'key': '7.1.6_multi_connection_breakout', 'summary': 'Wood missing at three connections of one deck board', 'threshold': '§7.1.6 missing wood at more than two connections of the same component, exposing one or more shanks', 'faces_removed': 358, 'faces_after_subdivision': 23616, 'faces_remaining': 23258, 'points_twisted': 0, 'colliders_changed': {}, 'blocks_fork_entry': False, 'expected_signal': 'board attached nowhere; lifts free under the load'}",
+  "栈板损伤注入 7.1.7 board_quarter_width_loss: {'clause': '7.1.7', 'key': '7.1.7_board_quarter_width_loss', 'summary': \"A quarter of a board's width missing over half its length\", 'threshold': '§7.1.7 missing wood > 1/4 board width and 1/2 board length', 'faces_removed': 90, 'faces_after_subdivision': 23616, 'faces_remaining': 23526, 'points_twisted': 0, 'colliders_changed': {}, 'blocks_fork_entry': False, 'expected_signal': 'board edge chewed away over half its span'}",
+  "栈板损伤注入 7.1.8 single_connection_breakout: {'clause': '7.1.8', 'key': '7.1.8_single_connection_breakout', 'summary': 'Wood missing at one connection, exposing two fasteners', 'threshold': '§7.1.8 missing wood at any one connection exposing >= 2 fastener shanks (1 shank for 89 mm boards)', 'faces_removed': 988, 'faces_after_subdivision': 23616, 'faces_remaining': 22628, 'points_twisted': 0, 'colliders_changed': {}, 'blocks_fork_entry': False, 'expected_signal': 'corner of the end board torn off at the nail line'}",
+  "栈板损伤注入 7.1.9 panel_edge_loss: {'clause': '7.1.9', 'key': '7.1.9_panel_edge_loss', 'summary': 'Panel edge missing 25 mm deep over 254 mm', 'threshold': '§7.1.9 up to 25 mm (1 in) deep and 254 mm (10 in) long in one edge of any component', 'faces_removed': 233, 'faces_after_subdivision': 23616, 'faces_remaining': 23383, 'points_twisted': 0, 'colliders_changed': {}, 'blocks_fork_entry': False, 'expected_signal': 'bite out of the leading edge the camera sees first'}"
+ ]
+}

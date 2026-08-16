@@ -1,0 +1,244 @@
+{
+  "schema": "forksentinel_atomic_navigation_gate_v1",
+  "overall_pass": true,
+  "started_unix_s": 1786366714.818099,
+  "duration_s": 10.568176984786987,
+  "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]",
+  "planner": {
+    "path": "C:\\Users\\70650\\Desktop\\Forklift——20260810\\Forklift_ANOMALY\\nav_planner.py",
+    "sha256": "d71ac304e7c025adc19cec4900f797b2ad885817ccc78c1fd251ea70adc2f7ee",
+    "step_m": 0.35,
+    "steer_max_deg": 58.00000000000001,
+    "minimum_turn_radius_m": 1.138195540818447
+  },
+  "costmap": {
+    "path": "C:\\Users\\70650\\Desktop\\Forklift——20260810\\Forklift_ANOMALY\\mesh_occupancy.npz",
+    "sha256": "d90b6070d057bb77e20603839bf4c2789f2389c05423258bfefb2f288f842804",
+    "shape": [
+      581,
+      362
+    ],
+    "origin": [
+      -27.0,
+      -23.5
+    ],
+    "resolution_m": 0.1,
+    "occupied_cells": 16400
+  },
+  "checks": [
+    {
+      "name": "heading_wrap_across_pi",
+      "passed": true,
+      "duration_s": 0.00017750001279637218,
+      "details": {
+        "start_heading_deg": 179.0,
+        "end_heading_deg": -163.38130258781467,
+        "wrapped_delta_deg": 17.61869741218532,
+        "end_xy": [
+          -0.2763578040931892,
+          0.21251850025482086
+        ],
+        "forward_projection_m": 0.28002467270294584
+      }
+    },
+    {
+      "name": "reverse_steering_sign",
+      "passed": true,
+      "duration_s": 0.00011309998808428645,
+      "details": {
+        "velocity": -0.8,
+        "steer_rad": 0.8689764489873464,
+        "steer_deg": 49.788683023240225
+      }
+    },
+    {
+      "name": "gear_cusp_segment_and_stop",
+      "passed": true,
+      "duration_s": 0.0001488000270910561,
+      "details": {
+        "initial_command": [
+          0.8,
+          0.0
+        ],
+        "cusp_commands": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            -0.6000000000000001,
+            -0.0
+          ],
+          [
+            -0.6000000000000001,
+            -0.0
+          ],
+          [
+            -0.6000000000000001,
+            -0.0
+          ]
+        ],
+        "required_hold_steps": 5,
+        "observed_leading_stop_steps": 5,
+        "cusp_stop_count": 5,
+        "final_segment_index": 1,
+        "final_current_gear": -1
+      }
+    },
+    {
+      "name": "start_goal_fail_closed",
+      "passed": true,
+      "duration_s": 0.001817900047171861,
+      "details": {
+        "cases": [
+          {
+            "name": "occupied_start_footprint",
+            "path": null,
+            "expansions": 0
+          },
+          {
+            "name": "occupied_goal_footprint",
+            "path": null,
+            "expansions": 0
+          },
+          {
+            "name": "out_of_bounds_start",
+            "path": null,
+            "expansions": 0
+          },
+          {
+            "name": "out_of_bounds_goal",
+            "path": null,
+            "expansions": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "planner_determinism",
+      "passed": true,
+      "duration_s": 0.02413059998070821,
+      "details": {
+        "expansions": 12,
+        "points": 12,
+        "path_length_m": 3.85,
+        "gear_changes": 0,
+        "start_error_m": 0.0,
+        "start_heading_error_deg": 0.0,
+        "goal_error_m": 0.1499999999999999,
+        "goal_heading_error_deg": 0.0,
+        "maximum_segment_m": 0.3500000000000001,
+        "maximum_curvature_per_m": 0.0,
+        "curvature_limit_per_m": 0.8785836564435369,
+        "interpolated_pose_samples": 92,
+        "minimum_base_cell_cost": 0.0
+      }
+    },
+    {
+      "name": "real_warehouse_handoff_plans",
+      "passed": true,
+      "duration_s": 9.561505599995144,
+      "details": {
+        "cases": [
+          {
+            "name": "spawn_to_a4_pre_turn_unloaded",
+            "start": [
+              -4.3854,
+              2.9924,
+              3.141592653589793
+            ],
+            "goal": [
+              -5.959,
+              13.951,
+              1.5707963267948966
+            ],
+            "allow_reverse": false,
+            "expansions": 616,
+            "planning_time_s": 0.7082416999619454,
+            "closed_loop_replay": {
+              "steps_60hz": 1451,
+              "duration_s": 24.183333333333334,
+              "end_pose": [
+                -5.968218040248637,
+                13.701383609079876,
+                1.5744109459820663
+              ],
+              "position_error_m": 0.24978653863251682,
+              "heading_error_deg": 0.2071024239718357,
+              "minimum_clearance_m": 0.7292893338022742
+            },
+            "points": 37,
+            "path_length_m": 12.594544600601367,
+            "gear_changes": 0,
+            "start_error_m": 0.0,
+            "start_heading_error_deg": 0.0,
+            "goal_error_m": 0.15579914341003082,
+            "goal_heading_error_deg": 0.5283004395161323,
+            "maximum_segment_m": 0.35000000000000075,
+            "maximum_curvature_per_m": 0.8820548059008212,
+            "curvature_limit_per_m": 0.8785836564435369,
+            "interpolated_pose_samples": 293,
+            "minimum_base_cell_cost": 0.0
+          },
+          {
+            "name": "a4_transport_corridor_to_b4_pre_turn_loaded",
+            "start": [
+              -5.902,
+              9.277,
+              0.0
+            ],
+            "goal": [
+              3.105,
+              13.951,
+              1.5707963267948966
+            ],
+            "allow_reverse": false,
+            "expansions": 5153,
+            "planning_time_s": 7.235532099963166,
+            "closed_loop_replay": {
+              "steps_60hz": 1455,
+              "duration_s": 24.25,
+              "end_pose": [
+                3.0888829183425153,
+                13.703714133736293,
+                1.5707021493483548
+              ],
+              "position_error_m": 0.24781053241326592,
+              "heading_error_deg": 0.00539597021215955,
+              "minimum_clearance_m": 0.5292893457232032
+            },
+            "points": 39,
+            "path_length_m": 13.295645140731292,
+            "gear_changes": 0,
+            "start_error_m": 0.0,
+            "start_heading_error_deg": 0.0,
+            "goal_error_m": 0.0035040973312665405,
+            "goal_heading_error_deg": 0.8499120600416016,
+            "maximum_segment_m": 0.3500000000000001,
+            "maximum_curvature_per_m": 0.88205480590082,
+            "curvature_limit_per_m": 0.8785836564435369,
+            "interpolated_pose_samples": 312,
+            "minimum_base_cell_cost": 0.0
+          }
+        ]
+      }
+    }
+  ],
+  "failed_checks": []
+}

@@ -1,0 +1,467 @@
+{
+  "scene": "C:\\Users\\70650\\Desktop\\Forklift_DATACOLLECTION\\full_warehouse.usd",
+  "note": "graphs are active in the asset; the collector disables them per run",
+  "graphs": {
+    "/World/forklift_b_ROS/front_hawk": {
+      "active": true,
+      "nodes": [
+        {
+          "node": "on_playback_tick",
+          "node_type": "omni.graph.action.OnPlaybackTick",
+          "type": "omni.graph.action.OnPlaybackTick"
+        },
+        {
+          "node": "ros2_context",
+          "node_type": "isaacsim.ros2.bridge.ROS2Context",
+          "type": "isaacsim.ros2.bridge.ROS2Context"
+        },
+        {
+          "node": "left_camera_namespace",
+          "node_type": "omni.graph.nodes.ConstantString",
+          "type": "omni.graph.nodes.ConstantString"
+        },
+        {
+          "node": "left_camera_render_product",
+          "node_type": "isaacsim.core.nodes.IsaacCreateRenderProduct",
+          "type": "isaacsim.core.nodes.IsaacCreateRenderProduct"
+        },
+        {
+          "node": "right_camera_render_product",
+          "node_type": "isaacsim.core.nodes.IsaacCreateRenderProduct",
+          "type": "isaacsim.core.nodes.IsaacCreateRenderProduct"
+        },
+        {
+          "node": "left_camera_publish_image",
+          "node_type": "isaacsim.ros2.bridge.ROS2CameraHelper",
+          "topicName": "image_raw",
+          "type": "isaacsim.ros2.bridge.ROS2CameraHelper"
+        },
+        {
+          "node": "right_camera_namespace",
+          "node_type": "omni.graph.nodes.ConstantString",
+          "type": "omni.graph.nodes.ConstantString"
+        },
+        {
+          "node": "right_camera_publish_image",
+          "node_type": "isaacsim.ros2.bridge.ROS2CameraHelper",
+          "topicName": "image_raw",
+          "type": "isaacsim.ros2.bridge.ROS2CameraHelper"
+        },
+        {
+          "node": "right_camera_frame_id",
+          "node_type": "omni.graph.nodes.ConstantString",
+          "type": "omni.graph.nodes.ConstantString"
+        },
+        {
+          "node": "left_camera_frame_id",
+          "node_type": "omni.graph.nodes.ConstantString",
+          "type": "omni.graph.nodes.ConstantString"
+        },
+        {
+          "node": "isaac_read_imu_node",
+          "node_type": "isaacsim.sensors.physics.IsaacReadIMU",
+          "type": "isaacsim.sensors.physics.IsaacReadIMU"
+        },
+        {
+          "node": "ros2_publish_imu",
+          "node_type": "isaacsim.ros2.bridge.ROS2PublishImu",
+          "frameId": "front_stereo_imu",
+          "topicName": "front_stereo_camera/imu/data",
+          "type": "isaacsim.ros2.bridge.ROS2PublishImu"
+        },
+        {
+          "node": "isaac_read_simulation_time",
+          "node_type": "isaacsim.core.nodes.IsaacReadSimulationTime",
+          "type": "isaacsim.core.nodes.IsaacReadSimulationTime"
+        },
+        {
+          "node": "isaac_run_one_simualtion_frame",
+          "node_type": "isaacsim.core.nodes.OgnIsaacRunOneSimulationFrame",
+          "type": "isaacsim.core.nodes.OgnIsaacRunOneSimulationFrame"
+        },
+        {
+          "node": "ros2_camera_info_helper",
+          "node_type": "isaacsim.ros2.bridge.ROS2CameraInfoHelper",
+          "frameId": "front_stereo_camera:left_rgb",
+          "nodeNamespace": "/front_stereo_camera",
+          "topicName": "/left/camera_info",
+          "type": "isaacsim.ros2.bridge.ROS2CameraInfoHelper"
+        }
+      ]
+    },
+    "/World/forklift_b_ROS/ros_lidars": {
+      "active": true,
+      "nodes": [
+        {
+          "node": "ros2_context",
+          "node_type": "isaacsim.ros2.bridge.ROS2Context",
+          "type": "isaacsim.ros2.bridge.ROS2Context"
+        },
+        {
+          "node": "node_namespace",
+          "node_type": "omni.graph.nodes.ConstantString",
+          "type": "omni.graph.nodes.ConstantString"
+        },
+        {
+          "node": "right_2d_lidar_render_product",
+          "node_type": "isaacsim.core.nodes.IsaacCreateRenderProduct",
+          "type": "isaacsim.core.nodes.IsaacCreateRenderProduct"
+        },
+        {
+          "node": "publish_right_2d_lidar_scan",
+          "node_type": "isaacsim.ros2.bridge.ROS2RtxLidarHelper",
+          "frameId": "front_2d_lidar",
+          "topicName": "front_2d_lidar/scan",
+          "type": "isaacsim.ros2.bridge.ROS2RtxLidarHelper"
+        },
+        {
+          "node": "isaac_run_one_simualtion_frame",
+          "node_type": "isaacsim.core.nodes.OgnIsaacRunOneSimulationFrame",
+          "type": "isaacsim.core.nodes.OgnIsaacRunOneSimulationFrame"
+        },
+        {
+          "node": "on_playback_tick",
+          "node_type": "omni.graph.action.OnPlaybackTick",
+          "type": "omni.graph.action.OnPlaybackTick"
+        }
+      ]
+    },
+    "/World/forklift_b_ROS/transform_tree_odometry": {
+      "active": true,
+      "nodes": [
+        {
+          "node": "on_playback_tick",
+          "node_type": "omni.graph.action.OnPlaybackTick",
+          "type": "omni.graph.action.OnPlaybackTick"
+        },
+        {
+          "node": "ros2_publish_raw_transform_tree",
+          "node_type": "isaacsim.ros2.bridge.ROS2PublishRawTransformTree",
+          "type": "isaacsim.ros2.bridge.ROS2PublishRawTransformTree"
+        },
+        {
+          "node": "isaac_read_simulation_time",
+          "node_type": "isaacsim.core.nodes.IsaacReadSimulationTime",
+          "type": "isaacsim.core.nodes.IsaacReadSimulationTime"
+        },
+        {
+          "node": "tf_tree_base_link_to_chassis",
+          "node_type": "isaacsim.ros2.bridge.ROS2PublishTransformTree",
+          "type": "isaacsim.ros2.bridge.ROS2PublishTransformTree"
+        },
+        {
+          "node": "tf_tree_base_link_to_sensors",
+          "node_type": "isaacsim.ros2.bridge.ROS2PublishTransformTree",
+          "type": "isaacsim.ros2.bridge.ROS2PublishTransformTree"
+        },
+        {
+          "node": "ros2_context",
+          "node_type": "isaacsim.ros2.bridge.ROS2Context",
+          "type": "isaacsim.ros2.bridge.ROS2Context"
+        },
+        {
+          "node": "node_namespace",
+          "node_type": "omni.graph.nodes.ConstantString",
+          "type": "omni.graph.nodes.ConstantString"
+        },
+        {
+          "node": "ros2_publish_odometry",
+          "node_type": "isaacsim.ros2.bridge.ROS2PublishOdometry",
+          "type": "isaacsim.ros2.bridge.ROS2PublishOdometry"
+        },
+        {
+          "node": "isaac_compute_odometry_node",
+          "node_type": "isaacsim.core.nodes.IsaacComputeOdometry",
+          "type": "isaacsim.core.nodes.IsaacComputeOdometry"
+        }
+      ]
+    },
+    "/World/forklift_b_ROS/drive": {
+      "active": true,
+      "nodes": [
+        {
+          "node": "on_playback_tick",
+          "node_type": "omni.graph.action.OnPlaybackTick",
+          "type": "omni.graph.action.OnPlaybackTick"
+        },
+        {
+          "node": "isaac_compute_odometry_node",
+          "node_type": "isaacsim.core.nodes.IsaacComputeOdometry",
+          "type": "isaacsim.core.nodes.IsaacComputeOdometry"
+        },
+        {
+          "node": "make_array_01",
+          "node_type": "omni.graph.nodes.ConstructArray",
+          "type": "omni.graph.nodes.ConstructArray"
+        },
+        {
+          "node": "articulation_controller",
+          "node_type": "isaacsim.core.nodes.IsaacArticulationController",
+          "type": "isaacsim.core.nodes.IsaacArticulationController"
+        },
+        {
+          "node": "desired_lift",
+          "node_type": "omni.graph.nodes.ConstantDouble",
+          "type": "omni.graph.nodes.ConstantDouble"
+        },
+        {
+          "node": "articulation_controller_01",
+          "node_type": "isaacsim.core.nodes.IsaacArticulationController",
+          "type": "isaacsim.core.nodes.IsaacArticulationController"
+        },
+        {
+          "node": "ros2_subscribe_ackermanndrive",
+          "node_type": "isaacsim.ros2.bridge.ROS2SubscribeAckermannDrive",
+          "type": "isaacsim.ros2.bridge.ROS2SubscribeAckermannDrive"
+        },
+        {
+          "node": "ros2_context",
+          "node_type": "isaacsim.ros2.bridge.ROS2Context",
+          "type": "isaacsim.ros2.bridge.ROS2Context"
+        },
+        {
+          "node": "ackermann_controller",
+          "node_type": "isaacsim.robot.wheeled_robots.AckermannControllerDeprecated",
+          "type": "isaacsim.robot.wheeled_robots.AckermannControllerDeprecated"
+        },
+        {
+          "node": "make_array_02",
+          "node_type": "omni.graph.nodes.ConstructArray",
+          "type": "omni.graph.nodes.ConstructArray"
+        },
+        {
+          "node": "ros2_subscribe_joint_state",
+          "node_type": "isaacsim.ros2.bridge.ROS2SubscribeJointState",
+          "type": "isaacsim.ros2.bridge.ROS2SubscribeJointState"
+        },
+        {
+          "node": "articulation_controller_02",
+          "node_type": "isaacsim.core.nodes.IsaacArticulationController",
+          "type": "isaacsim.core.nodes.IsaacArticulationController"
+        }
+      ]
+    },
+    "/World/forklift_b_ROS/right_hawk": {
+      "active": true,
+      "nodes": [
+        {
+          "node": "on_playback_tick",
+          "node_type": "omni.graph.action.OnPlaybackTick",
+          "type": "omni.graph.action.OnPlaybackTick"
+        },
+        {
+          "node": "ros2_context",
+          "node_type": "isaacsim.ros2.bridge.ROS2Context",
+          "type": "isaacsim.ros2.bridge.ROS2Context"
+        },
+        {
+          "node": "left_camera_namespace",
+          "node_type": "omni.graph.nodes.ConstantString",
+          "type": "omni.graph.nodes.ConstantString"
+        },
+        {
+          "node": "left_camera_render_product",
+          "node_type": "isaacsim.core.nodes.IsaacCreateRenderProduct",
+          "type": "isaacsim.core.nodes.IsaacCreateRenderProduct"
+        },
+        {
+          "node": "right_camera_render_product",
+          "node_type": "isaacsim.core.nodes.IsaacCreateRenderProduct",
+          "type": "isaacsim.core.nodes.IsaacCreateRenderProduct"
+        },
+        {
+          "node": "left_camera_publish_image",
+          "node_type": "isaacsim.ros2.bridge.ROS2CameraHelper",
+          "topicName": "image_raw",
+          "type": "isaacsim.ros2.bridge.ROS2CameraHelper"
+        },
+        {
+          "node": "right_camera_namespace",
+          "node_type": "omni.graph.nodes.ConstantString",
+          "type": "omni.graph.nodes.ConstantString"
+        },
+        {
+          "node": "right_camera_publish_image",
+          "node_type": "isaacsim.ros2.bridge.ROS2CameraHelper",
+          "topicName": "image_raw",
+          "type": "isaacsim.ros2.bridge.ROS2CameraHelper"
+        },
+        {
+          "node": "right_camera_frame_id",
+          "node_type": "omni.graph.nodes.ConstantString",
+          "type": "omni.graph.nodes.ConstantString"
+        },
+        {
+          "node": "left_camera_frame_id",
+          "node_type": "omni.graph.nodes.ConstantString",
+          "type": "omni.graph.nodes.ConstantString"
+        },
+        {
+          "node": "isaac_read_simulation_time",
+          "node_type": "isaacsim.core.nodes.IsaacReadSimulationTime",
+          "type": "isaacsim.core.nodes.IsaacReadSimulationTime"
+        },
+        {
+          "node": "ros2_publish_imu",
+          "node_type": "isaacsim.ros2.bridge.ROS2PublishImu",
+          "frameId": "right_stereo_imu",
+          "topicName": "left_stereo_camera/imu/data",
+          "type": "isaacsim.ros2.bridge.ROS2PublishImu"
+        },
+        {
+          "node": "isaac_read_imu_node",
+          "node_type": "isaacsim.sensors.physics.IsaacReadIMU",
+          "type": "isaacsim.sensors.physics.IsaacReadIMU"
+        },
+        {
+          "node": "isaac_run_one_simualtion_frame",
+          "node_type": "isaacsim.core.nodes.OgnIsaacRunOneSimulationFrame",
+          "type": "isaacsim.core.nodes.OgnIsaacRunOneSimulationFrame"
+        },
+        {
+          "node": "ros2_camera_info_helper",
+          "node_type": "isaacsim.ros2.bridge.ROS2CameraInfoHelper",
+          "frameId": "right_stereo_camera:left_rgb",
+          "nodeNamespace": "/right_stereo_camera",
+          "topicName": "/left/camera_info",
+          "type": "isaacsim.ros2.bridge.ROS2CameraInfoHelper"
+        }
+      ]
+    },
+    "/World/forklift_b_ROS/left_hawk": {
+      "active": true,
+      "nodes": [
+        {
+          "node": "on_playback_tick",
+          "node_type": "omni.graph.action.OnPlaybackTick",
+          "type": "omni.graph.action.OnPlaybackTick"
+        },
+        {
+          "node": "ros2_context",
+          "node_type": "isaacsim.ros2.bridge.ROS2Context",
+          "type": "isaacsim.ros2.bridge.ROS2Context"
+        },
+        {
+          "node": "left_camera_namespace",
+          "node_type": "omni.graph.nodes.ConstantString",
+          "type": "omni.graph.nodes.ConstantString"
+        },
+        {
+          "node": "left_camera_render_product",
+          "node_type": "isaacsim.core.nodes.IsaacCreateRenderProduct",
+          "type": "isaacsim.core.nodes.IsaacCreateRenderProduct"
+        },
+        {
+          "node": "right_camera_render_product",
+          "node_type": "isaacsim.core.nodes.IsaacCreateRenderProduct",
+          "type": "isaacsim.core.nodes.IsaacCreateRenderProduct"
+        },
+        {
+          "node": "left_camera_publish_image",
+          "node_type": "isaacsim.ros2.bridge.ROS2CameraHelper",
+          "topicName": "image_raw",
+          "type": "isaacsim.ros2.bridge.ROS2CameraHelper"
+        },
+        {
+          "node": "right_camera_namespace",
+          "node_type": "omni.graph.nodes.ConstantString",
+          "type": "omni.graph.nodes.ConstantString"
+        },
+        {
+          "node": "right_camera_publish_image",
+          "node_type": "isaacsim.ros2.bridge.ROS2CameraHelper",
+          "topicName": "image_raw",
+          "type": "isaacsim.ros2.bridge.ROS2CameraHelper"
+        },
+        {
+          "node": "right_camera_frame_id",
+          "node_type": "omni.graph.nodes.ConstantString",
+          "type": "omni.graph.nodes.ConstantString"
+        },
+        {
+          "node": "left_camera_frame_id",
+          "node_type": "omni.graph.nodes.ConstantString",
+          "type": "omni.graph.nodes.ConstantString"
+        },
+        {
+          "node": "isaac_read_simulation_time",
+          "node_type": "isaacsim.core.nodes.IsaacReadSimulationTime",
+          "type": "isaacsim.core.nodes.IsaacReadSimulationTime"
+        },
+        {
+          "node": "ros2_publish_imu",
+          "node_type": "isaacsim.ros2.bridge.ROS2PublishImu",
+          "frameId": "left_stereo_imu",
+          "topicName": "right_stereo_camera/imu/data",
+          "type": "isaacsim.ros2.bridge.ROS2PublishImu"
+        },
+        {
+          "node": "isaac_read_imu_node",
+          "node_type": "isaacsim.sensors.physics.IsaacReadIMU",
+          "type": "isaacsim.sensors.physics.IsaacReadIMU"
+        },
+        {
+          "node": "isaac_run_one_simualtion_frame",
+          "node_type": "isaacsim.core.nodes.OgnIsaacRunOneSimulationFrame",
+          "type": "isaacsim.core.nodes.OgnIsaacRunOneSimulationFrame"
+        },
+        {
+          "node": "ros2_camera_info_helper",
+          "node_type": "isaacsim.ros2.bridge.ROS2CameraInfoHelper",
+          "frameId": "left_stereo_camera:left_rgb",
+          "nodeNamespace": "/left_stereo_camera",
+          "topicName": "/left/camera_info",
+          "type": "isaacsim.ros2.bridge.ROS2CameraInfoHelper"
+        }
+      ]
+    },
+    "/World/forklift_b_ROS/joint_state_pub": {
+      "active": true,
+      "nodes": [
+        {
+          "node": "OnTick",
+          "node_type": "omni.graph.action.OnPlaybackTick",
+          "type": "omni.graph.action.OnPlaybackTick"
+        },
+        {
+          "node": "ReadTime",
+          "node_type": "isaacsim.core.nodes.IsaacReadSimulationTime",
+          "type": "isaacsim.core.nodes.IsaacReadSimulationTime"
+        },
+        {
+          "node": "PubJS",
+          "node_type": "isaacsim.ros2.bridge.ROS2PublishJointState",
+          "topicName": "joint_states",
+          "type": "isaacsim.ros2.bridge.ROS2PublishJointState"
+        }
+      ]
+    },
+    "/World/ROS_Clock": {
+      "active": true,
+      "nodes": [
+        {
+          "node": "on_playback_tick",
+          "node_type": "omni.graph.action.OnPlaybackTick",
+          "type": "omni.graph.action.OnPlaybackTick"
+        },
+        {
+          "node": "ros2_publish_clock",
+          "node_type": "isaacsim.ros2.bridge.ROS2PublishClock",
+          "queueSize": "10",
+          "topicName": "clock",
+          "type": "isaacsim.ros2.bridge.ROS2PublishClock"
+        },
+        {
+          "node": "ros2_context",
+          "node_type": "isaacsim.ros2.bridge.ROS2Context",
+          "type": "isaacsim.ros2.bridge.ROS2Context"
+        },
+        {
+          "node": "isaac_read_simulation_time",
+          "node_type": "isaacsim.core.nodes.IsaacReadSimulationTime",
+          "type": "isaacsim.core.nodes.IsaacReadSimulationTime"
+        }
+      ]
+    }
+  }
+}
