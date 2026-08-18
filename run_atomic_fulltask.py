@@ -23,6 +23,8 @@ import os
 import sys
 from pathlib import Path
 
+import scan_rate_gate
+
 
 HERE = Path(__file__).resolve().parent
 COLLECTOR_DIR = Path(os.environ.get(
@@ -254,11 +256,18 @@ def nonprivileged_nav_transform(source: str, enabled: bool) -> str:
         "        _ATOMIC_CHECKPOINT()\n"
         "        _NONPRIV.checkpoint()\n",
     )
+    # Anchored on the task itself, not on any of the startup lines before it:
+    # the filter is seeded from the truth pose, so it has to be seeded from the
+    # pose the task actually begins at.  Anchored earlier it was seeded ahead of
+    # the lidar rate check, whose steps bypass the collector's step() and so
+    # tick no estimator -- the truck crept 2.485 m during the check and the
+    # filter kept the pose it had been given, 2.485 m behind, for the whole
+    # episode.  A local scan matcher searches +-0.12 m; it never came back.
     source = replace_once(
         source,
-        '            log(f"雷达激活首读: {_LIDAR_RECORDER.prime()}")\n',
-        '            log(f"雷达激活首读: {_LIDAR_RECORDER.prime()}")\n'
-        "            _NONPRIV.start()\n",
+        "            run_task()\n",
+        "            _NONPRIV.start()\n"
+        "            run_task()\n",
     )
     return replace_once(
         source,
@@ -356,6 +365,17 @@ def place_dock_transform(source: str, checkpoint: Path | None) -> str:
     )
 
 
+def skip_align_transform(source: str, enabled: bool) -> str:
+    """After align_to_pose, insert if the head is already inside the ceiling."""
+    if not enabled:
+        return source
+    return replace_once(
+        source,
+        "args = parser.parse_args()\n",
+        "args = parser.parse_args()\nargs.skip_align = True\n",
+    )
+
+
 def depth_dock_transform(source: str, checkpoint: Path | None) -> str:
     """Drive the pickup dock from the trained depth pose head.
 
@@ -412,23 +432,20 @@ def physical_cargo_transform(source: str, enabled: bool) -> str:
     RECONSTRUCTED.  The original was lost to an editing mistake on
     2026-08-16; this is re-derived from the collector's anchors, from the log
     lines the surviving runs emitted, and from the effects recorded in
-    运动学辅助剥离_工作记录.md.  It is validated behaviourally against those
-    runs, not byte-for-byte, so the runner's SHA256 no longer matches the one
-    recorded in runs/batch1_*/meta.json.
-
-    What it has to achieve, all of it observable in a completed run:
+    运动学辅助剥离_工作记录.md.  Behavioural contract, not byte-for-byte:
 
     * ``args.physical_cargo`` set, which the adapter reads to swap
       ``attach_cargo`` for a contact carry;
-    * the VLA friction materials and the hand-built primitive colliders built
-      even though ``--vla-v2`` is off, because the atomic run needs the known
-      fork-pocket geometry and a retunable fork contact material;
-    * the connected lift mesh's convex-decomposition collider replaced by the
-      two measured tines, otherwise a false wall 0.47 m behind the tips stops
-      every insertion;
-    * the lift joint's lower limit relaxed from -0.150 to -0.175, without
-      which the pallet is still 9.5 mm off the floor at release and the tines
-      drag it back out of the destination slot.
+    * six ``if args.vla_v2:`` gates widened (friction materials, pallet and
+      box asset collisions, pallet cube friction, cardbox primitive collider,
+      lift-mesh collider) so the atomic run gets known fork-pocket geometry
+      without setting ``--vla-v2`` (INSTALL rejects it);
+    * the inner ``vla_v3`` tine branch opened, otherwise the connected convex
+      hull seals the gap between the tines and walls the pallet at 0.47 m
+      behind the tips;
+    * the lift joint's lower limit relaxed from -0.150 to -0.175.  Path is
+      ``{FORKLIFT}/lift_joint``, read off the scene (lift_limits.json /
+      probe_lift_joint.py), not guessed under lift_joints/.
     """
     if not enabled:
         return source
@@ -463,6 +480,16 @@ def physical_cargo_transform(source: str, enabled: bool) -> str:
         "    if args.vla_v2 or args.physical_cargo:\n"
         "        disable_referenced_asset_collisions(box)\n",
     )
+    # The cardbox's own primitive collider.  Without it the layout check counts
+    # five of the six colliders it expects, and it is right to refuse: the box
+    # would have no collision at all and could not rest on the pallet.
+    source = replace_once(
+        source,
+        "    if args.vla_v2:\n"
+        "        center = [(local_lo[i] + local_hi[i]) / 2.0 for i in range(3)]\n",
+        "    if args.vla_v2 or args.physical_cargo:\n"
+        "        center = [(local_lo[i] + local_hi[i]) / 2.0 for i in range(3)]\n",
+    )
     source = replace_once(
         source,
         "            if args.vla_v2:\n"
@@ -477,14 +504,22 @@ def physical_cargo_transform(source: str, enabled: bool) -> str:
         source,
         "log(f\"DOF: {robot.dof_names}\")\n",
         "log(f\"DOF: {robot.dof_names}\")\n"
-        "_lift_joint_prim = stage.GetPrimAtPath(\n"
-        "    f\"{FORKLIFT}/lift_joints/lift_joint\")\n"
-        "if _lift_joint_prim and _lift_joint_prim.IsValid():\n"
-        "    _lift_limit = UsdPhysics.PrismaticJoint(_lift_joint_prim)\n"
-        "    _lift_lower_old = _lift_limit.GetLowerLimitAttr().Get()\n"
-        "    _lift_limit.GetLowerLimitAttr().Set(-0.175)\n"
-        "    log(f\"升降关节限位 {_lift_lower_old:.4f} -> -0.1750 \"\n"
-        "        \"(仅本次运行, 不写回场景文件)\")\n",
+        # Read off the scene with probe_lift_joint.py, not guessed: the joint
+        # sits directly under the articulation root, unlike the wheel joints
+        # which are grouped under back_wheel_joints/.  Guessing that grouping
+        # left the limit at -0.150, the mast could not reach the -0.170 release
+        # height, and the pallet was let go 20 mm high -- 186 mm of delivery
+        # error against the baseline's 53.
+        "_lift_joint_prim = stage.GetPrimAtPath(f\"{FORKLIFT}/lift_joint\")\n"
+        "if not (_lift_joint_prim and _lift_joint_prim.IsValid()):\n"
+        "    raise RuntimeError(\n"
+        "        f\"lift joint not found at {FORKLIFT}/lift_joint; \"\n"
+        "        \"physical cargo needs its lower limit relaxed\")\n"
+        "_lift_limit = UsdPhysics.PrismaticJoint(_lift_joint_prim)\n"
+        "_lift_lower_old = _lift_limit.GetLowerLimitAttr().Get()\n"
+        "_lift_limit.GetLowerLimitAttr().Set(-0.175)\n"
+        "log(f\"升降关节限位 {_lift_lower_old:.4f} -> -0.1750 \"\n"
+        "    \"(仅本次运行, 不写回场景文件)\")\n",
     )
 
     # The whole lift-collider block sits under its own args.vla_v2 gate, so
@@ -517,9 +552,21 @@ def lidar_recording_transform(source: str, enabled: bool) -> str:
     were spent discovering that any other order returns a frozen buffer -- see
     lidar_recorder.LidarRecorder for the measurements.  The first read is part
     of the contract, which is why its report is logged rather than discarded.
+
+    The full-task path is ``calibrate(); run_task()``.  It never calls
+    ``warmup_cameras()`` (that is ``--segment`` / ``--cam-sweep`` only), so a
+    rebuild injected there is dead code and ``prime()`` then reads 0 beams
+    against the baseline's 3200.  Rebuild and a 16-frame rendered warmup land
+    on the full-task branch, after calibrate has already stepped the world.
     """
     if not enabled:
         return source
+
+    # Resolved here rather than inside the episode: the floor is a summary of
+    # the run tree, and walking it costs a minute that does not belong in a
+    # started run.  Baked into the source so the run records the value it was
+    # held to.
+    floor_hz = scan_rate_gate.load().floor_hz
 
     # Attached where the camera annotators are, so the lidar's render product is
     # built in the same Replicator pass and before the timeline starts.
@@ -538,16 +585,26 @@ def lidar_recording_transform(source: str, enabled: bool) -> str:
         "log(\"车载 2D 雷达记录已启用 (annotator 先挂载, 再 play, 与探针同序)\")\n",
     )
 
-    # Rebuilt from inside the camera warmup, once the world has been stepping.
-    # LidarRecorder.rebuild documents why: attached once and left alone, the
-    # annotator hands back a frozen buffer for an entire 48 m run.
+    # Render every physics step while recording, not just the steps that save a
+    # frame.  The collector skips three renders in four to halve the wall clock
+    # (its own note: ~23 min -> ~10 min), which is free for the cameras -- they
+    # are read on the frames that are saved -- and is not free for this sensor.
+    # The RTX lidar advances per rendered frame rather than per second of
+    # simulated time, a fixed six renders to the sweep, so the render cadence is
+    # the scan rate divided by six: 60 Hz of rendering delivers the 10 Hz the
+    # annotator advertises, and 15 Hz delivers 2.5.  Measured both ways in the
+    # same episode -- the pre-task probe renders every step and read 9.92 Hz,
+    # then the task read 2.50 from its first window to its last.
+    #
+    # That quarter rate is the whole regression against the 24/25 batch, which
+    # ran at 10.00 Hz: the localizer lands at 165.9 mm instead of 56.9 mm, the
+    # nav hand-off at 134 mm instead of 50, and the dock needs four approaches
+    # instead of one.  The wall clock is the price of the sensor.
     source = replace_once(
         source,
-        "    log(\"重建 follow render product"
-        "(初始第3路在录制阶段会停摆, 重建的则正常)\")\n",
-        "    log(\"重建 follow render product"
-        "(初始第3路在录制阶段会停摆, 重建的则正常)\")\n"
-        "    _LIDAR_RECORDER.rebuild()\n",
+        "        will_render = (not recording) or "
+        "((step_count + 1) % args.save_every == 0)\n",
+        "        will_render = True  # lidar sweeps per render frame\n",
     )
 
     # One scan per recorded frame, keyed to the same frame index the pose is
@@ -555,7 +612,9 @@ def lidar_recording_transform(source: str, enabled: bool) -> str:
     # The bare frames_fp.write line appears twice -- save_frame and the VLA
     # transition writer -- so the anchor carries enough of save_frame's own
     # record to be unique, while stopping short of the joints block that a
-    # later transform rewrites.
+    # later transform rewrites.  Capture sits after world.step() has returned
+    # (save_frame is called from step() past that point) and after the extra
+    # world.render() flush that save_frame already does for the cameras.
     source = replace_once(
         source,
         '                   "wheel_vel": round(float(jv[I_DRIVE]), 3)},\n'
@@ -567,13 +626,45 @@ def lidar_recording_transform(source: str, enabled: bool) -> str:
         '    frames_fp.write(json.dumps(rec, ensure_ascii=False) + "\\n")\n',
     )
 
-    # Read once after calibration, before the task starts.
+    # Full-task branch only.  calibrate() steps with render=False, so a prime
+    # immediately afterwards is an empty buffer; rebuild + 16 rendered frames
+    # matches the probe that reads 3200 beams.
+    #
+    # Priming proves the sensor answers, not that it is turning.  It comes up
+    # frozen, at a quarter of nominal, at nominal, or frame-locked to the
+    # renderer above it, and which one it is decides the episode: of 84
+    # recorded runs the 36 below the measured floor localized to 165.9 mm
+    # against 56.9 mm for the 48 above it, and the whole docking regression --
+    # a 194 mm hand-off instead of 49 mm, four approaches instead of one --
+    # follows from that one number.  Nothing downstream can recover it: the
+    # scan matcher's search is local, so a pose biased by the sensor's own lag
+    # is where it stays.  So the rate is measured before the task starts, at a
+    # cost of a second and a half, and the run refuses to begin without it.
+    #
+    # Then the truck is put back on its spawn mark.  Rebuilding the render
+    # product resyncs the articulation and it creeps -- 2.485 m of it, the same
+    # to the millimetre in two runs -- which both moves the start pose off the
+    # one every earlier run began from and, because these steps bypass the
+    # collector's step() and so tick no estimator, strands the filter at a pose
+    # the truck has left.  Restoring the mark is the collector's own idiom for
+    # this, lifted from the end of calibrate().
     source = replace_once(
         source,
         "            calibrate()\n"
         "            run_task()\n",
         "            calibrate()\n"
+        "            _LIDAR_RECORDER.rebuild()\n"
+        "            for _ in range(16):\n"
+        "                world.step(render=True)\n"
         "            log(f\"雷达激活首读: {_LIDAR_RECORDER.prime()}\")\n"
+        "            _LIDAR_RECORDER.require_live(\n"
+        f"                lambda: world.step(render=True), {floor_hz!r}, DT)\n"
+        "            robot.set_world_pose(SPAWN_POS, SPAWN_QUAT)\n"
+        "            robot.set_joint_velocities(np.zeros(robot.num_dof))\n"
+        "            for _ in range(30):\n"
+        "                command(0, 0)\n"
+        "                world.step(render=True)\n"
+        "            log(f\"雷达校验完成, 已回到出生点 {get_pose()[:2]}\")\n"
         "            run_task()\n",
     )
 
@@ -593,7 +684,8 @@ def transformed_source(physical_cargo: bool = False,
                        depth_pose_head: Path | None = None,
                        place_pose_head: Path | None = None,
                        no_truth_gates: bool = False,
-                       pallet_damage: str | None = None) -> str:
+                       pallet_damage: str | None = None,
+                       skip_align: bool = False) -> str:
     actual = sha256_file(SOURCE)
     if actual != EXPECTED_COLLECTOR_SHA256:
         raise RuntimeError(
@@ -696,6 +788,7 @@ def transformed_source(physical_cargo: bool = False,
     source = place_dock_transform(source, place_pose_head)
     source = no_truth_gates_transform(source, no_truth_gates)
     source = pallet_damage_transform(source, pallet_damage)
+    source = skip_align_transform(source, skip_align)
     audit_atomic_orchestrator(source)
     return source
 
@@ -750,6 +843,7 @@ def main() -> None:
     depth_dock = "--depth-dock" in sys.argv
     place_dock = "--place-dock" in sys.argv
     no_truth_gates = "--no-truth-gates" in sys.argv
+    skip_align = "--skip-align" in sys.argv
     pallet_damage = None
     if "--pallet-damage" in sys.argv:
         index = sys.argv.index("--pallet-damage")
@@ -761,7 +855,7 @@ def main() -> None:
         arg for arg in sys.argv
         if arg not in ("--physical-cargo", "--ros2-sensors", "--record-lidar",
                        "--nonprivileged-nav", "--depth-dock", "--place-dock",
-                       "--no-truth-gates")
+                       "--no-truth-gates", "--skip-align")
     ]
     checkpoint = None
     if depth_dock:
@@ -776,7 +870,7 @@ def main() -> None:
                 f"placement pose head checkpoint is missing: {place_checkpoint}")
     source = transformed_source(physical_cargo, ros2_sensors, record_lidar,
                                 nonprivileged_nav, checkpoint, place_checkpoint,
-                                no_truth_gates, pallet_damage)
+                                no_truth_gates, pallet_damage, skip_align)
     namespace = {
         "__name__": "__main__",
         "__file__": str(SOURCE),

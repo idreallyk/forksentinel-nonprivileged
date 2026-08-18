@@ -90,6 +90,18 @@ class NonPrivilegedPose:
         self._moved_d = 0.0
         self._moved_a = 0.0
         self.refines_skipped_stationary = 0
+        # The same reasoning as the motion gate above, applied to the sensor
+        # instead of the truck: matching a scan that has already been matched
+        # is not an observation.  Standing still was only the case where that
+        # was easy to see.  When the annotator falls behind its nominal 10 Hz
+        # -- which it does, and silently -- the truck drives on while the
+        # buffer repeats, and every re-match drags the estimate back to where
+        # the scan was taken.  Measured across 71 runs: those whose opening
+        # scans repeat stop 162.7 mm from the nav goal against 52.6 mm for
+        # those whose scans are live, which is most of the way to explaining
+        # why the docking approach now needs four times the retries.
+        self._last_scan: np.ndarray | None = None
+        self.scans_repeated = 0
 
     # -- lifecycle ---------------------------------------------------------
 
@@ -159,12 +171,19 @@ class NonPrivilegedPose:
         if self._moved_d < self.update_min_d and self._moved_a < self.update_min_a:
             self.refines_skipped_stationary += 1
             return
-        self._moved_d = 0.0
-        self._moved_a = 0.0
 
         ranges = self.lidar.latest()
         if ranges is None:
             return
+        if self._last_scan is not None and np.array_equal(ranges, self._last_scan):
+            self.scans_repeated += 1
+            return
+        self._last_scan = ranges
+        # Cleared only now that a scan is actually going to be matched: a
+        # missing or repeated frame should postpone the fix, not consume the
+        # motion that had earned it.
+        self._moved_d = 0.0
+        self._moved_a = 0.0
         if self.azimuth is None:
             geometry = self.lidar.geometry or {}
             lo, hi = geometry.get("azimuth_range_rad", (-180.0, 179.8875))
@@ -203,6 +222,7 @@ class NonPrivilegedPose:
             "enabled": True,
             "updates": self.updates,
             "refines_skipped_stationary": self.refines_skipped_stationary,
+            "refines_skipped_repeated_scan": self.scans_repeated,
             "update_min_d_m": self.update_min_d,
             "update_min_a_rad": self.update_min_a,
             "final_position_error_m": round(math.hypot(ex - tx, ey - ty), 4),

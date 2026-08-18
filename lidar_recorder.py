@@ -49,6 +49,7 @@ class LidarRecorder:
         self._ranges: list[np.ndarray] = []
         self._frame_indices: list[int] = []
         self._width: Optional[int] = None
+        self.rate_report: Optional[dict] = None
         if eager:
             self._ensure_attached()
 
@@ -182,6 +183,86 @@ class LidarRecorder:
             report["pose_error"] = repr(exc)
         return report
 
+    def measure_rate(self, step: Any, frames: int = 150,
+                     dt: float = 1.0 / 60.0) -> dict:
+        """Step the world and count how often the scan actually changes.
+
+        "scan_varies_across_frames" only asks whether the buffer ever moves,
+        and it says True for a sensor delivering a quarter of its returns:
+        what a consumer needs to know is the rate.  Counted over stepped
+        frames rather than trusted from the annotator's own rotationRate,
+        which reports the nominal 10 Hz whatever the stream is doing.
+        """
+        previous = None
+        changes = 0
+        reads = 0
+        for _ in range(int(frames)):
+            step()
+            ranges = self.latest()
+            if ranges is None:
+                continue
+            reads += 1
+            if previous is not None and not np.array_equal(ranges, previous):
+                changes += 1
+            previous = ranges
+        # Timed over the frames that were actually read, not the frames
+        # stepped: a rebuild puts the warmup back, and counting its silent
+        # frames as elapsed time would report a healthy sensor as slow.
+        elapsed = max(reads - 1, 0) * float(dt)
+        return {
+            "frames": int(frames),
+            "reads": reads,
+            "scan_changes": changes,
+            "rate_hz": round(changes / elapsed, 2) if elapsed > 0 else 0.0,
+            "nominal_rate_hz": float((self.geometry or {}).get(
+                "rotation_rate_hz", 0.0)),
+        }
+
+    def require_live(self, step: Any, floor_hz: float,
+                     dt: float = 1.0 / 60.0, attempts: int = 3) -> dict:
+        """Refuse to start a run on a sensor that is not turning at its rate.
+
+        The stream comes up frozen, at a quarter of nominal, at nominal, or
+        frame-locked to the renderer above it, and which one is decided at
+        startup.  Of 84 recorded runs the 36 below the floor localized to
+        165.9 mm against 56.9 mm for the 48 above it, and every downstream
+        symptom -- the wide dock hand-off, the extra approaches, the timeouts
+        -- follows from that.  It costs seconds to measure here and twelve
+        minutes to discover afterwards, so it is measured here, and a rebuild
+        is spent on it before the episode rather than after.
+
+        The floor comes from ``scan_rate_gate``, which reads it off those runs;
+        it is passed in rather than looked up so that the value is fixed before
+        the episode starts and recorded with it.
+
+        Measured with the truck parked, which costs nothing: the buffer turns
+        over on the sensor's own schedule, not the scene's -- across the runs
+        the scan changes just as often while standing still (0.65) as while
+        driving (0.67).
+        """
+        report = {}
+        for attempt in range(1, int(attempts) + 1):
+            report = self.measure_rate(step, dt=dt)
+            report["attempt"] = attempt
+            report["floor_hz"] = float(floor_hz)
+            if report["rate_hz"] >= floor_hz:
+                report["accepted"] = True
+                self.rate_report = report
+                if self.logger is not None:
+                    self.logger(f"雷达刷新率校验通过: {report}")
+                return report
+            if self.logger is not None:
+                self.logger(
+                    f"雷达刷新率 {report['rate_hz']:.2f}Hz 低于下限 "
+                    f"{floor_hz:.2f}Hz, 重建渲染产品后重测 (第 {attempt} 次)")
+            self.rebuild()
+        report["accepted"] = False
+        self.rate_report = report
+        raise RuntimeError(
+            f"lidar delivering {report.get('rate_hz')} Hz against a floor of "
+            f"{floor_hz:.2f} Hz after {attempts} attempts; the scan-matched "
+            f"pose cannot be trusted, so the episode is not worth running")
+
     def capture(self, frame_index: int) -> bool:
         """Append the current scan.  Returns False if it was not ready."""
         self._ensure_attached()
@@ -260,5 +341,12 @@ class LidarRecorder:
             "beyond_1m_pct": round(100.0 * float(long_range.mean()), 2),
             "max_range_m": round(float(stack.max()), 3),
             "scan_varies_across_frames": varying,
+            # What the stream repeats is the number that matters downstream:
+            # a scan matched twice moves the estimate to where the truck was.
+            "repeated_frames_pct": round(100.0 * float(np.mean([
+                np.array_equal(stack[i], stack[i - 1])
+                for i in range(1, stack.shape[0])])), 2)
+            if stack.shape[0] > 1 else 0.0,
+            "startup_rate": self.rate_report,
             "geometry": self.geometry,
         }

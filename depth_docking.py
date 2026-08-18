@@ -39,6 +39,8 @@ from typing import Any, Callable, Optional
 
 import numpy as np
 
+import insert_gate
+
 # --- v3 constants, copied from the validated policy ------------------------
 # Phase switches, measured on the training split; identical across all ten
 # rack/slot configurations.  e_long grows as the truck advances.
@@ -66,13 +68,28 @@ POLICY_HZ = 15.0
 # steer on it.
 E_LONG_TRAINED = (-1.3617, 0.2516)
 
-# The insertion phase's training support tops out at 23.5 mm of cross-track:
-# the expert always nulls the error before it lowers the forks, so the data
-# contains no example of inserting with one, and the head cannot correct what
-# it has never seen.  Entering at 23.4 mm drove the truck 0.75 m past the stop
-# and into the rack (runs/fullnonpriv5); entering at 3.1 mm worked
-# (runs/fullnonpriv3).  Hand over well inside the support, not at its edge.
-INSERT_ENTRY_TOLERANCE_M = 0.008
+# How much cross-track may be carried into the pockets is measured from the
+# runs, in insert_gate.py, not set here.  Every literal this file used to carry
+# was argued from the same two episodes -- 3.1 mm worked, 23.4 mm drove into
+# the rack -- and each tightening cost more than it bought: at 10 mm eleven
+# runs bounced off the gate three to seven times and timed out without ever
+# lowering the forks, while the 34 insertions that did complete handed over
+# anywhere from 0.7 to 19.9 mm with no trend in what they delivered.
+
+# What actually loses an insertion is the estimate, not the hand-over.  In all
+# three episodes that ended 0.75 m past the pallet the head's e_long collapsed
+# by ~0.14 m after the mast came down and stayed there, and because the phase
+# was keyed on e_long alone the controller quietly reverted to the align law --
+# 20 deg of lock against 12, on a reading that was no longer measuring the
+# pallet -- and drove on it until the timeout.  Two observations catch that.
+# The mast is down and the truck is between the pockets, so the phase is
+# latched at the hand-over rather than re-derived from a number that can move.
+# And the truck only ever drives forward across the insertion, so e_long can
+# only rise: a sustained fall is proof the estimate is gone, not that the
+# pallet moved.  The head's own e_long p95 is 15.6 mm, so 50 mm is three times
+# the noise it admits to, against the 140 mm the lost runs actually fell.
+LOST_ESTIMATE_DROP_M = 0.050
+LOST_ESTIMATE_READS = 3
 
 # What the truck can actually correct before the hand-over.  It arrives 0.70 m
 # from the pallet and the insertion itself needs 0.77 m of that, leaving 0.15 m
@@ -84,9 +101,46 @@ INSERT_ENTRY_TOLERANCE_M = 0.008
 # (runs/fullnonpriv7).  Reversing and re-approaching does have room -- the truck
 # has just driven that stretch -- and every retry is flown on the head's own
 # estimate rather than the scan matcher's.
-RETRY_BACKOFF_M = 0.55
+# 0.55 m was enough to walk 34 mm down to ~19 mm and then plateaued
+# (reval_8104: 34 → 20 → 19).  The heading term in the align law dominates
+# at that residual (3° of yaw outweighs 19 mm of cross-track), so another
+# identical 0.55 m approach cannot null both.  A longer reverse buys the
+# runway the aisle actually has -- the truck just drove it.
+RETRY_BACKOFF_M = 0.85
 RETRY_SPEED = 0.25
-MAX_RETRIES = 3
+# The reverse leg holds the dock line instead of retreating straight.  Rear
+# steering responds directly in reverse -- the steered wheel leads the motion
+# -- which is why the collector's own reverse_line holds a line over 6 m legs
+# (skill 008).  These are its constants: lateral error maps to a heading
+# offset into the line (0.25 rad/m, capped 0.15 rad) and the heading loop
+# closes on that.  A straight retreat re-prints the entry error and each
+# forward approach only removes ~35% of it (reval6_8104: 110 -> 75 -> 58 mm),
+# so the convergence has to come from somewhere; reversing at 0.25 m/s with
+# the offset capped buys up to ~12 cm of cross-track per retreat.
+BACKOFF_LINE_GAIN = 0.25
+BACKOFF_LINE_MAX_RAD = 0.15
+BACKOFF_STEER_GAIN = 1.5
+# Combined align law cancels here: with residual yaw the steer zeroes at
+# e_lat = (2/3)*e_yaw, and reval3_8104 parked exactly there -- 2.26 deg of
+# yaw, 26.1 mm of cross-track, four identical approaches.  Yaw below 0.4 deg
+# moves that equilibrium under 5 mm, inside the 8 mm hand-over, so the trim
+# repeats until the head reads the residual inside this tolerance.
+YAW_TRIM_TOLERANCE_RAD = math.radians(0.4)
+YAW_TRIM_SHUTTLE_M = 0.14
+YAW_TRIM_SPEED = 0.18
+# A single pass moved the heading 0.11 deg instead of the kinematic 1.3
+# (reval3_8104, and reval4_8104 even measured it going backwards): each leg
+# lasts 0.78 s and the steering actuator spends most of it still swinging
+# toward the commanded angle, so the mirrored legs mostly cancel.  Pre-set
+# the steering at a standstill before each leg and size the angle from the
+# shuttle geometry: one pass turns 2*(shuttle/L)*tan(steer), L = 1.9 m from
+# the measured 1.19 m full-lock radius, so tan(steer) ~= e_yaw * L / (2 *
+# shuttle).  The gain is 80% of that to approach from one side; the loop's
+# own re-reads absorb the rest.
+YAW_TRIM_PRESET_STEPS = 30
+YAW_TRIM_GAIN = 5.4
+YAW_TRIM_MAX_STEER = math.radians(20.0)
+YAW_TRIM_MAX_PASSES = 6
 
 
 class DepthDockingController:
@@ -103,6 +157,14 @@ class DepthDockingController:
         self.out_of_support = 0
         self.lowered_at: Optional[dict] = None
         self.retries: list[dict] = []
+        self.yaw_trims: list[dict] = []
+        self.gate = insert_gate.load()
+        self.lost_estimate: Optional[dict] = None
+        self.arrivals: list[list[float]] = []
+        self.pass_cost_s: dict[str, list[float]] = {"trim": [], "backoff": []}
+        self.pass_taken: Optional[tuple[str, float]] = None
+        self.entered_on_budget: Optional[dict] = None
+        self.skip_align = False
 
     # -- cadence -----------------------------------------------------------
 
@@ -122,65 +184,224 @@ class DepthDockingController:
 
     # -- control -----------------------------------------------------------
 
-    @staticmethod
-    def command(e_lat: float, e_yaw: float, e_long: float) -> tuple[float, float]:
-        """One v3 command: the expert's law, with the head supplying the state."""
-        if e_long >= STOP_ALIGN_E_LONG:
+    def command(self, e_lat: float, e_yaw: float, e_long: float,
+                inserting: bool = False) -> tuple[float, float]:
+        """One v3 command: the expert's law, with the head supplying the state.
+
+        ``inserting`` latches the phase once the forks are down.  Deriving it
+        from e_long alone let a collapsed estimate hand the truck back to the
+        align law with the mast already between the pockets.
+        """
+        if inserting or e_long >= STOP_ALIGN_E_LONG:
             remaining = max(STOP_INSERT_E_LONG - e_long, 0.0)
             steer = INSERT_TIP_GAIN * e_lat - INSERT_HEADING_GAIN * e_yaw
             steer = float(np.clip(steer, -INSERT_MAX_STEER, INSERT_MAX_STEER))
             speed = min(INSERT_SPEED, max(SPEED_FLOOR, SPEED_GAIN * remaining))
         else:
             remaining = max(STOP_ALIGN_E_LONG - e_long, 0.0)
-            steer = ALIGN_TIP_GAIN * e_lat - ALIGN_HEADING_GAIN * e_yaw
+            lat_term = ALIGN_TIP_GAIN * e_lat
+            yaw_term = ALIGN_HEADING_GAIN * e_yaw
+            # Expert combined law is kept for the well-aligned case.  Outside
+            # the hand-over the two terms cancel and another approach
+            # reprints the same 24 mm / 3° (reval2_8104).
+            if (abs(e_lat) > self.gate.envelope_m
+                    and abs(yaw_term) > abs(lat_term)):
+                steer = -yaw_term
+            else:
+                steer = lat_term - yaw_term
             steer = float(np.clip(steer, -ALIGN_MAX_STEER, ALIGN_MAX_STEER))
             speed = min(ALIGN_SPEED, max(SPEED_FLOOR, SPEED_GAIN * remaining))
         return speed, float(np.clip(steer, -STEER_MAX, STEER_MAX))
 
+    # -- budget ------------------------------------------------------------
+
+    def _insertion_reserve_s(self, settle_steps: int) -> float:
+        """Seconds the hand-over itself still needs after the last approach.
+
+        Geometry rather than history: the mast comes down over ``settle_steps``
+        at a standstill, then the truck covers the fixed 0.77 m between the
+        phase switch and the stop.  Priced at the speed floor, the slowest the
+        profile can fly it, so the reserve is never less than the spend.
+        """
+        push_s = (STOP_INSERT_E_LONG - STOP_ALIGN_E_LONG) / SPEED_FLOOR
+        return settle_steps * float(self.ns["DT"]) + push_s
+
+    def _affordable(self, remaining_s: float, kind: str,
+                    settle_steps: int) -> bool:
+        """Is there budget left for one more pass of this kind, and the insert?
+
+        Priced from this run's own passes rather than from a figure carried in
+        the file, because what a pass costs is set by the hand-off it inherits
+        and the runs disagree by half about it (reval13_9033 spent 22 s a
+        cycle, reval14_1517 26 s).  The widest one seen is the estimate: the
+        point of asking is not to be right on average but to not start a pass
+        that cannot finish.  Unmeasured kinds are affordable if the reserve
+        fits -- the budget was sized for several, and refusing the first pass
+        on no evidence would hand over at the nav error every time.
+        """
+        costs = self.pass_cost_s[kind]
+        return remaining_s > (max(costs) if costs else 0.0) + \
+            self._insertion_reserve_s(settle_steps)
+
     def _back_off(self, e_lat: float, e_yaw: float, e_long: float,
                   stride: int) -> None:
-        """Reverse along the dock axis to buy another approach.
+        """Reverse along the dock axis, holding the dock line, to buy another
+        approach.
 
         Measured by the head's own e_long, so the retry is as non-privileged as
-        the approach it is repeating.  Steering is held straight: the point is
-        to recover runway, and steering while reversing would spend it.
+        the approach it is repeating.  The retreat used to hold the steering
+        straight, which preserved the cross-track error for the next approach
+        to shave 35% off (reval6_8104: 110 -> 75 -> 58 mm, then the clock ran
+        out).  Rear steering responds directly in reverse -- the steered wheel
+        leads the motion -- so the retreat itself can close on the line.  The
+        law is the collector's own reverse_line, signs verified against its
+        forward twin dock_straight: cross-track maps to a heading offset into
+        the line and the heading loop closes on that with the reversed gain.
         """
         ns = self.ns
+        steer_sign = float(ns["steer_sign"])
         target = e_long - RETRY_BACKOFF_M
         start_time = float(ns["sim_time"])
+        last_lat, last_yaw = e_lat, e_yaw
         while True:
             if float(ns["sim_time"]) - start_time > 20.0:
                 break
             depth = self.read_depth()
             prediction = self.head.predict(depth) if depth is not None else None
-            if prediction is not None and float(
-                    prediction["e_long_m"]) <= target:
-                break
-            ns["step"](-RETRY_SPEED, 0.0, n=stride)
+            if prediction is not None:
+                if float(prediction["e_long_m"]) <= target:
+                    last_lat = float(prediction["e_lat_m"])
+                    last_yaw = float(prediction["e_yaw_rad"])
+                    break
+                last_lat = float(prediction["e_lat_m"])
+                last_yaw = float(prediction["e_yaw_rad"])
+            offset = float(np.clip(
+                BACKOFF_LINE_GAIN * last_lat,
+                -BACKOFF_LINE_MAX_RAD, BACKOFF_LINE_MAX_RAD))
+            # Sign measured on gate arrivals, which are read well inside the
+            # head's support.  (e_yaw + offset) walked arrivals 58 -> 42 -> 20
+            # -> 18 -> 10 mm and docked in 126 s (reval8_8104); flipping it to
+            # (e_yaw - offset) slowed them to 65 -> 63 -> 45 -> 34 -> 22 mm and
+            # timed out (reval9_8104).  The e_lat rise both report *during* the
+            # retreat (~+40 mm at e_long -1.35, the support edge) is the head
+            # extrapolating, not the base moving, so it does not pick the sign.
+            steer = float(np.clip(
+                BACKOFF_STEER_GAIN * (last_yaw + offset),
+                -ALIGN_MAX_STEER, ALIGN_MAX_STEER))
+            ns["step"](-RETRY_SPEED, steer_sign * steer, n=stride)
         ns["step"](0.0, 0.0, n=10)
         self.retries.append({
             "at_e_long_m": round(e_long, 4),
             "at_e_lat_mm": round(e_lat * 1000.0, 3),
             "at_e_yaw_deg": round(math.degrees(e_yaw), 4),
             "backed_off_to_e_long_m": round(target, 4),
+            "backoff_end_e_lat_mm": round(last_lat * 1000.0, 3),
+            "backoff_end_e_yaw_deg": round(math.degrees(last_yaw), 4),
         })
         self.log(f"深度制导对接: 横向误差 {e_lat * 1000.0:+.1f}mm 超出插入段支撑, "
-                 f"倒车 {RETRY_BACKOFF_M:.2f}m 重新接近 (第 {len(self.retries)} 次)")
+                 f"沿线倒车 {RETRY_BACKOFF_M:.2f}m 重新接近 "
+                 f"(第 {len(self.retries)} 次, 倒车末横向 {last_lat * 1000.0:+.1f}mm)")
+
+    def _finish_on_travel(self, trusted: dict, steer: float,
+                          stride: int) -> None:
+        """Push the rest of the insertion on commanded travel, not on the head.
+
+        Reached only once the estimate has been shown to be gone, and only
+        after the mast is down, which is the one stretch of the approach where
+        dead reckoning is enough: the truck is already lined up on the pockets,
+        the remaining travel is a straight 0.77 m along the dock axis, and the
+        insertions that completed barely move e_lat over it at all (16.5 mm in,
+        13.8 mm out on batch1_seed7538; 19.9 in, 17.3 out on batch1_seed9033).
+        So the last trusted steering is held and the expert's own speed profile
+        is flown against the distance still owed, rather than against a reading
+        that is no longer measuring the pallet.
+        """
+        ns = self.ns
+        step_m = float(ns["DT"]) * stride
+        e_long = float(trusted["e_long_m"])
+        travelled = 0.0
+        while e_long < STOP_INSERT_E_LONG:
+            speed = min(INSERT_SPEED,
+                        max(SPEED_FLOOR,
+                            SPEED_GAIN * (STOP_INSERT_E_LONG - e_long)))
+            ns["step"](speed, float(ns["steer_sign"]) * steer, n=stride)
+            e_long += speed * step_m
+            travelled += speed * step_m
+        ns["step"](0.0, 0.0, n=10)
+        self.lost_estimate["finished_travel_m"] = round(travelled, 4)
+        self.log(f"深度制导对接: 估计失效后按里程补足插入 {travelled:.3f}m "
+                 f"(保持转向 {math.degrees(steer):+.2f}deg)")
+
+    def _trim_yaw(self, e_yaw: float, stride: int) -> None:
+        """Null heading in place from the head, without spending dock runway.
+
+        Forward then reverse the same distance with mirrored steer: rear-steer
+        yaw adds and translation cancels.  Same geometry as the privileged
+        ``fine_heading_trim``, but the error is the head's e_yaw and the pass
+        repeats on the head's own re-read until the residual is inside
+        tolerance.  Each leg starts with the steering pre-swung at a
+        standstill: at 0.14 m the leg is shorter than the actuator's travel,
+        which is why the old single moving pass changed the heading by
+        0.1 deg instead of the kinematic 1.3.
+        """
+        ns = self.ns
+        steer_sign = float(ns["steer_sign"])
+        leg_steps = max(1, int(
+            YAW_TRIM_SHUTTLE_M / (YAW_TRIM_SPEED * float(ns["DT"]))))
+        for _ in range(YAW_TRIM_MAX_PASSES):
+            if abs(e_yaw) <= YAW_TRIM_TOLERANCE_RAD:
+                break
+            steer = float(np.clip(
+                -YAW_TRIM_GAIN * e_yaw,
+                -YAW_TRIM_MAX_STEER, YAW_TRIM_MAX_STEER))
+            for velocity, applied in (
+                    (YAW_TRIM_SPEED, steer), (-YAW_TRIM_SPEED, -steer)):
+                ns["step"](0.0, steer_sign * applied, n=YAW_TRIM_PRESET_STEPS)
+                ns["step"](velocity, steer_sign * applied, n=leg_steps)
+            ns["step"](0.0, 0.0, n=stride)
+            depth = self.read_depth()
+            prediction = self.head.predict(depth) if depth is not None else None
+            trimmed_to = (float(prediction["e_yaw_rad"])
+                          if prediction is not None else None)
+            self.yaw_trims.append({
+                "at_e_yaw_deg": round(math.degrees(e_yaw), 4),
+                "steer_deg": round(math.degrees(steer), 2),
+                "after_e_yaw_deg": (round(math.degrees(trimmed_to), 4)
+                                    if trimmed_to is not None else None),
+            })
+            self.log(
+                f"深度制导对接: 插入门前航向精修 {math.degrees(e_yaw):+.2f}deg"
+                + (f" -> {math.degrees(trimmed_to):+.2f}deg"
+                   if trimmed_to is not None else " (无深度读数, 中止)"))
+            if trimmed_to is None:
+                break
+            e_yaw = trimmed_to
 
     def dock(self, insert_height: float, timeout_s: float = 45.0,
              on_lower: Optional[Callable[[], None]] = None,
-             settle_steps: int = 60) -> dict:
+             settle_steps: int = 60,
+             skip_align: bool = False) -> dict:
         """Close the approach under depth guidance.
 
         The stop test is the head's own e_long, so no part of this consults the
         simulator's pose -- not the steering, not the speed, not the endpoint.
         The mast comes down at the phase boundary, at a standstill, which is
         where every training episode lowered it.
+
+        ``skip_align`` is the experiment after ``align_to_pose``: if the head
+        already reads inside the insertion ceiling, do not spend the remaining
+        runway on the align law or another pass.  Lower now and insert.  Wider
+        than that still uses the existing approach, because nothing in the
+        runs has inserted there.
         """
         ns = self.ns
         start_time = float(ns["sim_time"])
         stride = self._stride()
         last: Optional[dict] = None
+        trusted: Optional[dict] = None
+        best_e_long = -math.inf
+        drops = 0
+        self.skip_align = bool(skip_align)
 
         while True:
             if float(ns["sim_time"]) - start_time > timeout_s:
@@ -211,11 +432,98 @@ class DepthDockingController:
                 ns["step"](0.0, 0.0, n=10)
                 break
 
-            if e_long >= STOP_ALIGN_E_LONG and self.lowered_at is None:
-                if (abs(e_lat) > INSERT_ENTRY_TOLERANCE_M
-                        and len(self.retries) < MAX_RETRIES):
-                    self._back_off(e_lat, e_yaw, e_long, stride)
-                    continue
+            if self.lowered_at is not None:
+                # Across the insertion the truck only drives forward and the
+                # pallet does not move, so e_long can only rise.  A fall that
+                # outlasts the head's own noise is therefore not a measurement,
+                # and steering on it is what put three runs 0.75 m past the
+                # pallet.  Finish the push on the distance still owed instead.
+                if e_long > best_e_long:
+                    best_e_long = e_long
+                    trusted = prediction
+                    drops = 0
+                elif e_long < best_e_long - LOST_ESTIMATE_DROP_M:
+                    drops += 1
+                    if drops >= LOST_ESTIMATE_READS:
+                        self.lost_estimate = {
+                            "at_sim_time_s": round(float(ns["sim_time"]), 3),
+                            "best_e_long_m": round(best_e_long, 4),
+                            "fell_to_e_long_m": round(e_long, 4),
+                            "trusted_e_lat_mm": round(
+                                float(trusted["e_lat_m"]) * 1000.0, 3),
+                        }
+                        self.log(
+                            f"深度制导对接: 插入中 e_long 由 {best_e_long:+.3f} "
+                            f"跌至 {e_long:+.3f}m, 判定估计失效")
+                        _speed, steer = self.command(
+                            float(trusted["e_lat_m"]),
+                            float(trusted["e_yaw_rad"]),
+                            float(trusted["e_long_m"]), inserting=True)
+                        self._finish_on_travel(trusted, steer, stride)
+                        break
+
+            at_phase_boundary = e_long >= STOP_ALIGN_E_LONG
+            direct_insert = (skip_align and self.lowered_at is None
+                             and self.gate.tolerates(e_lat))
+            if self.lowered_at is None and (at_phase_boundary or direct_insert):
+                now = float(ns["sim_time"])
+                if self.pass_taken is not None:
+                    kind, began = self.pass_taken
+                    self.pass_cost_s[kind].append(now - began)
+                    self.pass_taken = None
+                self.arrivals.append([round(now, 3),
+                                      round(e_lat * 1000.0, 2),
+                                      round(math.degrees(e_yaw), 3)])
+                if direct_insert and not at_phase_boundary:
+                    self.log(
+                        f"深度制导对接: align_to_pose 后直接插入 "
+                        f"{e_lat * 1000.0:+.1f}mm @ e_long={e_long:+.3f}m "
+                        f"(上限 {self.gate.ceiling_m * 1e3:.1f}mm)")
+                if (not self.gate.admits(e_lat)
+                        and not direct_insert):
+                    # Re-read after a shuttle rather than back off on the
+                    # pre-trim numbers: the trim moves the viewpoint, and a
+                    # hand-over that is fine once yaw is nulled should not
+                    # cost another 0.85 m pass.
+                    kind = ("trim" if abs(e_yaw) > YAW_TRIM_TOLERANCE_RAD
+                            else "backoff")
+                    remaining_s = timeout_s - (now - start_time)
+                    # Out of budget only stops the loop inside the range that
+                    # has been demonstrated.  Wider than anything ever
+                    # inserted, keep working and let the clock decide: running
+                    # out of time is a failed episode, driving the tines into
+                    # the rack edge is a damaged one.
+                    if (self._affordable(remaining_s, kind, settle_steps)
+                            or not self.gate.tolerates(e_lat)):
+                        self.pass_taken = (kind, now)
+                        if kind == "trim":
+                            self._trim_yaw(e_yaw, stride)
+                        else:
+                            self._back_off(e_lat, e_yaw, e_long, stride)
+                        continue
+                    # Timing out at the door is how these approaches now end:
+                    # the nav hand-off is running 2-3x wider than the batch
+                    # this gate is measured from and a pass only takes a
+                    # quarter off, so the loop converges but slowly
+                    # (reval14_1517 walked 137 -> 105 -> 103 -> 76 -> 58 -> 58
+                    # -> 53 -> 21 mm and lost the clock at 21).  Spending what
+                    # is left on the insertion beats spending it on a pass
+                    # that cannot finish: no insertion has been lost for being
+                    # handed over too wide, only for losing the estimate, and
+                    # that is now watched for.
+                    self.entered_on_budget = {
+                        "e_lat_mm": round(e_lat * 1000.0, 3),
+                        "envelope_mm": round(self.gate.envelope_m * 1e3, 3),
+                        "ceiling_mm": round(self.gate.ceiling_m * 1e3, 3),
+                        "arrivals": len(self.arrivals),
+                        "remaining_s": round(remaining_s, 2),
+                    }
+                    self.log(
+                        f"深度制导对接: 预算不足以再走一次{kind}, "
+                        f"按本次最好结果 {e_lat * 1000.0:+.1f}mm 交接 "
+                        f"(常规门 {self.gate.envelope_m * 1e3:.1f}mm, "
+                        f"上限 {self.gate.ceiling_m * 1e3:.1f}mm, "
+                        f"剩余 {remaining_s:.1f}s)")
                 # The approach ends here.  Stop, hand the load to PhysX, lower
                 # the mast, and only then enter the pockets -- the same order,
                 # at the same e_long, as every episode the head was trained on.
@@ -233,13 +541,23 @@ class DepthDockingController:
                     "measured_height_m": round(measured, 4),
                 }
                 self.log(f"深度制导对接: 相位切换处降叉 {self.lowered_at}")
+                # The gate has just accepted this read, so it is the one state
+                # in the insertion that is trusted by construction.  Seeding
+                # the monitor with it means a collapse on the very first frame
+                # after the mast drops is caught too, not only one that comes
+                # after the estimate has advanced.
+                best_e_long = e_long
+                trusted = prediction
+                drops = 0
                 continue
 
-            speed, steer = self.command(e_lat, e_yaw, e_long)
+            inserting = self.lowered_at is not None
+            speed, steer = self.command(e_lat, e_yaw, e_long,
+                                        inserting=inserting)
             self.samples.append({
                 "e_lat_m": e_lat, "e_yaw_rad": e_yaw, "e_long_m": e_long,
                 "speed": speed, "steer_rad": steer,
-                "phase": "insert" if e_long >= STOP_ALIGN_E_LONG else "align",
+                "phase": "insert" if inserting else "align",
                 "sim_time_s": float(ns["sim_time"]),
             })
             ns["step"](speed, float(ns["steer_sign"]) * steer, n=stride)
@@ -256,6 +574,30 @@ class DepthDockingController:
             "lowered_at": self.lowered_at,
             "retries": self.retries,
             "retry_count": len(self.retries),
+            "yaw_trims": self.yaw_trims,
+            "insert_gate": self.gate.report(),
+            # Every read the gate judged, in order: the convergence walk that
+            # decides whether a run docks is otherwise only in the log text.
+            "gate_arrivals": self.arrivals,
+            "gate_arrival_columns": ["sim_time_s", "e_lat_mm", "e_yaw_deg"],
+            "pass_cost_s": {k: [round(c, 2) for c in v]
+                            for k, v in self.pass_cost_s.items()},
+            "entered_on_budget": self.entered_on_budget,
+            "lost_estimate": self.lost_estimate,
+            "skip_align": self.skip_align,
+            # The per-command trace, not just its summary.  Three runs ended
+            # 0.75 m past the pallet and left nothing behind but aggregates, so
+            # the reconstruction had to be guessed at from replays that did not
+            # reproduce the live input.  At 15 Hz a dock is a few hundred rows.
+            "trace": [
+                [round(s["sim_time_s"], 3), round(s["e_long_m"], 4),
+                 round(s["e_lat_m"] * 1000.0, 2),
+                 round(math.degrees(s["e_yaw_rad"]), 3),
+                 round(s["speed"], 3), round(math.degrees(s["steer_rad"]), 2)]
+                for s in self.samples
+            ],
+            "trace_columns": ["sim_time_s", "e_long_m", "e_lat_mm",
+                              "e_yaw_deg", "speed_mps", "steer_deg"],
         }
         if not self.samples:
             return report

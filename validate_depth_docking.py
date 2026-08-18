@@ -1,0 +1,182 @@
+"""Exercise the docking loop against a stub plant, without starting Isaac.
+
+The insertion is the part of the run that is expensive to observe -- twelve
+minutes of simulation to see one hand-over -- and it is also the part where a
+control-flow mistake is invisible until the truck is already in the rack.  The
+loop only needs a stepping function and something that answers with a pose
+error, so both can be faked and the branches checked in a second.
+
+    python validate_depth_docking.py
+"""
+
+from __future__ import annotations
+
+import math
+
+import depth_docking
+from depth_docking import (STOP_ALIGN_E_LONG, STOP_INSERT_E_LONG,
+                           DepthDockingController)
+
+DT = 1.0 / 60.0
+
+
+class StubPlant:
+    """A truck that advances along the dock axis exactly as commanded."""
+
+    def __init__(self) -> None:
+        self.travel = 0.0
+        self.lift = -0.0035
+        self.commands: list[tuple[float, float, int]] = []
+        self.ns = {
+            "DT": DT,
+            "sim_time": 0.0,
+            "steer_sign": 1.0,
+            "recording": False,
+            "step": self.step,
+            "set_lift": self.set_lift,
+            "robot": self,
+            "I_LIFT": 0,
+        }
+
+    def step(self, speed: float, steer: float, n: int = 1) -> None:
+        self.commands.append((speed, steer, n))
+        self.travel += speed * DT * n
+        self.ns["sim_time"] += DT * n
+
+    def set_lift(self, height: float, settle: int = 0) -> None:
+        self.lift = height
+        self.ns["sim_time"] += DT * settle
+
+    def get_joint_positions(self):
+        return [self.lift]
+
+
+class StubHead:
+    """Answers with e_long tracking travel, optionally collapsing part way."""
+
+    # The reading all three lost runs settled on, to the millimetre: a fixed
+    # state, far behind the hand-over and below the align boundary, that does
+    # not move however far the truck drives.
+    COLLAPSED = {"e_lat_m": 0.170, "e_yaw_rad": -0.072, "e_long_m": -0.686}
+
+    def __init__(self, plant: StubPlant, start_e_long: float,
+                 e_lat: float, collapse_after_m: float | None = None) -> None:
+        self.plant = plant
+        self.start = start_e_long
+        self.e_lat = e_lat
+        self.collapse_after_m = collapse_after_m
+
+    def predict(self, _depth):
+        e_long = self.start + self.plant.travel
+        if (self.collapse_after_m is not None
+                and e_long >= self.start + self.collapse_after_m):
+            return dict(self.COLLAPSED)
+        return {"e_lat_m": self.e_lat, "e_yaw_rad": 0.004, "e_long_m": e_long}
+
+
+def run(start_e_long: float, e_lat: float,
+        collapse_after_m: float | None = None, timeout_s: float = 45.0,
+        skip_align: bool = False):
+    plant = StubPlant()
+    head = StubHead(plant, start_e_long, e_lat, collapse_after_m)
+    controller = DepthDockingController(
+        head, lambda: [[1.0]], plant.ns, lambda _message: None)
+    report = controller.dock(-0.141, timeout_s=timeout_s,
+                             skip_align=skip_align)
+    return plant, controller, report
+
+
+def main() -> None:
+    gate = depth_docking.insert_gate.load()
+    print(f"gate envelope {gate.envelope_m * 1000:.1f} mm, measured from "
+          f"{gate.calibration['completed_insertions']} completed insertions")
+
+    # A hand-over the history admits: the insertion should reach its stop and
+    # nothing should be recorded as lost.
+    plant, controller, report = run(STOP_ALIGN_E_LONG - 0.05, 0.012)
+    assert controller.lowered_at is not None, "never lowered the forks"
+    assert controller.lost_estimate is None, controller.lost_estimate
+    assert report["final_e_long_mm"] > (STOP_INSERT_E_LONG - 0.05) * 1000
+    print(f"healthy insertion: lowered at "
+          f"{controller.lowered_at['e_lat_mm']:.1f} mm, ended at "
+          f"{report['final_e_long_mm']:.0f} mm, {report['insert_commands']} "
+          f"insert commands, {len(report['trace'])} trace rows")
+
+    # The same hand-over, with the estimate collapsing 0.2 m into the push.
+    # The truck owes 0.77 m from the phase boundary; it must not drive much
+    # past that, which is what steering on the collapsed reading did.
+    plant, controller, report = run(STOP_ALIGN_E_LONG - 0.05, 0.012,
+                                    collapse_after_m=0.25)
+    assert controller.lost_estimate is not None, "collapse went undetected"
+    owed = STOP_INSERT_E_LONG - controller.lowered_at["e_long_m"]
+    insertion_travel = plant.travel - 0.05
+    overshoot = insertion_travel - owed
+    assert abs(overshoot) < 0.05, f"overshot the stop by {overshoot:.3f} m"
+    print(f"collapsed estimate: caught at e_long "
+          f"{controller.lost_estimate['fell_to_e_long_m']:+.3f} m, finished "
+          f"{controller.lost_estimate['finished_travel_m']:.3f} m on travel, "
+          f"overshoot {overshoot * 1000:+.0f} mm")
+
+    # Without the monitor the same collapse runs the dock to its timeout,
+    # which is how those three episodes ended.  Disabling it here states what
+    # the monitor is protecting against rather than leaving it implied.
+    saved = depth_docking.LOST_ESTIMATE_DROP_M
+    depth_docking.LOST_ESTIMATE_DROP_M = 1e9
+    try:
+        run(STOP_ALIGN_E_LONG - 0.05, 0.012, collapse_after_m=0.25,
+            timeout_s=45.0)
+    except RuntimeError as error:
+        print(f"monitor disabled: {error}"[:110] + " ...")
+    else:
+        raise AssertionError("expected the unmonitored run to time out")
+    finally:
+        depth_docking.LOST_ESTIMATE_DROP_M = saved
+
+    # An approach that never converges -- the case that has been costing whole
+    # episodes -- must stop retrying while there is still budget to insert, so
+    # long as where it got to is inside what the runs have demonstrated.
+    outside = (gate.envelope_m + gate.ceiling_m) / 2.0
+    plant, controller, report = run(STOP_ALIGN_E_LONG - 0.05, outside)
+    assert controller.entered_on_budget is not None, "retried into the timeout"
+    assert controller.lowered_at is not None, "never lowered the forks"
+    assert report["final_e_long_mm"] > (STOP_INSERT_E_LONG - 0.05) * 1000
+    print(f"stalled convergence: {len(controller.arrivals)} arrivals at "
+          f"{outside * 1000:.1f} mm, {report['retry_count']} retries costing "
+          f"{report['pass_cost_s']['backoff']} s, handed over with "
+          f"{controller.entered_on_budget['remaining_s']:.1f} s left")
+
+    # Past that range there is nothing to hand over on, and the tines are what
+    # pays for a wrong guess, so the loop keeps working until the clock ends it.
+    try:
+        run(STOP_ALIGN_E_LONG - 0.05, gate.ceiling_m + 0.005)
+    except RuntimeError as error:
+        print(f"beyond the ceiling: {str(error)[:60]} ...")
+    else:
+        raise AssertionError("handed over wider than any run has inserted")
+
+    # align_to_pose already inside the ceiling: skip the align law and lower
+    # on the first read, even though e_long is still short of the phase switch.
+    start = STOP_ALIGN_E_LONG - 0.12
+    plant, controller, report = run(start, 0.012, skip_align=True)
+    assert report["skip_align"], report
+    assert report["retry_count"] == 0, report["retry_count"]
+    assert report["align_commands"] == 0, report["align_commands"]
+    assert controller.lowered_at is not None
+    assert abs(controller.lowered_at["e_long_m"] - start) < 0.02, (
+        controller.lowered_at)
+    assert report["final_e_long_mm"] > (STOP_INSERT_E_LONG - 0.05) * 1000
+    print(f"skip-align insert: lowered at e_long "
+          f"{controller.lowered_at['e_long_m']:+.3f} m / "
+          f"{controller.lowered_at['e_lat_mm']:.1f} mm, "
+          f"{report['insert_commands']} insert commands, no align")
+
+    print(f"\ngate: admits 9 mm {gate.admits(0.009)}, 16 mm "
+          f"{gate.admits(0.016)}, 20 mm {gate.admits(0.020)}; tolerates 20 mm "
+          f"{gate.tolerates(0.020)}, 25 mm {gate.tolerates(0.025)}")
+    assert gate.admits(0.009) and not gate.admits(0.020)
+    assert gate.tolerates(0.020) and not gate.tolerates(0.025)
+    print("all checks passed")
+
+
+if __name__ == "__main__":
+    main()
