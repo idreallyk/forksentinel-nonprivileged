@@ -272,6 +272,33 @@ def _closed_loop_replay(costmap, path, start, goal, *, speed: float):
     raise GateFailure("closed-loop tracker did not finish within 30000 steps")
 
 
+def check_nearest_heading() -> dict[str, Any]:
+    """The planner must take the heading nearest the truck, not a forced 90 deg."""
+    north = math.pi / 2.0
+    west = math.pi
+    snapped = planner.nearest_heading(north, west)
+    _require(abs(_wrap(snapped - west)) < 1e-9,
+             "nearest wrap of west must still be west")
+    _require(abs(snapped - (north + math.pi / 2.0)) < 1e-9,
+             "west must be expressed on the branch nearest north")
+    grid = _open_costmap()
+    heading = planner.nearest_free_heading(grid, 0.0, 0.0, west, reference=north)
+    _require(heading is not None, "open map must have a free heading")
+    _require(abs(_wrap(heading - west)) < 1e-9,
+             "free insert heading must be kept when the footprint is clear")
+    resolved = planner.resolve_planning_goal(
+        grid, (0.0, -4.0, north), (0.0, 0.0, west), 6.0)
+    _require(resolved is not None, "open-map 6 m handoff must resolve")
+    track, used = resolved
+    _require(abs(used - 6.0) < 1e-9, "open-map handoff should stay 6 m")
+    _require(abs(_wrap(track[2] - west)) < 1e-9, "open-map heading should stay west")
+    return {
+        "snapped_west": snapped,
+        "free_heading": heading,
+        "handoff_m": used,
+    }
+
+
 def check_wrap_crossing() -> dict[str, Any]:
     """A +179 deg left arc must still travel west after heading wraps negative."""
     _require(hasattr(planner, "_propagate"),
@@ -515,6 +542,7 @@ def main(argv: list[str] | None = None) -> int:
 
     started_at = time.time()
     results: list[CheckResult] = []
+    results.append(_run_check("nearest_planning_heading", check_nearest_heading))
     results.append(_run_check("heading_wrap_across_pi", check_wrap_crossing))
     results.append(_run_check("reverse_steering_sign", check_reverse_steering_sign))
     results.append(_run_check("gear_cusp_segment_and_stop", check_cusp_stop_contract))

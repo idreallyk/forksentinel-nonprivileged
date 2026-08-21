@@ -12,6 +12,7 @@ runs/
 # Training caches: rebuildable from the episodes with train_place_head.py.
 place_cache/
 pickup_r3_cache/
+pickup_r3_wide_cache/
 place_head_v2/
 place_head_scratch/
 place_head_finetune/

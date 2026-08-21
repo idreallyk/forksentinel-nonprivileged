@@ -376,6 +376,49 @@ def skip_align_transform(source: str, enabled: bool) -> str:
     )
 
 
+def no_align_transform(source: str, enabled: bool) -> str:
+    """Skip the insert align law.  The aisle 90 deg turn stays on align_to_pose."""
+    if not enabled:
+        return source
+    return replace_once(
+        source,
+        "args = parser.parse_args()\n",
+        "args = parser.parse_args()\nargs.no_align = True\n",
+    )
+
+
+def skill_policy_transform(source: str, enabled: bool) -> str:
+    """Pick the next skill at runtime from observations, not a fixed list.
+
+    The instantiated specs stay as the vocabulary (assert_ready still sees
+    them); only the iteration source changes, so the AST gate's shape --
+    exactly one executor.run inside the skill loop -- is preserved.
+    """
+    if not enabled:
+        return source
+    source = replace_once(
+        source,
+        "from atomic_collector_adapter import build_fulltask_specs "
+        "as _build_atomic_specs\n",
+        "from atomic_collector_adapter import build_fulltask_specs "
+        "as _build_atomic_specs\n"
+        "from skill_policy import policy_spec_stream as _atomic_policy_stream\n"
+        "from skill_policy import policy_telemetry as _atomic_policy_telemetry\n",
+    )
+    source = replace_once(
+        source,
+        "    for _atomic_spec in _ATOMIC_SPECS:\n",
+        "    for _atomic_spec in _atomic_policy_stream("
+        "globals(), _ATOMIC_EXECUTOR, _ATOMIC_SPECS):\n",
+    )
+    return replace_once(
+        source,
+        '    meta["atomic_skills"] = _ATOMIC_EXECUTOR.telemetry()\n',
+        '    meta["atomic_skills"] = _ATOMIC_EXECUTOR.telemetry()\n'
+        '    meta["skill_policy"] = _atomic_policy_telemetry()\n',
+    )
+
+
 def depth_dock_transform(source: str, checkpoint: Path | None) -> str:
     """Drive the pickup dock from the trained depth pose head.
 
@@ -685,7 +728,9 @@ def transformed_source(physical_cargo: bool = False,
                        place_pose_head: Path | None = None,
                        no_truth_gates: bool = False,
                        pallet_damage: str | None = None,
-                       skip_align: bool = False) -> str:
+                       skip_align: bool = False,
+                       no_align: bool = False,
+                       skill_policy: bool = False) -> str:
     actual = sha256_file(SOURCE)
     if actual != EXPECTED_COLLECTOR_SHA256:
         raise RuntimeError(
@@ -789,6 +834,8 @@ def transformed_source(physical_cargo: bool = False,
     source = no_truth_gates_transform(source, no_truth_gates)
     source = pallet_damage_transform(source, pallet_damage)
     source = skip_align_transform(source, skip_align)
+    source = no_align_transform(source, no_align)
+    source = skill_policy_transform(source, skill_policy)
     audit_atomic_orchestrator(source)
     return source
 
@@ -844,6 +891,8 @@ def main() -> None:
     place_dock = "--place-dock" in sys.argv
     no_truth_gates = "--no-truth-gates" in sys.argv
     skip_align = "--skip-align" in sys.argv
+    no_align = "--no-align" in sys.argv
+    skill_policy = "--skill-policy" in sys.argv
     pallet_damage = None
     if "--pallet-damage" in sys.argv:
         index = sys.argv.index("--pallet-damage")
@@ -855,7 +904,8 @@ def main() -> None:
         arg for arg in sys.argv
         if arg not in ("--physical-cargo", "--ros2-sensors", "--record-lidar",
                        "--nonprivileged-nav", "--depth-dock", "--place-dock",
-                       "--no-truth-gates", "--skip-align")
+                       "--no-truth-gates", "--skip-align", "--no-align",
+                       "--skill-policy")
     ]
     checkpoint = None
     if depth_dock:
@@ -870,7 +920,8 @@ def main() -> None:
                 f"placement pose head checkpoint is missing: {place_checkpoint}")
     source = transformed_source(physical_cargo, ros2_sensors, record_lidar,
                                 nonprivileged_nav, checkpoint, place_checkpoint,
-                                no_truth_gates, pallet_damage, skip_align)
+                                no_truth_gates, pallet_damage, skip_align,
+                                no_align, skill_policy)
     namespace = {
         "__name__": "__main__",
         "__file__": str(SOURCE),

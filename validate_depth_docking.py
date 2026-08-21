@@ -132,18 +132,16 @@ def main() -> None:
     finally:
         depth_docking.LOST_ESTIMATE_DROP_M = saved
 
-    # An approach that never converges -- the case that has been costing whole
-    # episodes -- must stop retrying while there is still budget to insert, so
-    # long as where it got to is inside what the runs have demonstrated.
-    outside = (gate.envelope_m + gate.ceiling_m) / 2.0
-    plant, controller, report = run(STOP_ALIGN_E_LONG - 0.05, outside)
-    assert controller.entered_on_budget is not None, "retried into the timeout"
-    assert controller.lowered_at is not None, "never lowered the forks"
+    # 23 mm is inside the learned ceiling: insert on the first arrival,
+    # do not spend a backoff shaving it toward the 16 mm envelope.
+    plant, controller, report = run(STOP_ALIGN_E_LONG - 0.05, 0.023)
+    assert report["retry_count"] == 0, report["retry_count"]
+    assert controller.lowered_at is not None
+    assert abs(controller.lowered_at["e_lat_mm"] - 23.0) < 0.1, (
+        controller.lowered_at)
     assert report["final_e_long_mm"] > (STOP_INSERT_E_LONG - 0.05) * 1000
-    print(f"stalled convergence: {len(controller.arrivals)} arrivals at "
-          f"{outside * 1000:.1f} mm, {report['retry_count']} retries costing "
-          f"{report['pass_cost_s']['backoff']} s, handed over with "
-          f"{controller.entered_on_budget['remaining_s']:.1f} s left")
+    print(f"23 mm insert: lowered at {controller.lowered_at['e_lat_mm']:.1f} mm, "
+          f"{report['insert_commands']} insert commands, no retry")
 
     # Past that range there is nothing to hand over on, and the tines are what
     # pays for a wrong guess, so the loop keeps working until the clock ends it.
@@ -169,6 +167,26 @@ def main() -> None:
           f"{controller.lowered_at['e_long_m']:+.3f} m / "
           f"{controller.lowered_at['e_lat_mm']:.1f} mm, "
           f"{report['insert_commands']} insert commands, no align")
+
+    # Opposite-rack occupancy: do not reverse 0.85 m into it.  Insert on
+    # this arrival instead (wide_one_8104e vs wide_noalign3_seed8104).
+    class _BlockedRear:
+        def pose_is_free(self, *_args, **_kwargs):
+            return False
+
+    plant = StubPlant()
+    plant.ns["_ATOMIC_STATE"] = {"map": _BlockedRear()}
+    plant.ns["get_pose"] = lambda: (-6.04, 15.63, 0.0, math.pi)
+    head = StubHead(plant, STOP_ALIGN_E_LONG - 0.05, 0.042)
+    controller = DepthDockingController(
+        head, lambda: [[1.0]], plant.ns, lambda _message: None)
+    report = controller.dock(-0.141, timeout_s=45.0)
+    assert controller.lowered_at is not None, "blocked rear must still insert"
+    assert report["retry_count"] == 0, report["retry_count"]
+    assert not any(speed < 0 for speed, _steer, _n in plant.commands), (
+        "blocked rear must not command reverse")
+    print(f"blocked-rear insert: lowered at "
+          f"{controller.lowered_at['e_lat_mm']:.1f} mm, no reverse")
 
     print(f"\ngate: admits 9 mm {gate.admits(0.009)}, 16 mm "
           f"{gate.admits(0.016)}, 20 mm {gate.admits(0.020)}; tolerates 20 mm "

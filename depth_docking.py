@@ -40,6 +40,7 @@ from typing import Any, Callable, Optional
 import numpy as np
 
 import insert_gate
+from costmap import VEHICLE_HALF_WIDTH, VEHICLE_REAR
 
 # --- v3 constants, copied from the validated policy ------------------------
 # Phase switches, measured on the training split; identical across all ten
@@ -98,14 +99,11 @@ LOST_ESTIMATE_READS = 3
 # from the scan matcher, which is worth 0.10-0.23 m.  So a bad entry is not a
 # rare event to be tolerated; it is the expected case, and the runway has to be
 # bought back.  Standing further off was tried and the aisle has no room for it
-# (runs/fullnonpriv7).  Reversing and re-approaching does have room -- the truck
-# has just driven that stretch -- and every retry is flown on the head's own
-# estimate rather than the scan matcher's.
-# 0.55 m was enough to walk 34 mm down to ~19 mm and then plateaued
-# (reval_8104: 34 → 20 → 19).  The heading term in the align law dominates
-# at that residual (3° of yaw outweighs 19 mm of cross-track), so another
-# identical 0.55 m approach cannot null both.  A longer reverse buys the
-# runway the aisle actually has -- the truck just drove it.
+# (runs/fullnonpriv7).  Reversing 0.85 m along the dock axis does *not* have
+# room: facing west at the A4 mouth it puts the rear into the opposite pallet
+# (wide_one_8104e at (-5.41, 15.64)).  The accepted hand-off
+# (wide_noalign3_seed8104) inserts on the first in-ceiling read and never
+# reverses.  A retry only runs when the rear box stays free after the retreat.
 RETRY_BACKOFF_M = 0.85
 RETRY_SPEED = 0.25
 # The reverse leg holds the dock line instead of retreating straight.  Rear
@@ -242,6 +240,25 @@ class DepthDockingController:
         costs = self.pass_cost_s[kind]
         return remaining_s > (max(costs) if costs else 0.0) + \
             self._insertion_reserve_s(settle_steps)
+
+    def _rear_clear_after_reverse(self, distance_m: float) -> bool:
+        """Whether a dock-axis reverse of ``distance_m`` keeps the rear free.
+
+        The unit-test plant has no warehouse map, so this stays open there.
+        On the live truck the opposite rack is immediately behind a west-
+        facing pickup; 0.85 m of retreat is what hit it.
+        """
+        costmap = (self.ns.get("_ATOMIC_STATE") or {}).get("map")
+        pose_fn = self.ns.get("get_pose")
+        if costmap is None or pose_fn is None:
+            return True
+        x, y, _yaw, heading = pose_fn()
+        nx = x - float(distance_m) * math.cos(heading)
+        ny = y - float(distance_m) * math.sin(heading)
+        rear = dict(front=0.0, rear=VEHICLE_REAR,
+                    half_width=VEHICLE_HALF_WIDTH, clearance=0.0)
+        return (costmap.pose_is_free(x, y, heading, **rear)
+                and costmap.pose_is_free(nx, ny, heading, **rear))
 
     def _back_off(self, e_lat: float, e_yaw: float, e_long: float,
                   stride: int) -> None:
@@ -479,12 +496,12 @@ class DepthDockingController:
                         f"深度制导对接: align_to_pose 后直接插入 "
                         f"{e_lat * 1000.0:+.1f}mm @ e_long={e_long:+.3f}m "
                         f"(上限 {self.gate.ceiling_m * 1e3:.1f}mm)")
-                if (not self.gate.admits(e_lat)
+                if (not self.gate.tolerates(e_lat)
                         and not direct_insert):
-                    # Re-read after a shuttle rather than back off on the
-                    # pre-trim numbers: the trim moves the viewpoint, and a
-                    # hand-over that is fine once yaw is nulled should not
-                    # cost another 0.85 m pass.
+                    # Only back off wider than the ceiling.  23 mm is inside
+                    # what the runs have already inserted (ceiling 23.11 mm);
+                    # another pass used to shave 16-23 mm down to 8-12 mm and
+                    # cost 25 s each time.  Insert here instead.
                     kind = ("trim" if abs(e_yaw) > YAW_TRIM_TOLERANCE_RAD
                             else "backoff")
                     remaining_s = timeout_s - (now - start_time)
@@ -493,14 +510,22 @@ class DepthDockingController:
                     # inserted, keep working and let the clock decide: running
                     # out of time is a failed episode, driving the tines into
                     # the rack edge is a damaged one.
+                    retreat = (YAW_TRIM_SHUTTLE_M if kind == "trim"
+                               else RETRY_BACKOFF_M)
                     if (self._affordable(remaining_s, kind, settle_steps)
                             or not self.gate.tolerates(e_lat)):
-                        self.pass_taken = (kind, now)
-                        if kind == "trim":
-                            self._trim_yaw(e_yaw, stride)
+                        if not self._rear_clear_after_reverse(retreat):
+                            self.log(
+                                f"深度制导对接: 倒车 {retreat:.2f}m 会让车尾"
+                                f"进入对面货架, 不{kind}, 按本次 "
+                                f"{e_lat * 1000.0:+.1f}mm 插入")
                         else:
-                            self._back_off(e_lat, e_yaw, e_long, stride)
-                        continue
+                            self.pass_taken = (kind, now)
+                            if kind == "trim":
+                                self._trim_yaw(e_yaw, stride)
+                            else:
+                                self._back_off(e_lat, e_yaw, e_long, stride)
+                            continue
                     # Timing out at the door is how these approaches now end:
                     # the nav hand-off is running 2-3x wider than the batch
                     # this gate is measured from and a pass only takes a
@@ -524,6 +549,11 @@ class DepthDockingController:
                         f"(常规门 {self.gate.envelope_m * 1e3:.1f}mm, "
                         f"上限 {self.gate.ceiling_m * 1e3:.1f}mm, "
                         f"剩余 {remaining_s:.1f}s)")
+                elif (not self.gate.admits(e_lat)
+                        and self.gate.tolerates(e_lat)):
+                    self.log(
+                        f"深度制导对接: 门口 {e_lat * 1000.0:+.1f}mm 在上限 "
+                        f"{self.gate.ceiling_m * 1e3:.1f}mm 内, 直接插入")
                 # The approach ends here.  Stop, hand the load to PhysX, lower
                 # the mast, and only then enter the pockets -- the same order,
                 # at the same e_long, as every episode the head was trained on.

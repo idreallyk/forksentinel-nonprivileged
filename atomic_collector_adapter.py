@@ -24,7 +24,9 @@ from atomic_skills import (
     nav_to_pose_spec,
 )
 from costmap import build_from_mesh
-from nav_planner import PurePursuit, gear_changes, path_length, plan, wrap
+from nav_planner import (
+    PurePursuit, gear_changes, path_length, plan, resolve_planning_goal, wrap,
+)
 
 
 ADAPTER_SCHEMA = "forksentinel_atomic_collector_adapter_v1"
@@ -296,6 +298,24 @@ def install_atomic_collector(namespace: Mapping[str, Any], mesh_path: str | Path
 
     def nav_to_pose_callback(spec, runtime, _context):
         goal = spec.goal_pose
+        # A fast turn can leave the scan-matched heading tens of degrees out,
+        # and the stationary gate then freezes that error right where the
+        # transit is about to be planned (three batch seeds tracked a
+        # hard-right arc into the rack island from exactly this state).
+        # Settle first: forced refinements on fresh scans, wide yaw window,
+        # stops at the first small correction.
+        estimator = ns.get("_NONPRIV")
+        if estimator is not None and getattr(estimator, "enabled", False):
+            runtime.set_progress("settle_estimate")
+            settled = estimator.settle()
+            if settled is not None:
+                # Truth comparison is telemetry only; nothing steers on it.
+                tx, ty, _tyaw, theading = truth_pose()
+                sx, sy, _syaw, sheading = ns["get_pose"]()
+                instrumented_log(
+                    f"导航前位姿整定: {settled}, 整定后估计-真值偏差 "
+                    f"{math.hypot(sx - tx, sy - ty):.3f}m / "
+                    f"{math.degrees(wrap(sheading - theading)):+.2f}deg")
         start_pose = ns["get_pose"]()
         start = (float(start_pose[0]), float(start_pose[1]), float(start_pose[3]))
         params = dict(spec.params)
@@ -307,11 +327,17 @@ def install_atomic_collector(namespace: Mapping[str, Any], mesh_path: str | Path
         # controller follows, hand off this far short of the goal so the Stanley
         # law has runway to null it instead of arriving with no distance left.
         handoff = float(params.get("terminal_handoff_m", 0.0))
-        tracking_goal = (
-            goal[0] - handoff * math.cos(goal[2]),
-            goal[1] - handoff * math.sin(goal[2]),
-            goal[2],
-        )
+        footprint = {"clearance": planning_clearance}
+        resolved = resolve_planning_goal(
+            static_map, start, goal, handoff, footprint=footprint)
+        if resolved is None:
+            return SkillOutcome(
+                ok=False,
+                reason="Hybrid A* found no path after 0 expansions",
+                details={"planner_expansions": 0,
+                         "planning_goal": None},
+            )
+        tracking_goal, handoff = resolved
         runtime.set_progress("planning", allow_reverse=allow_reverse, loaded=loaded)
         runtime.checkpoint()
         path, expansions = plan(
@@ -330,7 +356,7 @@ def install_atomic_collector(namespace: Mapping[str, Any], mesh_path: str | Path
                 spec.heading_tolerance_rad or math.radians(5.0))),
             steer_samples=int(params.get("steer_samples", 5)),
             allow_reverse=allow_reverse,
-            footprint={"clearance": planning_clearance},
+            footprint=footprint,
         )
         if not path:
             return SkillOutcome(
@@ -595,12 +621,21 @@ def install_atomic_collector(namespace: Mapping[str, Any], mesh_path: str | Path
                     arm_physical_cargo()
                 runtime.set_progress("depth_guided_dock")
 
+            # skip_align is only safe after the measured preturn→insert arc.
+            # An in-place yaw at the insert X sweeps the rear into the
+            # opposite rack (wide_noalign2 seed 8104).  If the body is still
+            # slanted, keep the align law -- do not turn here.
+            insert_heading = float(params.get("direction", spec.goal_pose[2]))
+            heading_error = abs(wrap(ns["get_pose"]()[3] - insert_heading))
+            skip_align = (bool(params.get("skip_align", False))
+                          and heading_error <= math.radians(12.0))
+
             report = controller.dock(
                 insert_height=float(params["depth_insert_height_m"]),
                 timeout_s=float(params.get("controller_timeout_s", 45.0)),
                 on_lower=_arm,
                 settle_steps=int(params.get("settle_steps", 60)),
-                skip_align=bool(params.get("skip_align", False)),
+                skip_align=skip_align,
             )
             # The per-command trace belongs in meta.json, not in the log: it is
             # a few hundred rows and would bury the line that says what
@@ -1027,6 +1062,12 @@ def install_atomic_collector(namespace: Mapping[str, Any], mesh_path: str | Path
 
     def atomic_checkpoint() -> None:
         executor.checkpoint("control")
+        # Only nav uses this box.  At the dock and the post-acquire turn the
+        # forks (and the carried pallet) legitimately overlap the rack cell,
+        # so the conservative rectangle fails poses that are physically fine
+        # (8104d lost a completed pickup to it at the measured arc pose).
+        # The opposite-rack hit came from an in-place yaw at the mouth, which
+        # is no longer commanded anywhere.
         if executor.active_skill == "nav_to_pose":
             x, y, _yaw, heading = truth_pose()
             if not static_map.pose_is_free(x, y, heading):
@@ -1391,6 +1432,12 @@ def build_fulltask_specs(namespace: Mapping[str, Any]):
             require_cargo_before=False, require_cargo_after=False,
         ),
     ]
+    if bool(getattr(ns["args"], "no_align", False)):
+        # This aisle cannot take a 90 deg yaw at the insert X: the rear
+        # corner sweeps into the opposite rack (wide_noalign2 seed 8104).
+        # Keep the measured preturn→west / preturn→east arc.  --no-align
+        # only skips the insert-phase align law, same as --skip-align.
+        specs = _skip_insert_align(specs)
     if bool(getattr(ns["args"], "no_truth_gates", False)):
         # Strip every pose postcondition.  The error is still computed against
         # ground truth and recorded -- that is the measurement -- but it no
@@ -1406,6 +1453,23 @@ def build_fulltask_specs(namespace: Mapping[str, Any]):
             for spec in specs
         ]
     return specs
+
+
+def _skip_insert_align(specs: list) -> list:
+    """Keep the aisle turn; skip the insert-phase align law if the head is in.
+
+    Planning straight to an insert-facing pose, then yawing at the pocket,
+    puts the rear into the opposite cabinet.  The north→west / north→east
+    motion stays on align_to_pose, which starts 1.8 m south of the slot.
+    """
+    rewritten = []
+    for spec in specs:
+        if spec.name == "dock_linear":
+            params = dict(spec.params)
+            params["skip_align"] = True
+            spec = dataclasses.replace(spec, params=params)
+        rewritten.append(spec)
+    return rewritten
 
 
 def integration_metadata(namespace: Mapping[str, Any]) -> dict[str, Any]:
