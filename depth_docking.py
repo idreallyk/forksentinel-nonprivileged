@@ -241,27 +241,42 @@ class DepthDockingController:
         return remaining_s > (max(costs) if costs else 0.0) + \
             self._insertion_reserve_s(settle_steps)
 
-    def _rear_clear_after_reverse(self, distance_m: float) -> bool:
-        """Whether a dock-axis reverse of ``distance_m`` keeps the rear free.
+    def _free_reverse_distance(self, desired_m: float,
+                               minimum_m: float = 0.35) -> Optional[float]:
+        """Longest dock-axis retreat (up to ``desired_m``) with the rear free.
 
-        The unit-test plant has no warehouse map, so this stays open there.
-        On the live truck the opposite rack is immediately behind a west-
-        facing pickup; 0.85 m of retreat is what hit it.
+        The 0.85 m retreat that converges best does not always fit: facing
+        west at the A4 mouth the opposite pallet starts ~0.5-0.9 m behind
+        the rear (wide_one_8104e backed into it).  Refusing to retreat at
+        all was tried in the settle1 batch and priced: insertions handed
+        over at 35-42 mm doubled the delivery error and dropped one load.
+        So clamp the retreat to the free space instead -- the historical
+        0.55 m retreat walked 34 -> 19 mm from exactly these arrivals.
+
+        Returns None when even ``minimum_m`` does not fit (or the rear is
+        already inside occupancy).  The unit-test plant has no map, so this
+        stays open there.
         """
         costmap = (self.ns.get("_ATOMIC_STATE") or {}).get("map")
         pose_fn = self.ns.get("get_pose")
         if costmap is None or pose_fn is None:
-            return True
+            return float(desired_m)
         x, y, _yaw, heading = pose_fn()
-        nx = x - float(distance_m) * math.cos(heading)
-        ny = y - float(distance_m) * math.sin(heading)
         rear = dict(front=0.0, rear=VEHICLE_REAR,
                     half_width=VEHICLE_HALF_WIDTH, clearance=0.0)
-        return (costmap.pose_is_free(x, y, heading, **rear)
-                and costmap.pose_is_free(nx, ny, heading, **rear))
+        if not costmap.pose_is_free(x, y, heading, **rear):
+            return None
+        distance = float(desired_m)
+        while distance >= float(minimum_m) - 1e-9:
+            nx = x - distance * math.cos(heading)
+            ny = y - distance * math.sin(heading)
+            if costmap.pose_is_free(nx, ny, heading, **rear):
+                return distance
+            distance -= 0.05
+        return None
 
     def _back_off(self, e_lat: float, e_yaw: float, e_long: float,
-                  stride: int) -> None:
+                  stride: int, distance_m: float = RETRY_BACKOFF_M) -> None:
         """Reverse along the dock axis, holding the dock line, to buy another
         approach.
 
@@ -277,7 +292,7 @@ class DepthDockingController:
         """
         ns = self.ns
         steer_sign = float(ns["steer_sign"])
-        target = e_long - RETRY_BACKOFF_M
+        target = e_long - float(distance_m)
         start_time = float(ns["sim_time"])
         last_lat, last_yaw = e_lat, e_yaw
         while True:
@@ -316,7 +331,7 @@ class DepthDockingController:
             "backoff_end_e_yaw_deg": round(math.degrees(last_yaw), 4),
         })
         self.log(f"深度制导对接: 横向误差 {e_lat * 1000.0:+.1f}mm 超出插入段支撑, "
-                 f"沿线倒车 {RETRY_BACKOFF_M:.2f}m 重新接近 "
+                 f"沿线倒车 {float(distance_m):.2f}m 重新接近 "
                  f"(第 {len(self.retries)} 次, 倒车末横向 {last_lat * 1000.0:+.1f}mm)")
 
     def _finish_on_travel(self, trusted: dict, steer: float,
@@ -510,21 +525,37 @@ class DepthDockingController:
                     # inserted, keep working and let the clock decide: running
                     # out of time is a failed episode, driving the tines into
                     # the rack edge is a damaged one.
-                    retreat = (YAW_TRIM_SHUTTLE_M if kind == "trim"
-                               else RETRY_BACKOFF_M)
                     if (self._affordable(remaining_s, kind, settle_steps)
                             or not self.gate.tolerates(e_lat)):
-                        if not self._rear_clear_after_reverse(retreat):
-                            self.log(
-                                f"深度制导对接: 倒车 {retreat:.2f}m 会让车尾"
-                                f"进入对面货架, 不{kind}, 按本次 "
-                                f"{e_lat * 1000.0:+.1f}mm 插入")
-                        else:
+                        # The retreat must fit the free space behind the
+                        # rear.  The trim shuttles 0.14 m; the backoff wants
+                        # 0.85 m but converges from 0.35 m too, just slower.
+                        desired = (YAW_TRIM_SHUTTLE_M + 0.06
+                                   if kind == "trim" else RETRY_BACKOFF_M)
+                        room = self._free_reverse_distance(
+                            desired, minimum_m=(YAW_TRIM_SHUTTLE_M + 0.06
+                                                if kind == "trim" else 0.35))
+                        if room is not None:
                             self.pass_taken = (kind, now)
                             if kind == "trim":
                                 self._trim_yaw(e_yaw, stride)
                             else:
-                                self._back_off(e_lat, e_yaw, e_long, stride)
+                                self._back_off(e_lat, e_yaw, e_long, stride,
+                                               distance_m=room)
+                            continue
+                        if self.gate.tolerates(e_lat):
+                            self.log(
+                                f"深度制导对接: 车尾无{kind}空间, "
+                                f"{e_lat * 1000.0:+.1f}mm 在上限内, 直接插入")
+                        else:
+                            # No room to converge and wider than anything
+                            # demonstrated: burn clock, not tines.  settle1
+                            # priced the insert-anyway branch at double the
+                            # delivery error and one dropped load.
+                            self.log(
+                                f"深度制导对接: 车尾无空间且 "
+                                f"{e_lat * 1000.0:+.1f}mm 超上限, 原地等待")
+                            ns["step"](0.0, 0.0, n=stride)
                             continue
                     # Timing out at the door is how these approaches now end:
                     # the nav hand-off is running 2-3x wider than the batch

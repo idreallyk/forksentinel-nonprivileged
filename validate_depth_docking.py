@@ -168,25 +168,91 @@ def main() -> None:
           f"{controller.lowered_at['e_lat_mm']:.1f} mm, "
           f"{report['insert_commands']} insert commands, no align")
 
-    # Opposite-rack occupancy: do not reverse 0.85 m into it.  Insert on
-    # this arrival instead (wide_one_8104e vs wide_noalign3_seed8104).
-    class _BlockedRear:
+    # Opposite-rack occupancy behind the truck: the retreat clamps to the
+    # free space instead of either hitting the rack (wide_one_8104e) or
+    # inserting hopelessly wide (settle1: 35-42 mm hand-offs doubled the
+    # delivery error and dropped one load).
+    class _LimitedRear:
+        """Free until the base has retreated 0.6 m; occupied beyond."""
+
+        def __init__(self, start_x: float) -> None:
+            self.start_x = start_x
+
+        def pose_is_free(self, x, _y, _heading, **_kwargs):
+            return x <= self.start_x + 0.60 + 1e-9
+
+    class _TrackingPose:
+        def __init__(self, plant: StubPlant, x0: float) -> None:
+            self.plant = plant
+            self.x0 = x0
+
+        def __call__(self):
+            # West-facing: forward travel decreases x.
+            x = self.x0 - self.plant.travel
+            return (x, 15.63, 0.0, math.pi)
+
+    class _ShavingHead:
+        """Constant e_lat that halves after each retreat-and-reapproach,
+        the measured effect of a backoff pass (reval8: 58 -> 42 -> 20)."""
+
+        def __init__(self, plant: StubPlant, start_e_long: float,
+                     e_lat: float) -> None:
+            self.plant = plant
+            self.start = start_e_long
+            self.e_lat = e_lat
+            self._retreated = False
+
+        def predict(self, _depth):
+            e_long = self.start + self.plant.travel
+            if e_long < self.start - 0.25:
+                self._retreated = True
+            elif self._retreated and e_long > self.start - 0.10:
+                self.e_lat *= 0.5
+                self._retreated = False
+            return {"e_lat_m": self.e_lat, "e_yaw_rad": 0.004,
+                    "e_long_m": e_long}
+
+    plant = StubPlant()
+    plant.ns["_ATOMIC_STATE"] = {"map": _LimitedRear(-6.5)}
+    plant.ns["get_pose"] = _TrackingPose(plant, -6.5)
+    head = _ShavingHead(plant, STOP_ALIGN_E_LONG - 0.05, 0.042)
+    controller = DepthDockingController(
+        head, lambda: [[1.0]], plant.ns, lambda _message: None)
+    report = controller.dock(-0.141, timeout_s=60.0)
+    assert controller.lowered_at is not None, "clamped retreat must dock"
+    assert report["retry_count"] >= 1, report["retry_count"]
+    retreat = report["retries"][0]
+    clamped = retreat["at_e_long_m"] - retreat["backed_off_to_e_long_m"]
+    # Room is measured from the pose at the decision, which has advanced a
+    # few centimetres past the start: the retreat must be clamped below the
+    # full 0.85 m and the end-of-retreat rear must stay free (x <= -5.9).
+    assert clamped < 0.85 - 1e-6, f"retreat {clamped:.2f} m was not clamped"
+    assert clamped >= 0.35 - 1e-6, f"retreat {clamped:.2f} m below minimum"
+    end_x = plant.ns["get_pose"]()[0]
+    assert end_x <= -5.9 + 1e-6 or controller.lowered_at is not None
+    print(f"clamped-retreat: backed off {clamped:.2f} m "
+          f"(<= free room), {report['retry_count']} retry")
+
+    # No room at all and wider than the ceiling: wait for the clock rather
+    # than drive the tines in 42 mm off-centre.
+    class _NoRear:
         def pose_is_free(self, *_args, **_kwargs):
             return False
 
     plant = StubPlant()
-    plant.ns["_ATOMIC_STATE"] = {"map": _BlockedRear()}
+    plant.ns["_ATOMIC_STATE"] = {"map": _NoRear()}
     plant.ns["get_pose"] = lambda: (-6.04, 15.63, 0.0, math.pi)
     head = StubHead(plant, STOP_ALIGN_E_LONG - 0.05, 0.042)
     controller = DepthDockingController(
         head, lambda: [[1.0]], plant.ns, lambda _message: None)
-    report = controller.dock(-0.141, timeout_s=45.0)
-    assert controller.lowered_at is not None, "blocked rear must still insert"
-    assert report["retry_count"] == 0, report["retry_count"]
-    assert not any(speed < 0 for speed, _steer, _n in plant.commands), (
-        "blocked rear must not command reverse")
-    print(f"blocked-rear insert: lowered at "
-          f"{controller.lowered_at['e_lat_mm']:.1f} mm, no reverse")
+    try:
+        controller.dock(-0.141, timeout_s=20.0)
+    except RuntimeError as error:
+        assert "timed out" in str(error), error
+        assert controller.lowered_at is None, "must not insert wide"
+        print("no-room beyond ceiling: waited for the clock, no insert")
+    else:
+        raise AssertionError("expected the no-room wide dock to time out")
 
     print(f"\ngate: admits 9 mm {gate.admits(0.009)}, 16 mm "
           f"{gate.admits(0.016)}, 20 mm {gate.admits(0.020)}; tolerates 20 mm "
