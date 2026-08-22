@@ -94,9 +94,13 @@ from atomic_collector_adapter import install_atomic_collector as _install_atomic
 
 if args.segment or args.vla_v2 or args.vla_v3 or args.cam_sweep:
     raise RuntimeError("atomic full-task runner only accepts the normal full-task mode")
-if (args.row, args.src_slot, args.dst_slot) != (3, 4, 4):
+# Ground bays 4/7/10 are the empty painted slots; every other index still
+# holds a warehouse pallet.  Geometry in build_fulltask_specs is taken from
+# SRC/DST, so any of these three pairs is a real task, not just A4->B4.
+_EMPTY_BAYS = (4, 7, 10)
+if args.row != 3 or args.src_slot not in _EMPTY_BAYS or args.dst_slot not in _EMPTY_BAYS:
     raise RuntimeError(
-        "validated atomic smoke is locked to --row 3 --src-slot 4 --dst-slot 4")
+        "atomic full-task is locked to row 3 and empty bays 4/7/10")
 if args.smoke:
     raise RuntimeError("--smoke bypasses the requested A4-to-B4 full task")
 
@@ -112,12 +116,12 @@ ATOMIC_RUN_TASK = '''def run_task():
     recording = True
     _ATOMIC_EXECUTOR.assert_ready(_ATOMIC_SPECS)
     dump_meta("running")
-    log("=== atomic-skill A4->B4 recording started ===")
+    log("=== atomic-skill recording started ===")
     for _atomic_spec in _ATOMIC_SPECS:
         phase_name = f"atomic:{_atomic_spec.name}"
         _ATOMIC_EXECUTOR.run(_atomic_spec)
     recording = False
-    log("=== atomic-skill A4->B4 task completed ===")
+    log("=== atomic-skill task completed ===")
 
 
 '''
