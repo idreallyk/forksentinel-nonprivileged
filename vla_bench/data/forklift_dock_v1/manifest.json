@@ -1,0 +1,6364 @@
+{
+ "package": "forklift_dock_v1",
+ "created": "2026-08-22 20:48:00",
+ "fps": 15,
+ "image": {
+  "key": "image",
+  "resolution_wh": [
+   256,
+   256
+  ],
+  "source_resolution_wh": [
+   848,
+   480
+  ],
+  "resize": "squash LANCZOS, JPEG q90",
+  "camera": "ego (fork-mounted first-person RGB)"
+ },
+ "state": {
+  "dim": 3,
+  "names": [
+   "lift_height_m",
+   "swivel_rad",
+   "wheel_vel_rad_s"
+  ]
+ },
+ "action": {
+  "dim": 3,
+  "names": [
+   "v_m_s",
+   "steer_rad",
+   "lift_target_m"
+  ],
+  "semantics": "absolute commands fed to collector step(v, steer, lift)",
+  "label_alignment": "obs[i] -> action[i+1] (shift applied here)"
+ },
+ "instructions": {
+  "pickup": "Drive forward and insert the fork tines into the pallet pockets.",
+  "place": "Drive forward and place the pallet into the rack slot."
+ },
+ "splits": {
+  "train": [
+   "atomic_A4B4_seed8104_final4__pickup",
+   "atomic_A4B4_seed8104_final4__place",
+   "atomic_A4B4_seed8104_smoke4__pickup",
+   "atomic_A4B4_seed8104_smoke4__place",
+   "batch1_seed1072__pickup",
+   "batch1_seed1072__place",
+   "batch1_seed1517__pickup",
+   "batch1_seed1517__place",
+   "batch1_seed2295__pickup",
+   "batch1_seed2295__place",
+   "batch1_seed2371__pickup",
+   "batch1_seed2371__place",
+   "batch1_seed3125__pickup",
+   "batch1_seed3125__place",
+   "batch1_seed3364__pickup",
+   "batch1_seed3364__place",
+   "batch1_seed3941__pickup",
+   "batch1_seed3941__place",
+   "batch1_seed4271__pickup",
+   "batch1_seed4271__place",
+   "batch1_seed4406__pickup",
+   "batch1_seed4406__place",
+   "batch1_seed4729__pickup",
+   "batch1_seed4729__place",
+   "batch1_seed5217__pickup",
+   "batch1_seed5217__place",
+   "batch1_seed5920__pickup",
+   "batch1_seed5920__place",
+   "batch1_seed6183__pickup",
+   "batch1_seed6183__place",
+   "batch1_seed6604__pickup",
+   "batch1_seed6604__place",
+   "batch1_seed6958__pickup",
+   "batch1_seed6958__place",
+   "batch1_seed7538__pickup",
+   "batch1_seed7538__place",
+   "batch1_seed7682__pickup",
+   "batch1_seed7682__place",
+   "batch1_seed7791__pickup",
+   "batch1_seed7791__place",
+   "batch1_seed8046__pickup",
+   "batch1_seed8046__place",
+   "batch1_seed8104__pickup",
+   "batch1_seed8104__place",
+   "batch1_seed8857__pickup",
+   "batch1_seed8857__place",
+   "batch1_seed9033__pickup",
+   "batch1_seed9033__place",
+   "batch1_seed9480__pickup",
+   "batch1_seed9480__place",
+   "clamp_3941__pickup",
+   "clamp_3941__place",
+   "depthdock2__pickup",
+   "depthdock2__place",
+   "depthdock3__pickup",
+   "depthdock3__place",
+   "dt1_seed1072__pickup",
+   "dt1_seed1072__place",
+   "dt1_seed1517__pickup",
+   "dt1_seed1517__place",
+   "dt1_seed2295__pickup",
+   "dt1_seed2295__place",
+   "dt1_seed2371__pickup",
+   "dt1_seed2371__place",
+   "dt1_seed3125__pickup",
+   "dt1_seed3125__place",
+   "dt1_seed3364__pickup",
+   "dt1_seed3364__place",
+   "dt1_seed3941__pickup",
+   "dt1_seed3941__place",
+   "dt1_seed4271__pickup",
+   "dt1_seed4271__place",
+   "dt1_seed4406__pickup",
+   "dt1_seed4406__place",
+   "dt1_seed4729__pickup",
+   "dt1_seed4729__place",
+   "dt1_seed5217__pickup",
+   "dt1_seed5217__place",
+   "dt1_seed5920__pickup",
+   "dt1_seed5920__place",
+   "dt1_seed6183__pickup",
+   "dt1_seed6183__place",
+   "dt1_seed6604__pickup",
+   "dt1_seed6604__place",
+   "dt1_seed6958__pickup",
+   "dt1_seed6958__place",
+   "dt1_seed7538__pickup",
+   "dt1_seed7538__place",
+   "dt1_seed7682__pickup",
+   "dt1_seed7682__place",
+   "dt1_seed7791__pickup",
+   "dt1_seed7791__place",
+   "dt1_seed8046__pickup",
+   "dt1_seed8046__place",
+   "dt1_seed8104__pickup",
+   "dt1_seed8104__place",
+   "dt1_seed8857__pickup",
+   "dt1_seed8857__place",
+   "dt1_seed9033__pickup",
+   "dt1_seed9033__place",
+   "dt1_seed9480__pickup",
+   "dt1_seed9480__place",
+   "dt_one_8104__pickup",
+   "dt_one_8104__place",
+   "fullnonpriv8__pickup",
+   "fullnonpriv8__place",
+   "fullnonpriv9__pickup",
+   "fullnonpriv9__place",
+   "lidar_diag1__pickup",
+   "lidar_diag1__place",
+   "lidar_diag2__pickup",
+   "lidar_diag2__place",
+   "lidar_ok1__pickup",
+   "lidar_ok1__place",
+   "lidar_rec1__pickup",
+   "lidar_rec1__place",
+   "lidar_rec2__pickup",
+   "lidar_rec2__place",
+   "lidar_rec3__pickup",
+   "lidar_rec3__place",
+   "lidar_rec4__pickup",
+   "lidar_rec4__place",
+   "lidar_rec5__pickup",
+   "lidar_rec5__place",
+   "lidar_rec6__pickup",
+   "lidar_rec6__place",
+   "lidar_rec7__pickup",
+   "lidar_rec7__place",
+   "lidar_rec8__pickup",
+   "lidar_rec8__place",
+   "nonpriv_full2__pickup",
+   "nonpriv_full2__place",
+   "nonpriv_full3__pickup",
+   "nonpriv_full3__place",
+   "nonpriv_nav5__pickup",
+   "nonpriv_nav5__place",
+   "policy_one_8104b__pickup",
+   "policy_one_8104b__place",
+   "rebuild_ok_s4271__pickup",
+   "rebuild_ok_s4271__place",
+   "reval11_8104__place",
+   "reval12_4271__place",
+   "reval13_8104__place",
+   "reval14_5217__pickup",
+   "reval14_5217__place",
+   "reval14_9033__pickup",
+   "reval14_9033__place",
+   "reval16_8104__place",
+   "reval17_1517__place",
+   "reval17_9033__pickup",
+   "reval17_9033__place",
+   "reval17b_8104__place",
+   "reval18_9033__pickup",
+   "reval18_9033__place",
+   "reval19_1517__place",
+   "ros2_probe1__pickup",
+   "ros2_probe1__place",
+   "ros2_probe2__pickup",
+   "ros2_probe2__place",
+   "ros2_probe3__pickup",
+   "ros2_probe3__place",
+   "ros2_probe4__pickup",
+   "ros2_probe4__place",
+   "ros2_probe5__pickup",
+   "ros2_probe5__place",
+   "ros2_probe6__pickup",
+   "ros2_probe6__place",
+   "ros2_probe7__pickup",
+   "ros2_probe7__place",
+   "settle1_seed1517__pickup",
+   "settle1_seed1517__place",
+   "settle1_seed2295__pickup",
+   "settle1_seed2295__place",
+   "settle1_seed2371__pickup",
+   "settle1_seed2371__place",
+   "settle1_seed3125__pickup",
+   "settle1_seed3125__place",
+   "settle1_seed3364__pickup",
+   "settle1_seed3364__place",
+   "settle1_seed4271__pickup",
+   "settle1_seed4271__place",
+   "settle1_seed4406__pickup",
+   "settle1_seed4406__place",
+   "settle1_seed4729__pickup",
+   "settle1_seed4729__place",
+   "settle1_seed5217__pickup",
+   "settle1_seed5217__place",
+   "settle1_seed5920__pickup",
+   "settle1_seed5920__place",
+   "settle1_seed6183__pickup",
+   "settle1_seed6183__place",
+   "settle1_seed6604__pickup",
+   "settle1_seed6604__place",
+   "settle1_seed6958__pickup",
+   "settle1_seed6958__place",
+   "settle1_seed7538__pickup",
+   "settle1_seed7538__place",
+   "settle1_seed7682__pickup",
+   "settle1_seed7682__place",
+   "settle1_seed7791__pickup",
+   "settle1_seed7791__place",
+   "settle1_seed8046__pickup",
+   "settle1_seed8046__place",
+   "settle1_seed8104__pickup",
+   "settle1_seed8104__place",
+   "settle1_seed8857__pickup",
+   "settle1_seed8857__place",
+   "settle1_seed9033__pickup",
+   "settle1_seed9033__place",
+   "settle1_seed9480__pickup",
+   "settle1_seed9480__place",
+   "settle_3125__pickup",
+   "settle_3125__place",
+   "settle_5920__pickup",
+   "settle_5920__place",
+   "smoked_seed8104__pickup",
+   "smoked_seed8104__place",
+   "wide_noalign3_seed1072__place",
+   "wide_noalign3_seed1517__place",
+   "wide_noalign3_seed2295__place",
+   "wide_noalign3_seed2371__place",
+   "wide_noalign3_seed3364__place",
+   "wide_noalign3_seed3941__place",
+   "wide_noalign3_seed4271__place",
+   "wide_noalign3_seed4406__place",
+   "wide_noalign3_seed4729__pickup",
+   "wide_noalign3_seed4729__place",
+   "wide_noalign3_seed6183__pickup",
+   "wide_noalign3_seed6183__place",
+   "wide_noalign3_seed6604__place",
+   "wide_noalign3_seed6958__place",
+   "wide_noalign3_seed7538__pickup",
+   "wide_noalign3_seed7538__place",
+   "wide_noalign3_seed7682__pickup",
+   "wide_noalign3_seed7682__place",
+   "wide_noalign3_seed7791__place",
+   "wide_noalign3_seed8046__pickup",
+   "wide_noalign3_seed8046__place",
+   "wide_noalign3_seed8104__pickup",
+   "wide_noalign3_seed8104__place",
+   "wide_noalign3_seed8857__pickup",
+   "wide_noalign3_seed8857__place",
+   "wide_noalign3_seed9033__pickup",
+   "wide_noalign3_seed9033__place",
+   "wide_noalign3_seed9480__place",
+   "wide_one_8104e__place",
+   "wide_one_8104f__pickup",
+   "wide_one_8104f__place"
+  ],
+  "val": [
+   "batch1_seed1863__pickup",
+   "batch1_seed1863__place",
+   "dt1_seed1863__pickup",
+   "dt1_seed1863__place",
+   "dt1_seed2648__pickup",
+   "dt1_seed2648__place",
+   "reval13_2648__place",
+   "settle1_seed1863__pickup",
+   "settle1_seed1863__place",
+   "settle1_seed2648__pickup",
+   "settle1_seed2648__place",
+   "spot_seed2648__place",
+   "wide_noalign3_seed1863__pickup",
+   "wide_noalign3_seed1863__place",
+   "wide_noalign3_seed2648__place"
+  ],
+  "val_seeds": [
+   1863,
+   2648
+  ]
+ },
+ "segments": {
+  "atomic_A4B4_seed8104_final4__pickup": {
+   "run": "atomic_A4B4_seed8104_final4",
+   "seed": 8104,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 39,
+   "duration_s": 2.65,
+   "entry": {
+    "remaining_m": 0.8269,
+    "lateral_m": 0.0016,
+    "heading_err_rad": 0.0053
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "atomic_A4B4_seed8104_final4__place": {
+   "run": "atomic_A4B4_seed8104_final4",
+   "seed": 8104,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 39,
+   "duration_s": 2.72,
+   "entry": {
+    "remaining_m": 0.8578,
+    "lateral_m": 0.001,
+    "heading_err_rad": -0.00569
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "atomic_A4B4_seed8104_smoke4__pickup": {
+   "run": "atomic_A4B4_seed8104_smoke4",
+   "seed": 8104,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 139,
+   "duration_s": 9.33,
+   "entry": {
+    "remaining_m": 0.8652,
+    "lateral_m": -0.0,
+    "heading_err_rad": 0.0
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "atomic_A4B4_seed8104_smoke4__place": {
+   "run": "atomic_A4B4_seed8104_smoke4",
+   "seed": 8104,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 40,
+   "duration_s": 2.73,
+   "entry": {
+    "remaining_m": 0.8646,
+    "lateral_m": 0.0001,
+    "heading_err_rad": -9e-05
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "batch1_seed1072__pickup": {
+   "run": "batch1_seed1072",
+   "seed": 1072,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 470,
+   "duration_s": 31.43,
+   "entry": {
+    "remaining_m": 0.8462,
+    "lateral_m": 0.081,
+    "heading_err_rad": 0.0128
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "batch1_seed1072__place": {
+   "run": "batch1_seed1072",
+   "seed": 1072,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 102,
+   "duration_s": 6.83,
+   "entry": {
+    "remaining_m": 0.8677,
+    "lateral_m": 0.029,
+    "heading_err_rad": -0.00619
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "batch1_seed1517__pickup": {
+   "run": "batch1_seed1517",
+   "seed": 1517,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 360,
+   "duration_s": 24.07,
+   "entry": {
+    "remaining_m": 0.8641,
+    "lateral_m": 0.0299,
+    "heading_err_rad": -0.0056
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "batch1_seed1517__place": {
+   "run": "batch1_seed1517",
+   "seed": 1517,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 101,
+   "duration_s": 6.77,
+   "entry": {
+    "remaining_m": 0.8535,
+    "lateral_m": 0.0478,
+    "heading_err_rad": -0.02159
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "batch1_seed1863__pickup": {
+   "run": "batch1_seed1863",
+   "seed": 1863,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 473,
+   "duration_s": 31.63,
+   "entry": {
+    "remaining_m": 0.8621,
+    "lateral_m": 0.0423,
+    "heading_err_rad": -0.0073
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "batch1_seed1863__place": {
+   "run": "batch1_seed1863",
+   "seed": 1863,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 100,
+   "duration_s": 6.77,
+   "entry": {
+    "remaining_m": 0.8441,
+    "lateral_m": 0.0904,
+    "heading_err_rad": -0.02219
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "batch1_seed2295__pickup": {
+   "run": "batch1_seed2295",
+   "seed": 2295,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 472,
+   "duration_s": 31.57,
+   "entry": {
+    "remaining_m": 0.846,
+    "lateral_m": 0.072,
+    "heading_err_rad": 0.0151
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "batch1_seed2295__place": {
+   "run": "batch1_seed2295",
+   "seed": 2295,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 101,
+   "duration_s": 6.77,
+   "entry": {
+    "remaining_m": 0.851,
+    "lateral_m": 0.0647,
+    "heading_err_rad": -0.02209
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "batch1_seed2371__pickup": {
+   "run": "batch1_seed2371",
+   "seed": 2371,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 473,
+   "duration_s": 31.57,
+   "entry": {
+    "remaining_m": 0.8493,
+    "lateral_m": 0.0539,
+    "heading_err_rad": 0.0102
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "batch1_seed2371__place": {
+   "run": "batch1_seed2371",
+   "seed": 2371,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 102,
+   "duration_s": 6.83,
+   "entry": {
+    "remaining_m": 0.8692,
+    "lateral_m": 0.027,
+    "heading_err_rad": -0.00299
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "batch1_seed3125__pickup": {
+   "run": "batch1_seed3125",
+   "seed": 3125,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 358,
+   "duration_s": 23.93,
+   "entry": {
+    "remaining_m": 0.8529,
+    "lateral_m": 0.0301,
+    "heading_err_rad": -0.0051
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "batch1_seed3125__place": {
+   "run": "batch1_seed3125",
+   "seed": 3125,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 102,
+   "duration_s": 6.83,
+   "entry": {
+    "remaining_m": 0.8519,
+    "lateral_m": 0.064,
+    "heading_err_rad": -0.01799
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "batch1_seed3364__pickup": {
+   "run": "batch1_seed3364",
+   "seed": 3364,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 243,
+   "duration_s": 16.3,
+   "entry": {
+    "remaining_m": 0.8549,
+    "lateral_m": 0.0154,
+    "heading_err_rad": -0.0006
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "batch1_seed3364__place": {
+   "run": "batch1_seed3364",
+   "seed": 3364,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 102,
+   "duration_s": 6.83,
+   "entry": {
+    "remaining_m": 0.8675,
+    "lateral_m": 0.044,
+    "heading_err_rad": -0.00439
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "batch1_seed3941__pickup": {
+   "run": "batch1_seed3941",
+   "seed": 3941,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 482,
+   "duration_s": 32.17,
+   "entry": {
+    "remaining_m": 0.8576,
+    "lateral_m": 0.0459,
+    "heading_err_rad": 0.0004
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "batch1_seed3941__place": {
+   "run": "batch1_seed3941",
+   "seed": 3941,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 100,
+   "duration_s": 6.77,
+   "entry": {
+    "remaining_m": 0.8473,
+    "lateral_m": 0.0474,
+    "heading_err_rad": -0.02289
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "batch1_seed4271__pickup": {
+   "run": "batch1_seed4271",
+   "seed": 4271,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 472,
+   "duration_s": 31.5,
+   "entry": {
+    "remaining_m": 0.8441,
+    "lateral_m": 0.0685,
+    "heading_err_rad": 0.0165
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "batch1_seed4271__place": {
+   "run": "batch1_seed4271",
+   "seed": 4271,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 98,
+   "duration_s": 6.63,
+   "entry": {
+    "remaining_m": 0.8382,
+    "lateral_m": 0.0231,
+    "heading_err_rad": -0.02529
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "batch1_seed4406__pickup": {
+   "run": "batch1_seed4406",
+   "seed": 4406,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 472,
+   "duration_s": 31.57,
+   "entry": {
+    "remaining_m": 0.8454,
+    "lateral_m": 0.0525,
+    "heading_err_rad": 0.0141
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "batch1_seed4406__place": {
+   "run": "batch1_seed4406",
+   "seed": 4406,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 102,
+   "duration_s": 6.9,
+   "entry": {
+    "remaining_m": 0.8625,
+    "lateral_m": 0.0098,
+    "heading_err_rad": -0.00979
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "batch1_seed4729__pickup": {
+   "run": "batch1_seed4729",
+   "seed": 4729,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 246,
+   "duration_s": 16.43,
+   "entry": {
+    "remaining_m": 0.865,
+    "lateral_m": 0.0126,
+    "heading_err_rad": -0.0088
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "batch1_seed4729__place": {
+   "run": "batch1_seed4729",
+   "seed": 4729,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 102,
+   "duration_s": 6.83,
+   "entry": {
+    "remaining_m": 0.8572,
+    "lateral_m": 0.0709,
+    "heading_err_rad": -0.01789
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "batch1_seed5217__pickup": {
+   "run": "batch1_seed5217",
+   "seed": 5217,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 469,
+   "duration_s": 31.37,
+   "entry": {
+    "remaining_m": 0.8409,
+    "lateral_m": 0.0875,
+    "heading_err_rad": 0.0208
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "batch1_seed5217__place": {
+   "run": "batch1_seed5217",
+   "seed": 5217,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 100,
+   "duration_s": 6.7,
+   "entry": {
+    "remaining_m": 0.8396,
+    "lateral_m": 0.1028,
+    "heading_err_rad": -0.02339
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "batch1_seed5920__pickup": {
+   "run": "batch1_seed5920",
+   "seed": 5920,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 476,
+   "duration_s": 31.77,
+   "entry": {
+    "remaining_m": 0.8606,
+    "lateral_m": 0.0362,
+    "heading_err_rad": -0.0118
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "batch1_seed5920__place": {
+   "run": "batch1_seed5920",
+   "seed": 5920,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 99,
+   "duration_s": 6.7,
+   "entry": {
+    "remaining_m": 0.8425,
+    "lateral_m": 0.0279,
+    "heading_err_rad": -0.02069
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "batch1_seed6183__pickup": {
+   "run": "batch1_seed6183",
+   "seed": 6183,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 474,
+   "duration_s": 31.63,
+   "entry": {
+    "remaining_m": 0.8601,
+    "lateral_m": 0.0531,
+    "heading_err_rad": -0.0009
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "batch1_seed6183__place": {
+   "run": "batch1_seed6183",
+   "seed": 6183,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 101,
+   "duration_s": 6.77,
+   "entry": {
+    "remaining_m": 0.8542,
+    "lateral_m": 0.0572,
+    "heading_err_rad": -0.02199
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "batch1_seed6604__pickup": {
+   "run": "batch1_seed6604",
+   "seed": 6604,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 245,
+   "duration_s": 16.37,
+   "entry": {
+    "remaining_m": 0.8383,
+    "lateral_m": 0.046,
+    "heading_err_rad": 0.0136
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "batch1_seed6604__place": {
+   "run": "batch1_seed6604",
+   "seed": 6604,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 101,
+   "duration_s": 6.77,
+   "entry": {
+    "remaining_m": 0.8571,
+    "lateral_m": 0.0222,
+    "heading_err_rad": -0.01649
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "batch1_seed6958__pickup": {
+   "run": "batch1_seed6958",
+   "seed": 6958,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 359,
+   "duration_s": 24.0,
+   "entry": {
+    "remaining_m": 0.8613,
+    "lateral_m": 0.0291,
+    "heading_err_rad": -0.0066
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "batch1_seed6958__place": {
+   "run": "batch1_seed6958",
+   "seed": 6958,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 102,
+   "duration_s": 6.83,
+   "entry": {
+    "remaining_m": 0.8516,
+    "lateral_m": 0.0615,
+    "heading_err_rad": -0.01939
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "batch1_seed7538__pickup": {
+   "run": "batch1_seed7538",
+   "seed": 7538,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 474,
+   "duration_s": 31.63,
+   "entry": {
+    "remaining_m": 0.8662,
+    "lateral_m": 0.063,
+    "heading_err_rad": -0.0106
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "batch1_seed7538__place": {
+   "run": "batch1_seed7538",
+   "seed": 7538,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 101,
+   "duration_s": 6.77,
+   "entry": {
+    "remaining_m": 0.8448,
+    "lateral_m": 0.0521,
+    "heading_err_rad": -0.01989
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "batch1_seed7682__pickup": {
+   "run": "batch1_seed7682",
+   "seed": 7682,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 474,
+   "duration_s": 31.63,
+   "entry": {
+    "remaining_m": 0.8549,
+    "lateral_m": 0.0488,
+    "heading_err_rad": 0.0068
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "batch1_seed7682__place": {
+   "run": "batch1_seed7682",
+   "seed": 7682,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 99,
+   "duration_s": 6.7,
+   "entry": {
+    "remaining_m": 0.8401,
+    "lateral_m": 0.0515,
+    "heading_err_rad": -0.02379
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "batch1_seed7791__pickup": {
+   "run": "batch1_seed7791",
+   "seed": 7791,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 473,
+   "duration_s": 31.63,
+   "entry": {
+    "remaining_m": 0.851,
+    "lateral_m": 0.0432,
+    "heading_err_rad": 0.0018
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "batch1_seed7791__place": {
+   "run": "batch1_seed7791",
+   "seed": 7791,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 102,
+   "duration_s": 6.83,
+   "entry": {
+    "remaining_m": 0.8566,
+    "lateral_m": 0.0436,
+    "heading_err_rad": -0.01619
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "batch1_seed8046__pickup": {
+   "run": "batch1_seed8046",
+   "seed": 8046,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 359,
+   "duration_s": 24.0,
+   "entry": {
+    "remaining_m": 0.8631,
+    "lateral_m": 0.0317,
+    "heading_err_rad": -0.0056
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "batch1_seed8046__place": {
+   "run": "batch1_seed8046",
+   "seed": 8046,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 98,
+   "duration_s": 6.57,
+   "entry": {
+    "remaining_m": 0.8494,
+    "lateral_m": 0.1147,
+    "heading_err_rad": -0.01749
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "batch1_seed8104__pickup": {
+   "run": "batch1_seed8104",
+   "seed": 8104,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 244,
+   "duration_s": 16.3,
+   "entry": {
+    "remaining_m": 0.8578,
+    "lateral_m": 0.0226,
+    "heading_err_rad": -0.0018
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "batch1_seed8104__place": {
+   "run": "batch1_seed8104",
+   "seed": 8104,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 102,
+   "duration_s": 6.9,
+   "entry": {
+    "remaining_m": 0.8592,
+    "lateral_m": 0.007,
+    "heading_err_rad": -0.00189
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "batch1_seed8857__pickup": {
+   "run": "batch1_seed8857",
+   "seed": 8857,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 472,
+   "duration_s": 31.57,
+   "entry": {
+    "remaining_m": 0.8506,
+    "lateral_m": 0.0864,
+    "heading_err_rad": 0.0066
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "batch1_seed8857__place": {
+   "run": "batch1_seed8857",
+   "seed": 8857,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 101,
+   "duration_s": 6.77,
+   "entry": {
+    "remaining_m": 0.8504,
+    "lateral_m": 0.0246,
+    "heading_err_rad": -0.01949
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "batch1_seed9033__pickup": {
+   "run": "batch1_seed9033",
+   "seed": 9033,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 472,
+   "duration_s": 31.5,
+   "entry": {
+    "remaining_m": 0.8516,
+    "lateral_m": 0.093,
+    "heading_err_rad": 0.007
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "batch1_seed9033__place": {
+   "run": "batch1_seed9033",
+   "seed": 9033,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 97,
+   "duration_s": 6.57,
+   "entry": {
+    "remaining_m": 0.8406,
+    "lateral_m": 0.0043,
+    "heading_err_rad": -0.02279
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "batch1_seed9480__pickup": {
+   "run": "batch1_seed9480",
+   "seed": 9480,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 472,
+   "duration_s": 31.57,
+   "entry": {
+    "remaining_m": 0.8492,
+    "lateral_m": 0.053,
+    "heading_err_rad": 0.0049
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "batch1_seed9480__place": {
+   "run": "batch1_seed9480",
+   "seed": 9480,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 99,
+   "duration_s": 6.63,
+   "entry": {
+    "remaining_m": 0.8538,
+    "lateral_m": 0.1234,
+    "heading_err_rad": -0.01539
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "clamp_3941__pickup": {
+   "run": "clamp_3941",
+   "seed": 3941,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 273,
+   "duration_s": 18.23,
+   "entry": {
+    "remaining_m": 0.838,
+    "lateral_m": 0.0781,
+    "heading_err_rad": 0.0207
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 8,
+   "rear_hard_violation_frames": 0
+  },
+  "clamp_3941__place": {
+   "run": "clamp_3941",
+   "seed": 3941,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 99,
+   "duration_s": 6.7,
+   "entry": {
+    "remaining_m": 0.8329,
+    "lateral_m": 0.0732,
+    "heading_err_rad": -0.02849
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "depthdock2__pickup": {
+   "run": "depthdock2",
+   "seed": 8104,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 114,
+   "duration_s": 7.7,
+   "entry": {
+    "remaining_m": 0.8291,
+    "lateral_m": 0.0003,
+    "heading_err_rad": 0.0038
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "depthdock2__place": {
+   "run": "depthdock2",
+   "seed": 8104,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 40,
+   "duration_s": 2.72,
+   "entry": {
+    "remaining_m": 0.864,
+    "lateral_m": 0.0043,
+    "heading_err_rad": -0.00559
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "depthdock3__pickup": {
+   "run": "depthdock3",
+   "seed": 8104,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 129,
+   "duration_s": 8.67,
+   "entry": {
+    "remaining_m": 0.8348,
+    "lateral_m": 0.0013,
+    "heading_err_rad": 0.004
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "depthdock3__place": {
+   "run": "depthdock3",
+   "seed": 8104,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 40,
+   "duration_s": 2.72,
+   "entry": {
+    "remaining_m": 0.861,
+    "lateral_m": 0.0044,
+    "heading_err_rad": -0.00569
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "dt1_seed1072__pickup": {
+   "run": "dt1_seed1072",
+   "seed": 1072,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 275,
+   "duration_s": 18.43,
+   "entry": {
+    "remaining_m": 0.8348,
+    "lateral_m": 0.0866,
+    "heading_err_rad": 0.0228
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 9,
+   "rear_hard_violation_frames": 0
+  },
+  "dt1_seed1072__place": {
+   "run": "dt1_seed1072",
+   "seed": 1072,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 98,
+   "duration_s": 6.57,
+   "entry": {
+    "remaining_m": 0.8342,
+    "lateral_m": 0.0529,
+    "heading_err_rad": -0.03279
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "dt1_seed1517__pickup": {
+   "run": "dt1_seed1517",
+   "seed": 1517,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 272,
+   "duration_s": 18.23,
+   "entry": {
+    "remaining_m": 0.8492,
+    "lateral_m": 0.0483,
+    "heading_err_rad": 0.0049
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 6,
+   "rear_hard_violation_frames": 0
+  },
+  "dt1_seed1517__place": {
+   "run": "dt1_seed1517",
+   "seed": 1517,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 100,
+   "duration_s": 6.7,
+   "entry": {
+    "remaining_m": 0.8338,
+    "lateral_m": 0.1218,
+    "heading_err_rad": -0.03369
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "dt1_seed1863__pickup": {
+   "run": "dt1_seed1863",
+   "seed": 1863,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 280,
+   "duration_s": 18.7,
+   "entry": {
+    "remaining_m": 0.8353,
+    "lateral_m": 0.1023,
+    "heading_err_rad": 0.0276
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 7,
+   "rear_hard_violation_frames": 0
+  },
+  "dt1_seed1863__place": {
+   "run": "dt1_seed1863",
+   "seed": 1863,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 102,
+   "duration_s": 6.83,
+   "entry": {
+    "remaining_m": 0.8524,
+    "lateral_m": 0.0676,
+    "heading_err_rad": -0.01659
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "dt1_seed2295__pickup": {
+   "run": "dt1_seed2295",
+   "seed": 2295,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 111,
+   "duration_s": 7.47,
+   "entry": {
+    "remaining_m": 0.8334,
+    "lateral_m": 0.0592,
+    "heading_err_rad": 0.0225
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "dt1_seed2295__place": {
+   "run": "dt1_seed2295",
+   "seed": 2295,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 99,
+   "duration_s": 6.63,
+   "entry": {
+    "remaining_m": 0.8316,
+    "lateral_m": 0.0828,
+    "heading_err_rad": -0.03189
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "dt1_seed2371__pickup": {
+   "run": "dt1_seed2371",
+   "seed": 2371,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 526,
+   "duration_s": 35.13,
+   "entry": {
+    "remaining_m": 0.8371,
+    "lateral_m": 0.146,
+    "heading_err_rad": 0.0255
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 14,
+   "rear_hard_violation_frames": 0
+  },
+  "dt1_seed2371__place": {
+   "run": "dt1_seed2371",
+   "seed": 2371,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 98,
+   "duration_s": 6.63,
+   "entry": {
+    "remaining_m": 0.8421,
+    "lateral_m": 0.1115,
+    "heading_err_rad": -0.02239
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "dt1_seed2648__pickup": {
+   "run": "dt1_seed2648",
+   "seed": 2648,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 275,
+   "duration_s": 18.37,
+   "entry": {
+    "remaining_m": 0.8323,
+    "lateral_m": 0.0896,
+    "heading_err_rad": 0.0266
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 9,
+   "rear_hard_violation_frames": 0
+  },
+  "dt1_seed2648__place": {
+   "run": "dt1_seed2648",
+   "seed": 2648,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 99,
+   "duration_s": 6.7,
+   "entry": {
+    "remaining_m": 0.8303,
+    "lateral_m": 0.0897,
+    "heading_err_rad": -0.03249
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "dt1_seed3125__pickup": {
+   "run": "dt1_seed3125",
+   "seed": 3125,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 270,
+   "duration_s": 18.1,
+   "entry": {
+    "remaining_m": 0.8284,
+    "lateral_m": 0.0861,
+    "heading_err_rad": 0.0257
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 7,
+   "rear_hard_violation_frames": 0
+  },
+  "dt1_seed3125__place": {
+   "run": "dt1_seed3125",
+   "seed": 3125,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 100,
+   "duration_s": 6.7,
+   "entry": {
+    "remaining_m": 0.8353,
+    "lateral_m": 0.0758,
+    "heading_err_rad": -0.03019
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "dt1_seed3364__pickup": {
+   "run": "dt1_seed3364",
+   "seed": 3364,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 273,
+   "duration_s": 18.23,
+   "entry": {
+    "remaining_m": 0.8383,
+    "lateral_m": 0.0795,
+    "heading_err_rad": 0.0208
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 8,
+   "rear_hard_violation_frames": 0
+  },
+  "dt1_seed3364__place": {
+   "run": "dt1_seed3364",
+   "seed": 3364,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 99,
+   "duration_s": 6.63,
+   "entry": {
+    "remaining_m": 0.8428,
+    "lateral_m": 0.1221,
+    "heading_err_rad": -0.02439
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "dt1_seed3941__pickup": {
+   "run": "dt1_seed3941",
+   "seed": 3941,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 111,
+   "duration_s": 7.47,
+   "entry": {
+    "remaining_m": 0.8267,
+    "lateral_m": 0.0839,
+    "heading_err_rad": 0.0315
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "dt1_seed3941__place": {
+   "run": "dt1_seed3941",
+   "seed": 3941,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 101,
+   "duration_s": 6.77,
+   "entry": {
+    "remaining_m": 0.8443,
+    "lateral_m": 0.0989,
+    "heading_err_rad": -0.02469
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "dt1_seed4271__pickup": {
+   "run": "dt1_seed4271",
+   "seed": 4271,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 278,
+   "duration_s": 18.57,
+   "entry": {
+    "remaining_m": 0.8363,
+    "lateral_m": 0.092,
+    "heading_err_rad": 0.022
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 8,
+   "rear_hard_violation_frames": 0
+  },
+  "dt1_seed4271__place": {
+   "run": "dt1_seed4271",
+   "seed": 4271,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 96,
+   "duration_s": 6.5,
+   "entry": {
+    "remaining_m": 0.8359,
+    "lateral_m": 0.146,
+    "heading_err_rad": -0.01959
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "dt1_seed4406__pickup": {
+   "run": "dt1_seed4406",
+   "seed": 4406,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 274,
+   "duration_s": 18.3,
+   "entry": {
+    "remaining_m": 0.8441,
+    "lateral_m": 0.0759,
+    "heading_err_rad": 0.0168
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 6,
+   "rear_hard_violation_frames": 0
+  },
+  "dt1_seed4406__place": {
+   "run": "dt1_seed4406",
+   "seed": 4406,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 99,
+   "duration_s": 6.7,
+   "entry": {
+    "remaining_m": 0.837,
+    "lateral_m": 0.1275,
+    "heading_err_rad": -0.03189
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "dt1_seed4729__pickup": {
+   "run": "dt1_seed4729",
+   "seed": 4729,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 284,
+   "duration_s": 19.03,
+   "entry": {
+    "remaining_m": 0.8361,
+    "lateral_m": 0.1054,
+    "heading_err_rad": 0.0255
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 6,
+   "rear_hard_violation_frames": 0
+  },
+  "dt1_seed4729__place": {
+   "run": "dt1_seed4729",
+   "seed": 4729,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 99,
+   "duration_s": 6.7,
+   "entry": {
+    "remaining_m": 0.8318,
+    "lateral_m": 0.0871,
+    "heading_err_rad": -0.02339
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "dt1_seed5217__pickup": {
+   "run": "dt1_seed5217",
+   "seed": 5217,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 111,
+   "duration_s": 7.47,
+   "entry": {
+    "remaining_m": 0.8298,
+    "lateral_m": 0.0864,
+    "heading_err_rad": 0.0303
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "dt1_seed5217__place": {
+   "run": "dt1_seed5217",
+   "seed": 5217,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 101,
+   "duration_s": 6.77,
+   "entry": {
+    "remaining_m": 0.845,
+    "lateral_m": 0.0865,
+    "heading_err_rad": -0.02399
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "dt1_seed5920__pickup": {
+   "run": "dt1_seed5920",
+   "seed": 5920,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 279,
+   "duration_s": 18.63,
+   "entry": {
+    "remaining_m": 0.834,
+    "lateral_m": 0.0962,
+    "heading_err_rad": 0.0257
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 8,
+   "rear_hard_violation_frames": 0
+  },
+  "dt1_seed5920__place": {
+   "run": "dt1_seed5920",
+   "seed": 5920,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 101,
+   "duration_s": 6.77,
+   "entry": {
+    "remaining_m": 0.8426,
+    "lateral_m": 0.0989,
+    "heading_err_rad": -0.02509
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "dt1_seed6183__pickup": {
+   "run": "dt1_seed6183",
+   "seed": 6183,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 275,
+   "duration_s": 18.37,
+   "entry": {
+    "remaining_m": 0.8371,
+    "lateral_m": 0.0815,
+    "heading_err_rad": 0.0171
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 8,
+   "rear_hard_violation_frames": 0
+  },
+  "dt1_seed6183__place": {
+   "run": "dt1_seed6183",
+   "seed": 6183,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 100,
+   "duration_s": 6.77,
+   "entry": {
+    "remaining_m": 0.8364,
+    "lateral_m": 0.101,
+    "heading_err_rad": -0.02389
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "dt1_seed6604__pickup": {
+   "run": "dt1_seed6604",
+   "seed": 6604,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 111,
+   "duration_s": 7.47,
+   "entry": {
+    "remaining_m": 0.8339,
+    "lateral_m": 0.07,
+    "heading_err_rad": 0.0221
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "dt1_seed6604__place": {
+   "run": "dt1_seed6604",
+   "seed": 6604,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 99,
+   "duration_s": 6.7,
+   "entry": {
+    "remaining_m": 0.841,
+    "lateral_m": 0.0723,
+    "heading_err_rad": -0.03109
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "dt1_seed6958__pickup": {
+   "run": "dt1_seed6958",
+   "seed": 6958,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 280,
+   "duration_s": 18.77,
+   "entry": {
+    "remaining_m": 0.8345,
+    "lateral_m": 0.1027,
+    "heading_err_rad": 0.026
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 7,
+   "rear_hard_violation_frames": 0
+  },
+  "dt1_seed6958__place": {
+   "run": "dt1_seed6958",
+   "seed": 6958,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 99,
+   "duration_s": 6.7,
+   "entry": {
+    "remaining_m": 0.8353,
+    "lateral_m": 0.0904,
+    "heading_err_rad": -0.02799
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "dt1_seed7538__pickup": {
+   "run": "dt1_seed7538",
+   "seed": 7538,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 115,
+   "duration_s": 7.73,
+   "entry": {
+    "remaining_m": 0.8343,
+    "lateral_m": 0.0862,
+    "heading_err_rad": 0.0292
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "dt1_seed7538__place": {
+   "run": "dt1_seed7538",
+   "seed": 7538,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 99,
+   "duration_s": 6.7,
+   "entry": {
+    "remaining_m": 0.8363,
+    "lateral_m": 0.117,
+    "heading_err_rad": -0.02959
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "dt1_seed7682__pickup": {
+   "run": "dt1_seed7682",
+   "seed": 7682,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 271,
+   "duration_s": 18.17,
+   "entry": {
+    "remaining_m": 0.8362,
+    "lateral_m": 0.0838,
+    "heading_err_rad": 0.0249
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 7,
+   "rear_hard_violation_frames": 0
+  },
+  "dt1_seed7682__place": {
+   "run": "dt1_seed7682",
+   "seed": 7682,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 96,
+   "duration_s": 6.5,
+   "entry": {
+    "remaining_m": 0.8294,
+    "lateral_m": 0.1272,
+    "heading_err_rad": -0.02159
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "dt1_seed7791__pickup": {
+   "run": "dt1_seed7791",
+   "seed": 7791,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 279,
+   "duration_s": 18.7,
+   "entry": {
+    "remaining_m": 0.8326,
+    "lateral_m": 0.1021,
+    "heading_err_rad": 0.028
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 7,
+   "rear_hard_violation_frames": 0
+  },
+  "dt1_seed7791__place": {
+   "run": "dt1_seed7791",
+   "seed": 7791,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 97,
+   "duration_s": 6.57,
+   "entry": {
+    "remaining_m": 0.8452,
+    "lateral_m": 0.1401,
+    "heading_err_rad": -0.02199
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "dt1_seed8046__pickup": {
+   "run": "dt1_seed8046",
+   "seed": 8046,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 111,
+   "duration_s": 7.47,
+   "entry": {
+    "remaining_m": 0.8255,
+    "lateral_m": 0.0724,
+    "heading_err_rad": 0.0312
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "dt1_seed8046__place": {
+   "run": "dt1_seed8046",
+   "seed": 8046,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 101,
+   "duration_s": 6.77,
+   "entry": {
+    "remaining_m": 0.8487,
+    "lateral_m": 0.0541,
+    "heading_err_rad": -0.02029
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "dt1_seed8104__pickup": {
+   "run": "dt1_seed8104",
+   "seed": 8104,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 123,
+   "duration_s": 8.27,
+   "entry": {
+    "remaining_m": 0.8525,
+    "lateral_m": 0.0335,
+    "heading_err_rad": 0.0018
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "dt1_seed8104__place": {
+   "run": "dt1_seed8104",
+   "seed": 8104,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 102,
+   "duration_s": 6.83,
+   "entry": {
+    "remaining_m": 0.8664,
+    "lateral_m": 0.0217,
+    "heading_err_rad": -0.00249
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "dt1_seed8857__pickup": {
+   "run": "dt1_seed8857",
+   "seed": 8857,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 273,
+   "duration_s": 18.3,
+   "entry": {
+    "remaining_m": 0.8338,
+    "lateral_m": 0.073,
+    "heading_err_rad": 0.0183
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 9,
+   "rear_hard_violation_frames": 0
+  },
+  "dt1_seed8857__place": {
+   "run": "dt1_seed8857",
+   "seed": 8857,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 97,
+   "duration_s": 6.57,
+   "entry": {
+    "remaining_m": 0.8291,
+    "lateral_m": 0.0442,
+    "heading_err_rad": -0.02779
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "dt1_seed9033__pickup": {
+   "run": "dt1_seed9033",
+   "seed": 9033,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 275,
+   "duration_s": 18.43,
+   "entry": {
+    "remaining_m": 0.8444,
+    "lateral_m": 0.0747,
+    "heading_err_rad": 0.018
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 10,
+   "rear_hard_violation_frames": 0
+  },
+  "dt1_seed9033__place": {
+   "run": "dt1_seed9033",
+   "seed": 9033,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 99,
+   "duration_s": 6.63,
+   "entry": {
+    "remaining_m": 0.8443,
+    "lateral_m": 0.0072,
+    "heading_err_rad": -0.02089
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "dt1_seed9480__pickup": {
+   "run": "dt1_seed9480",
+   "seed": 9480,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 280,
+   "duration_s": 18.77,
+   "entry": {
+    "remaining_m": 0.837,
+    "lateral_m": 0.0948,
+    "heading_err_rad": 0.0185
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 7,
+   "rear_hard_violation_frames": 0
+  },
+  "dt1_seed9480__place": {
+   "run": "dt1_seed9480",
+   "seed": 9480,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 98,
+   "duration_s": 6.63,
+   "entry": {
+    "remaining_m": 0.8406,
+    "lateral_m": 0.1009,
+    "heading_err_rad": -0.02079
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "dt_one_8104__pickup": {
+   "run": "dt_one_8104",
+   "seed": 8104,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 476,
+   "duration_s": 31.8,
+   "entry": {
+    "remaining_m": 0.8509,
+    "lateral_m": 0.0974,
+    "heading_err_rad": 0.0075
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 14,
+   "rear_hard_violation_frames": 0
+  },
+  "dt_one_8104__place": {
+   "run": "dt_one_8104",
+   "seed": 8104,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 99,
+   "duration_s": 6.7,
+   "entry": {
+    "remaining_m": 0.8319,
+    "lateral_m": 0.0919,
+    "heading_err_rad": -0.03299
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "fullnonpriv8__pickup": {
+   "run": "fullnonpriv8",
+   "seed": 8104,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 473,
+   "duration_s": 31.57,
+   "entry": {
+    "remaining_m": 0.8482,
+    "lateral_m": 0.0606,
+    "heading_err_rad": 0.0054
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "fullnonpriv8__place": {
+   "run": "fullnonpriv8",
+   "seed": 8104,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 101,
+   "duration_s": 6.77,
+   "entry": {
+    "remaining_m": 0.8511,
+    "lateral_m": 0.0446,
+    "heading_err_rad": -0.02089
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "fullnonpriv9__pickup": {
+   "run": "fullnonpriv9",
+   "seed": 4271,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 473,
+   "duration_s": 31.57,
+   "entry": {
+    "remaining_m": 0.8498,
+    "lateral_m": 0.0638,
+    "heading_err_rad": 0.0102
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "fullnonpriv9__place": {
+   "run": "fullnonpriv9",
+   "seed": 4271,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 101,
+   "duration_s": 6.77,
+   "entry": {
+    "remaining_m": 0.8415,
+    "lateral_m": 0.0736,
+    "heading_err_rad": -0.02259
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "lidar_diag1__pickup": {
+   "run": "lidar_diag1",
+   "seed": 8104,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 39,
+   "duration_s": 2.65,
+   "entry": {
+    "remaining_m": 0.8305,
+    "lateral_m": 0.0041,
+    "heading_err_rad": 0.0076
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "lidar_diag1__place": {
+   "run": "lidar_diag1",
+   "seed": 8104,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 40,
+   "duration_s": 2.72,
+   "entry": {
+    "remaining_m": 0.8637,
+    "lateral_m": 0.0051,
+    "heading_err_rad": -0.00559
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "lidar_diag2__pickup": {
+   "run": "lidar_diag2",
+   "seed": 8104,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 39,
+   "duration_s": 2.65,
+   "entry": {
+    "remaining_m": 0.8305,
+    "lateral_m": 0.0041,
+    "heading_err_rad": 0.0076
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "lidar_diag2__place": {
+   "run": "lidar_diag2",
+   "seed": 8104,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 40,
+   "duration_s": 2.72,
+   "entry": {
+    "remaining_m": 0.8637,
+    "lateral_m": 0.0051,
+    "heading_err_rad": -0.00559
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "lidar_ok1__pickup": {
+   "run": "lidar_ok1",
+   "seed": 8104,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 39,
+   "duration_s": 2.65,
+   "entry": {
+    "remaining_m": 0.8305,
+    "lateral_m": 0.0041,
+    "heading_err_rad": 0.0076
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "lidar_ok1__place": {
+   "run": "lidar_ok1",
+   "seed": 8104,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 40,
+   "duration_s": 2.72,
+   "entry": {
+    "remaining_m": 0.8637,
+    "lateral_m": 0.0051,
+    "heading_err_rad": -0.00559
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "lidar_rec1__pickup": {
+   "run": "lidar_rec1",
+   "seed": 8104,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 39,
+   "duration_s": 2.65,
+   "entry": {
+    "remaining_m": 0.8269,
+    "lateral_m": 0.0016,
+    "heading_err_rad": 0.0053
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "lidar_rec1__place": {
+   "run": "lidar_rec1",
+   "seed": 8104,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 39,
+   "duration_s": 2.72,
+   "entry": {
+    "remaining_m": 0.8578,
+    "lateral_m": 0.001,
+    "heading_err_rad": -0.00569
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "lidar_rec2__pickup": {
+   "run": "lidar_rec2",
+   "seed": 8104,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 39,
+   "duration_s": 2.65,
+   "entry": {
+    "remaining_m": 0.8269,
+    "lateral_m": 0.0016,
+    "heading_err_rad": 0.0053
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "lidar_rec2__place": {
+   "run": "lidar_rec2",
+   "seed": 8104,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 39,
+   "duration_s": 2.72,
+   "entry": {
+    "remaining_m": 0.8578,
+    "lateral_m": 0.001,
+    "heading_err_rad": -0.00569
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "lidar_rec3__pickup": {
+   "run": "lidar_rec3",
+   "seed": 8104,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 39,
+   "duration_s": 2.65,
+   "entry": {
+    "remaining_m": 0.8269,
+    "lateral_m": 0.0016,
+    "heading_err_rad": 0.0053
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "lidar_rec3__place": {
+   "run": "lidar_rec3",
+   "seed": 8104,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 39,
+   "duration_s": 2.72,
+   "entry": {
+    "remaining_m": 0.8578,
+    "lateral_m": 0.001,
+    "heading_err_rad": -0.00569
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "lidar_rec4__pickup": {
+   "run": "lidar_rec4",
+   "seed": 8104,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 39,
+   "duration_s": 2.65,
+   "entry": {
+    "remaining_m": 0.8353,
+    "lateral_m": 0.0056,
+    "heading_err_rad": 0.0073
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "lidar_rec4__place": {
+   "run": "lidar_rec4",
+   "seed": 8104,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 39,
+   "duration_s": 2.7,
+   "entry": {
+    "remaining_m": 0.8543,
+    "lateral_m": 0.011,
+    "heading_err_rad": -0.00899
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "lidar_rec5__pickup": {
+   "run": "lidar_rec5",
+   "seed": 8104,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 39,
+   "duration_s": 2.65,
+   "entry": {
+    "remaining_m": 0.8353,
+    "lateral_m": 0.0056,
+    "heading_err_rad": 0.0073
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "lidar_rec5__place": {
+   "run": "lidar_rec5",
+   "seed": 8104,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 39,
+   "duration_s": 2.7,
+   "entry": {
+    "remaining_m": 0.8543,
+    "lateral_m": 0.011,
+    "heading_err_rad": -0.00899
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "lidar_rec6__pickup": {
+   "run": "lidar_rec6",
+   "seed": 8104,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 39,
+   "duration_s": 2.65,
+   "entry": {
+    "remaining_m": 0.8353,
+    "lateral_m": 0.0056,
+    "heading_err_rad": 0.0073
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "lidar_rec6__place": {
+   "run": "lidar_rec6",
+   "seed": 8104,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 39,
+   "duration_s": 2.7,
+   "entry": {
+    "remaining_m": 0.8543,
+    "lateral_m": 0.011,
+    "heading_err_rad": -0.00899
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "lidar_rec7__pickup": {
+   "run": "lidar_rec7",
+   "seed": 8104,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 39,
+   "duration_s": 2.65,
+   "entry": {
+    "remaining_m": 0.8353,
+    "lateral_m": 0.0056,
+    "heading_err_rad": 0.0073
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "lidar_rec7__place": {
+   "run": "lidar_rec7",
+   "seed": 8104,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 39,
+   "duration_s": 2.7,
+   "entry": {
+    "remaining_m": 0.8543,
+    "lateral_m": 0.011,
+    "heading_err_rad": -0.00899
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "lidar_rec8__pickup": {
+   "run": "lidar_rec8",
+   "seed": 8104,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 39,
+   "duration_s": 2.65,
+   "entry": {
+    "remaining_m": 0.8305,
+    "lateral_m": 0.0041,
+    "heading_err_rad": 0.0076
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "lidar_rec8__place": {
+   "run": "lidar_rec8",
+   "seed": 8104,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 40,
+   "duration_s": 2.72,
+   "entry": {
+    "remaining_m": 0.8637,
+    "lateral_m": 0.0051,
+    "heading_err_rad": -0.00559
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "nonpriv_full2__pickup": {
+   "run": "nonpriv_full2",
+   "seed": 8104,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 121,
+   "duration_s": 8.1,
+   "entry": {
+    "remaining_m": 0.8353,
+    "lateral_m": 0.0551,
+    "heading_err_rad": 0.0122
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "nonpriv_full2__place": {
+   "run": "nonpriv_full2",
+   "seed": 8104,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 40,
+   "duration_s": 2.72,
+   "entry": {
+    "remaining_m": 0.8684,
+    "lateral_m": 0.022,
+    "heading_err_rad": -0.00259
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "nonpriv_full3__pickup": {
+   "run": "nonpriv_full3",
+   "seed": 4271,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 124,
+   "duration_s": 8.3,
+   "entry": {
+    "remaining_m": 0.8408,
+    "lateral_m": 0.0675,
+    "heading_err_rad": 0.0144
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "nonpriv_full3__place": {
+   "run": "nonpriv_full3",
+   "seed": 4271,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 39,
+   "duration_s": 2.68,
+   "entry": {
+    "remaining_m": 0.8519,
+    "lateral_m": 0.0467,
+    "heading_err_rad": -0.02249
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "nonpriv_nav5__pickup": {
+   "run": "nonpriv_nav5",
+   "seed": 8104,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 38,
+   "duration_s": 2.63,
+   "entry": {
+    "remaining_m": 0.828,
+    "lateral_m": 0.0492,
+    "heading_err_rad": 0.0195
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "nonpriv_nav5__place": {
+   "run": "nonpriv_nav5",
+   "seed": 8104,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 39,
+   "duration_s": 2.7,
+   "entry": {
+    "remaining_m": 0.854,
+    "lateral_m": 0.0236,
+    "heading_err_rad": -0.01629
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "policy_one_8104b__pickup": {
+   "run": "policy_one_8104b",
+   "seed": 8104,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 170,
+   "duration_s": 11.4,
+   "entry": {
+    "remaining_m": 0.8375,
+    "lateral_m": 0.0914,
+    "heading_err_rad": 0.0247
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "policy_one_8104b__place": {
+   "run": "policy_one_8104b",
+   "seed": 8104,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 100,
+   "duration_s": 6.7,
+   "entry": {
+    "remaining_m": 0.8381,
+    "lateral_m": 0.0337,
+    "heading_err_rad": -0.02619
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "rebuild_ok_s4271__pickup": {
+   "run": "rebuild_ok_s4271",
+   "seed": 4271,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 470,
+   "duration_s": 31.43,
+   "entry": {
+    "remaining_m": 0.8527,
+    "lateral_m": 0.0679,
+    "heading_err_rad": 0.0017
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "rebuild_ok_s4271__place": {
+   "run": "rebuild_ok_s4271",
+   "seed": 4271,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 97,
+   "duration_s": 6.5,
+   "entry": {
+    "remaining_m": 0.8257,
+    "lateral_m": 0.2245,
+    "heading_err_rad": -0.02529
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "reval11_8104__place": {
+   "run": "reval11_8104",
+   "seed": 8104,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 89,
+   "duration_s": 5.97,
+   "entry": {
+    "remaining_m": 0.7819,
+    "lateral_m": 0.2233,
+    "heading_err_rad": -0.08099
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "reval12_4271__place": {
+   "run": "reval12_4271",
+   "seed": 4271,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 76,
+   "duration_s": 5.17,
+   "entry": {
+    "remaining_m": 0.6672,
+    "lateral_m": 0.3031,
+    "heading_err_rad": -0.06769
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "reval13_2648__place": {
+   "run": "reval13_2648",
+   "seed": 2648,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 94,
+   "duration_s": 6.37,
+   "entry": {
+    "remaining_m": 0.8117,
+    "lateral_m": 0.1133,
+    "heading_err_rad": -0.04899
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "reval13_8104__place": {
+   "run": "reval13_8104",
+   "seed": 8104,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 78,
+   "duration_s": 5.3,
+   "entry": {
+    "remaining_m": 0.6731,
+    "lateral_m": 0.1367,
+    "heading_err_rad": -0.05489
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "reval14_5217__pickup": {
+   "run": "reval14_5217",
+   "seed": 5217,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 127,
+   "duration_s": 8.53,
+   "entry": {
+    "remaining_m": 0.8466,
+    "lateral_m": 0.0323,
+    "heading_err_rad": 0.0103
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "reval14_5217__place": {
+   "run": "reval14_5217",
+   "seed": 5217,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 96,
+   "duration_s": 6.5,
+   "entry": {
+    "remaining_m": 0.8061,
+    "lateral_m": 0.0321,
+    "heading_err_rad": -0.02699
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "reval14_9033__pickup": {
+   "run": "reval14_9033",
+   "seed": 9033,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 122,
+   "duration_s": 8.2,
+   "entry": {
+    "remaining_m": 0.7745,
+    "lateral_m": 0.2051,
+    "heading_err_rad": 0.0863
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "reval14_9033__place": {
+   "run": "reval14_9033",
+   "seed": 9033,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 98,
+   "duration_s": 6.57,
+   "entry": {
+    "remaining_m": 0.8309,
+    "lateral_m": 0.1767,
+    "heading_err_rad": -0.03069
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "reval16_8104__place": {
+   "run": "reval16_8104",
+   "seed": 8104,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 99,
+   "duration_s": 6.63,
+   "entry": {
+    "remaining_m": 0.8296,
+    "lateral_m": -0.0138,
+    "heading_err_rad": -0.03079
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "reval17_1517__place": {
+   "run": "reval17_1517",
+   "seed": 1517,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 103,
+   "duration_s": 6.9,
+   "entry": {
+    "remaining_m": 0.8641,
+    "lateral_m": -0.0141,
+    "heading_err_rad": -0.00489
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "reval17_9033__pickup": {
+   "run": "reval17_9033",
+   "seed": 9033,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 126,
+   "duration_s": 8.47,
+   "entry": {
+    "remaining_m": 0.8357,
+    "lateral_m": 0.0668,
+    "heading_err_rad": 0.0241
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "reval17_9033__place": {
+   "run": "reval17_9033",
+   "seed": 9033,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 101,
+   "duration_s": 6.77,
+   "entry": {
+    "remaining_m": 0.8548,
+    "lateral_m": 0.0111,
+    "heading_err_rad": -0.01659
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "reval17b_8104__place": {
+   "run": "reval17b_8104",
+   "seed": 8104,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 98,
+   "duration_s": 6.57,
+   "entry": {
+    "remaining_m": 0.8388,
+    "lateral_m": 0.1406,
+    "heading_err_rad": -0.02909
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "reval18_9033__pickup": {
+   "run": "reval18_9033",
+   "seed": 9033,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 111,
+   "duration_s": 7.47,
+   "entry": {
+    "remaining_m": 0.8482,
+    "lateral_m": 0.0461,
+    "heading_err_rad": 0.0109
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "reval18_9033__place": {
+   "run": "reval18_9033",
+   "seed": 9033,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 98,
+   "duration_s": 6.63,
+   "entry": {
+    "remaining_m": 0.852,
+    "lateral_m": 0.13,
+    "heading_err_rad": -0.01309
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "reval19_1517__place": {
+   "run": "reval19_1517",
+   "seed": 1517,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 101,
+   "duration_s": 6.77,
+   "entry": {
+    "remaining_m": 0.846,
+    "lateral_m": 0.0778,
+    "heading_err_rad": -0.02169
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "ros2_probe1__pickup": {
+   "run": "ros2_probe1",
+   "seed": 8104,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 39,
+   "duration_s": 2.65,
+   "entry": {
+    "remaining_m": 0.8269,
+    "lateral_m": 0.0016,
+    "heading_err_rad": 0.0053
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "ros2_probe1__place": {
+   "run": "ros2_probe1",
+   "seed": 8104,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 39,
+   "duration_s": 2.72,
+   "entry": {
+    "remaining_m": 0.8578,
+    "lateral_m": 0.001,
+    "heading_err_rad": -0.00569
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "ros2_probe2__pickup": {
+   "run": "ros2_probe2",
+   "seed": 8104,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 39,
+   "duration_s": 2.65,
+   "entry": {
+    "remaining_m": 0.8269,
+    "lateral_m": 0.0016,
+    "heading_err_rad": 0.0053
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "ros2_probe2__place": {
+   "run": "ros2_probe2",
+   "seed": 8104,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 39,
+   "duration_s": 2.72,
+   "entry": {
+    "remaining_m": 0.8578,
+    "lateral_m": 0.001,
+    "heading_err_rad": -0.00569
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "ros2_probe3__pickup": {
+   "run": "ros2_probe3",
+   "seed": 8104,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 39,
+   "duration_s": 2.65,
+   "entry": {
+    "remaining_m": 0.8269,
+    "lateral_m": 0.0016,
+    "heading_err_rad": 0.0053
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "ros2_probe3__place": {
+   "run": "ros2_probe3",
+   "seed": 8104,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 39,
+   "duration_s": 2.72,
+   "entry": {
+    "remaining_m": 0.8578,
+    "lateral_m": 0.001,
+    "heading_err_rad": -0.00569
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "ros2_probe4__pickup": {
+   "run": "ros2_probe4",
+   "seed": 8104,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 39,
+   "duration_s": 2.65,
+   "entry": {
+    "remaining_m": 0.8269,
+    "lateral_m": 0.0016,
+    "heading_err_rad": 0.0053
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "ros2_probe4__place": {
+   "run": "ros2_probe4",
+   "seed": 8104,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 39,
+   "duration_s": 2.72,
+   "entry": {
+    "remaining_m": 0.8578,
+    "lateral_m": 0.001,
+    "heading_err_rad": -0.00569
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "ros2_probe5__pickup": {
+   "run": "ros2_probe5",
+   "seed": 8104,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 39,
+   "duration_s": 2.65,
+   "entry": {
+    "remaining_m": 0.8269,
+    "lateral_m": 0.0016,
+    "heading_err_rad": 0.0053
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "ros2_probe5__place": {
+   "run": "ros2_probe5",
+   "seed": 8104,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 39,
+   "duration_s": 2.72,
+   "entry": {
+    "remaining_m": 0.8578,
+    "lateral_m": 0.001,
+    "heading_err_rad": -0.00569
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "ros2_probe6__pickup": {
+   "run": "ros2_probe6",
+   "seed": 8104,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 39,
+   "duration_s": 2.65,
+   "entry": {
+    "remaining_m": 0.8269,
+    "lateral_m": 0.0016,
+    "heading_err_rad": 0.0053
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "ros2_probe6__place": {
+   "run": "ros2_probe6",
+   "seed": 8104,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 39,
+   "duration_s": 2.72,
+   "entry": {
+    "remaining_m": 0.8578,
+    "lateral_m": 0.001,
+    "heading_err_rad": -0.00569
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "ros2_probe7__pickup": {
+   "run": "ros2_probe7",
+   "seed": 8104,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 39,
+   "duration_s": 2.65,
+   "entry": {
+    "remaining_m": 0.8269,
+    "lateral_m": 0.0016,
+    "heading_err_rad": 0.0053
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "ros2_probe7__place": {
+   "run": "ros2_probe7",
+   "seed": 8104,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 39,
+   "duration_s": 2.72,
+   "entry": {
+    "remaining_m": 0.8578,
+    "lateral_m": 0.001,
+    "heading_err_rad": -0.00569
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "settle1_seed1517__pickup": {
+   "run": "settle1_seed1517",
+   "seed": 1517,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 118,
+   "duration_s": 7.93,
+   "entry": {
+    "remaining_m": 0.8389,
+    "lateral_m": 0.0769,
+    "heading_err_rad": 0.0235
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "settle1_seed1517__place": {
+   "run": "settle1_seed1517",
+   "seed": 1517,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 101,
+   "duration_s": 6.77,
+   "entry": {
+    "remaining_m": 0.8416,
+    "lateral_m": 0.1053,
+    "heading_err_rad": -0.02849
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "settle1_seed1863__pickup": {
+   "run": "settle1_seed1863",
+   "seed": 1863,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 118,
+   "duration_s": 7.93,
+   "entry": {
+    "remaining_m": 0.8368,
+    "lateral_m": 0.0751,
+    "heading_err_rad": 0.0227
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "settle1_seed1863__place": {
+   "run": "settle1_seed1863",
+   "seed": 1863,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 99,
+   "duration_s": 6.7,
+   "entry": {
+    "remaining_m": 0.8355,
+    "lateral_m": 0.0461,
+    "heading_err_rad": -0.02489
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "settle1_seed2295__pickup": {
+   "run": "settle1_seed2295",
+   "seed": 2295,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 170,
+   "duration_s": 11.4,
+   "entry": {
+    "remaining_m": 0.8425,
+    "lateral_m": 0.0976,
+    "heading_err_rad": 0.0181
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "settle1_seed2295__place": {
+   "run": "settle1_seed2295",
+   "seed": 2295,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 98,
+   "duration_s": 6.63,
+   "entry": {
+    "remaining_m": 0.8247,
+    "lateral_m": 0.079,
+    "heading_err_rad": -0.03689
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "settle1_seed2371__pickup": {
+   "run": "settle1_seed2371",
+   "seed": 2371,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 172,
+   "duration_s": 11.53,
+   "entry": {
+    "remaining_m": 0.8461,
+    "lateral_m": 0.0551,
+    "heading_err_rad": 0.0106
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "settle1_seed2371__place": {
+   "run": "settle1_seed2371",
+   "seed": 2371,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 107,
+   "duration_s": 7.17,
+   "entry": {
+    "remaining_m": 0.8673,
+    "lateral_m": 0.1373,
+    "heading_err_rad": 0.00379
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "settle1_seed2648__pickup": {
+   "run": "settle1_seed2648",
+   "seed": 2648,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 172,
+   "duration_s": 11.53,
+   "entry": {
+    "remaining_m": 0.8429,
+    "lateral_m": 0.082,
+    "heading_err_rad": 0.0189
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "settle1_seed2648__place": {
+   "run": "settle1_seed2648",
+   "seed": 2648,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 100,
+   "duration_s": 6.77,
+   "entry": {
+    "remaining_m": 0.8442,
+    "lateral_m": 0.0828,
+    "heading_err_rad": -0.02349
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "settle1_seed3125__pickup": {
+   "run": "settle1_seed3125",
+   "seed": 3125,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 170,
+   "duration_s": 11.4,
+   "entry": {
+    "remaining_m": 0.8338,
+    "lateral_m": 0.09,
+    "heading_err_rad": 0.0267
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "settle1_seed3125__place": {
+   "run": "settle1_seed3125",
+   "seed": 3125,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 97,
+   "duration_s": 6.57,
+   "entry": {
+    "remaining_m": 0.8392,
+    "lateral_m": 0.1176,
+    "heading_err_rad": -0.02159
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "settle1_seed3364__pickup": {
+   "run": "settle1_seed3364",
+   "seed": 3364,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 192,
+   "duration_s": 12.87,
+   "entry": {
+    "remaining_m": 0.834,
+    "lateral_m": 0.0796,
+    "heading_err_rad": 0.0223
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "settle1_seed3364__place": {
+   "run": "settle1_seed3364",
+   "seed": 3364,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 98,
+   "duration_s": 6.57,
+   "entry": {
+    "remaining_m": 0.8537,
+    "lateral_m": 0.1041,
+    "heading_err_rad": -0.01449
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "settle1_seed4271__pickup": {
+   "run": "settle1_seed4271",
+   "seed": 4271,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 169,
+   "duration_s": 11.33,
+   "entry": {
+    "remaining_m": 0.8342,
+    "lateral_m": 0.0972,
+    "heading_err_rad": 0.0227
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "settle1_seed4271__place": {
+   "run": "settle1_seed4271",
+   "seed": 4271,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 99,
+   "duration_s": 6.63,
+   "entry": {
+    "remaining_m": 0.8404,
+    "lateral_m": 0.1128,
+    "heading_err_rad": -0.02599
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "settle1_seed4406__pickup": {
+   "run": "settle1_seed4406",
+   "seed": 4406,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 120,
+   "duration_s": 8.07,
+   "entry": {
+    "remaining_m": 0.8546,
+    "lateral_m": 0.0283,
+    "heading_err_rad": 0.0004
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "settle1_seed4406__place": {
+   "run": "settle1_seed4406",
+   "seed": 4406,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 101,
+   "duration_s": 6.83,
+   "entry": {
+    "remaining_m": 0.8485,
+    "lateral_m": 0.0766,
+    "heading_err_rad": -0.01639
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "settle1_seed4729__pickup": {
+   "run": "settle1_seed4729",
+   "seed": 4729,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 117,
+   "duration_s": 7.87,
+   "entry": {
+    "remaining_m": 0.8346,
+    "lateral_m": 0.078,
+    "heading_err_rad": 0.0243
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "settle1_seed4729__place": {
+   "run": "settle1_seed4729",
+   "seed": 4729,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 98,
+   "duration_s": 6.63,
+   "entry": {
+    "remaining_m": 0.8394,
+    "lateral_m": 0.1082,
+    "heading_err_rad": -0.02319
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "settle1_seed5217__pickup": {
+   "run": "settle1_seed5217",
+   "seed": 5217,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 191,
+   "duration_s": 12.8,
+   "entry": {
+    "remaining_m": 0.8328,
+    "lateral_m": 0.0803,
+    "heading_err_rad": 0.0237
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "settle1_seed5217__place": {
+   "run": "settle1_seed5217",
+   "seed": 5217,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 98,
+   "duration_s": 6.57,
+   "entry": {
+    "remaining_m": 0.819,
+    "lateral_m": 0.1046,
+    "heading_err_rad": -0.03869
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "settle1_seed5920__pickup": {
+   "run": "settle1_seed5920",
+   "seed": 5920,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 192,
+   "duration_s": 12.87,
+   "entry": {
+    "remaining_m": 0.8356,
+    "lateral_m": 0.0828,
+    "heading_err_rad": 0.0249
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "settle1_seed5920__place": {
+   "run": "settle1_seed5920",
+   "seed": 5920,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 98,
+   "duration_s": 6.57,
+   "entry": {
+    "remaining_m": 0.843,
+    "lateral_m": 0.1062,
+    "heading_err_rad": -0.02429
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "settle1_seed6183__pickup": {
+   "run": "settle1_seed6183",
+   "seed": 6183,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 115,
+   "duration_s": 7.73,
+   "entry": {
+    "remaining_m": 0.824,
+    "lateral_m": 0.0952,
+    "heading_err_rad": 0.0331
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "settle1_seed6183__place": {
+   "run": "settle1_seed6183",
+   "seed": 6183,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 101,
+   "duration_s": 6.77,
+   "entry": {
+    "remaining_m": 0.8407,
+    "lateral_m": 0.085,
+    "heading_err_rad": -0.02329
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "settle1_seed6604__pickup": {
+   "run": "settle1_seed6604",
+   "seed": 6604,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 169,
+   "duration_s": 11.33,
+   "entry": {
+    "remaining_m": 0.8334,
+    "lateral_m": 0.0992,
+    "heading_err_rad": 0.0265
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "settle1_seed6604__place": {
+   "run": "settle1_seed6604",
+   "seed": 6604,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 99,
+   "duration_s": 6.63,
+   "entry": {
+    "remaining_m": 0.8381,
+    "lateral_m": 0.0912,
+    "heading_err_rad": -0.02319
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "settle1_seed6958__pickup": {
+   "run": "settle1_seed6958",
+   "seed": 6958,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 194,
+   "duration_s": 13.0,
+   "entry": {
+    "remaining_m": 0.842,
+    "lateral_m": 0.0692,
+    "heading_err_rad": 0.0147
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "settle1_seed6958__place": {
+   "run": "settle1_seed6958",
+   "seed": 6958,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 98,
+   "duration_s": 6.57,
+   "entry": {
+    "remaining_m": 0.84,
+    "lateral_m": 0.1182,
+    "heading_err_rad": -0.02859
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "settle1_seed7538__pickup": {
+   "run": "settle1_seed7538",
+   "seed": 7538,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 170,
+   "duration_s": 11.4,
+   "entry": {
+    "remaining_m": 0.829,
+    "lateral_m": 0.085,
+    "heading_err_rad": 0.0251
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "settle1_seed7538__place": {
+   "run": "settle1_seed7538",
+   "seed": 7538,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 99,
+   "duration_s": 6.63,
+   "entry": {
+    "remaining_m": 0.8367,
+    "lateral_m": 0.1227,
+    "heading_err_rad": -0.02779
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "settle1_seed7682__pickup": {
+   "run": "settle1_seed7682",
+   "seed": 7682,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 171,
+   "duration_s": 11.47,
+   "entry": {
+    "remaining_m": 0.8383,
+    "lateral_m": 0.093,
+    "heading_err_rad": 0.022
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "settle1_seed7682__place": {
+   "run": "settle1_seed7682",
+   "seed": 7682,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 98,
+   "duration_s": 6.63,
+   "entry": {
+    "remaining_m": 0.8237,
+    "lateral_m": 0.0956,
+    "heading_err_rad": -0.03409
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "settle1_seed7791__pickup": {
+   "run": "settle1_seed7791",
+   "seed": 7791,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 118,
+   "duration_s": 7.93,
+   "entry": {
+    "remaining_m": 0.8319,
+    "lateral_m": 0.0784,
+    "heading_err_rad": 0.0242
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "settle1_seed7791__place": {
+   "run": "settle1_seed7791",
+   "seed": 7791,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 102,
+   "duration_s": 6.83,
+   "entry": {
+    "remaining_m": 0.8489,
+    "lateral_m": 0.085,
+    "heading_err_rad": -0.02029
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "settle1_seed8046__pickup": {
+   "run": "settle1_seed8046",
+   "seed": 8046,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 191,
+   "duration_s": 12.8,
+   "entry": {
+    "remaining_m": 0.8345,
+    "lateral_m": 0.0819,
+    "heading_err_rad": 0.0228
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "settle1_seed8046__place": {
+   "run": "settle1_seed8046",
+   "seed": 8046,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 99,
+   "duration_s": 6.63,
+   "entry": {
+    "remaining_m": 0.8442,
+    "lateral_m": 0.1048,
+    "heading_err_rad": -0.02619
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "settle1_seed8104__pickup": {
+   "run": "settle1_seed8104",
+   "seed": 8104,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 172,
+   "duration_s": 11.53,
+   "entry": {
+    "remaining_m": 0.8474,
+    "lateral_m": 0.0558,
+    "heading_err_rad": 0.011
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "settle1_seed8104__place": {
+   "run": "settle1_seed8104",
+   "seed": 8104,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 99,
+   "duration_s": 6.7,
+   "entry": {
+    "remaining_m": 0.8372,
+    "lateral_m": 0.0748,
+    "heading_err_rad": -0.02899
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "settle1_seed8857__pickup": {
+   "run": "settle1_seed8857",
+   "seed": 8857,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 169,
+   "duration_s": 11.33,
+   "entry": {
+    "remaining_m": 0.8345,
+    "lateral_m": 0.0932,
+    "heading_err_rad": 0.0248
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "settle1_seed8857__place": {
+   "run": "settle1_seed8857",
+   "seed": 8857,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 98,
+   "duration_s": 6.63,
+   "entry": {
+    "remaining_m": 0.8462,
+    "lateral_m": 0.1017,
+    "heading_err_rad": -0.01769
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "settle1_seed9033__pickup": {
+   "run": "settle1_seed9033",
+   "seed": 9033,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 170,
+   "duration_s": 11.4,
+   "entry": {
+    "remaining_m": 0.8344,
+    "lateral_m": 0.0836,
+    "heading_err_rad": 0.0206
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "settle1_seed9033__place": {
+   "run": "settle1_seed9033",
+   "seed": 9033,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 98,
+   "duration_s": 6.63,
+   "entry": {
+    "remaining_m": 0.8266,
+    "lateral_m": 0.1028,
+    "heading_err_rad": -0.02769
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "settle1_seed9480__pickup": {
+   "run": "settle1_seed9480",
+   "seed": 9480,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 171,
+   "duration_s": 11.47,
+   "entry": {
+    "remaining_m": 0.8393,
+    "lateral_m": 0.0812,
+    "heading_err_rad": 0.0136
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "settle1_seed9480__place": {
+   "run": "settle1_seed9480",
+   "seed": 9480,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 98,
+   "duration_s": 6.57,
+   "entry": {
+    "remaining_m": 0.8381,
+    "lateral_m": 0.1331,
+    "heading_err_rad": -0.02679
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "settle_3125__pickup": {
+   "run": "settle_3125",
+   "seed": 3125,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 172,
+   "duration_s": 11.53,
+   "entry": {
+    "remaining_m": 0.8456,
+    "lateral_m": 0.08,
+    "heading_err_rad": 0.0162
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "settle_3125__place": {
+   "run": "settle_3125",
+   "seed": 3125,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 100,
+   "duration_s": 6.77,
+   "entry": {
+    "remaining_m": 0.8394,
+    "lateral_m": 0.0566,
+    "heading_err_rad": -0.02429
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "settle_5920__pickup": {
+   "run": "settle_5920",
+   "seed": 5920,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 116,
+   "duration_s": 7.8,
+   "entry": {
+    "remaining_m": 0.83,
+    "lateral_m": 0.085,
+    "heading_err_rad": 0.0282
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "settle_5920__place": {
+   "run": "settle_5920",
+   "seed": 5920,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 97,
+   "duration_s": 6.57,
+   "entry": {
+    "remaining_m": 0.8414,
+    "lateral_m": 0.1631,
+    "heading_err_rad": -0.02409
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "smoked_seed8104__pickup": {
+   "run": "smoked_seed8104",
+   "seed": 8104,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 468,
+   "duration_s": 31.3,
+   "entry": {
+    "remaining_m": 0.8342,
+    "lateral_m": 0.0947,
+    "heading_err_rad": 0.0257
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "smoked_seed8104__place": {
+   "run": "smoked_seed8104",
+   "seed": 8104,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 100,
+   "duration_s": 6.7,
+   "entry": {
+    "remaining_m": 0.8379,
+    "lateral_m": 0.0659,
+    "heading_err_rad": -0.02429
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "spot_seed2648__place": {
+   "run": "spot_seed2648",
+   "seed": 2648,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 96,
+   "duration_s": 6.5,
+   "entry": {
+    "remaining_m": 0.8306,
+    "lateral_m": 0.0294,
+    "heading_err_rad": -0.02949
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "wide_noalign3_seed1072__place": {
+   "run": "wide_noalign3_seed1072",
+   "seed": 1072,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 98,
+   "duration_s": 6.57,
+   "entry": {
+    "remaining_m": 0.8375,
+    "lateral_m": 0.1357,
+    "heading_err_rad": -0.03169
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "wide_noalign3_seed1517__place": {
+   "run": "wide_noalign3_seed1517",
+   "seed": 1517,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 100,
+   "duration_s": 6.77,
+   "entry": {
+    "remaining_m": 0.8502,
+    "lateral_m": 0.0387,
+    "heading_err_rad": -0.02109
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "wide_noalign3_seed1863__pickup": {
+   "run": "wide_noalign3_seed1863",
+   "seed": 1863,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 118,
+   "duration_s": 7.93,
+   "entry": {
+    "remaining_m": 0.8356,
+    "lateral_m": 0.0788,
+    "heading_err_rad": 0.0247
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "wide_noalign3_seed1863__place": {
+   "run": "wide_noalign3_seed1863",
+   "seed": 1863,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 100,
+   "duration_s": 6.7,
+   "entry": {
+    "remaining_m": 0.8375,
+    "lateral_m": 0.07,
+    "heading_err_rad": -0.02839
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "wide_noalign3_seed2295__place": {
+   "run": "wide_noalign3_seed2295",
+   "seed": 2295,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 102,
+   "duration_s": 6.83,
+   "entry": {
+    "remaining_m": 0.8506,
+    "lateral_m": 0.0978,
+    "heading_err_rad": -0.02139
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "wide_noalign3_seed2371__place": {
+   "run": "wide_noalign3_seed2371",
+   "seed": 2371,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 99,
+   "duration_s": 6.7,
+   "entry": {
+    "remaining_m": 0.8306,
+    "lateral_m": 0.1193,
+    "heading_err_rad": -0.03219
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "wide_noalign3_seed2648__place": {
+   "run": "wide_noalign3_seed2648",
+   "seed": 2648,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 102,
+   "duration_s": 6.83,
+   "entry": {
+    "remaining_m": 0.8539,
+    "lateral_m": 0.0579,
+    "heading_err_rad": -0.01909
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "wide_noalign3_seed3364__place": {
+   "run": "wide_noalign3_seed3364",
+   "seed": 3364,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 100,
+   "duration_s": 6.7,
+   "entry": {
+    "remaining_m": 0.8375,
+    "lateral_m": 0.0782,
+    "heading_err_rad": -0.03129
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "wide_noalign3_seed3941__place": {
+   "run": "wide_noalign3_seed3941",
+   "seed": 3941,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 99,
+   "duration_s": 6.7,
+   "entry": {
+    "remaining_m": 0.8344,
+    "lateral_m": 0.0767,
+    "heading_err_rad": -0.02719
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "wide_noalign3_seed4271__place": {
+   "run": "wide_noalign3_seed4271",
+   "seed": 4271,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 100,
+   "duration_s": 6.77,
+   "entry": {
+    "remaining_m": 0.835,
+    "lateral_m": 0.0854,
+    "heading_err_rad": -0.02159
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "wide_noalign3_seed4406__place": {
+   "run": "wide_noalign3_seed4406",
+   "seed": 4406,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 96,
+   "duration_s": 6.43,
+   "entry": {
+    "remaining_m": 0.8271,
+    "lateral_m": 0.1071,
+    "heading_err_rad": -0.01809
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "wide_noalign3_seed4729__pickup": {
+   "run": "wide_noalign3_seed4729",
+   "seed": 4729,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 112,
+   "duration_s": 7.53,
+   "entry": {
+    "remaining_m": 0.8445,
+    "lateral_m": 0.0506,
+    "heading_err_rad": 0.0154
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "wide_noalign3_seed4729__place": {
+   "run": "wide_noalign3_seed4729",
+   "seed": 4729,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 99,
+   "duration_s": 6.7,
+   "entry": {
+    "remaining_m": 0.8358,
+    "lateral_m": 0.1084,
+    "heading_err_rad": -0.02989
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "wide_noalign3_seed6183__pickup": {
+   "run": "wide_noalign3_seed6183",
+   "seed": 6183,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 111,
+   "duration_s": 7.47,
+   "entry": {
+    "remaining_m": 0.8288,
+    "lateral_m": 0.0681,
+    "heading_err_rad": 0.0249
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "wide_noalign3_seed6183__place": {
+   "run": "wide_noalign3_seed6183",
+   "seed": 6183,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 99,
+   "duration_s": 6.63,
+   "entry": {
+    "remaining_m": 0.8464,
+    "lateral_m": 0.1082,
+    "heading_err_rad": -0.02029
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "wide_noalign3_seed6604__place": {
+   "run": "wide_noalign3_seed6604",
+   "seed": 6604,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 98,
+   "duration_s": 6.63,
+   "entry": {
+    "remaining_m": 0.8398,
+    "lateral_m": 0.1217,
+    "heading_err_rad": -0.02719
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "wide_noalign3_seed6958__place": {
+   "run": "wide_noalign3_seed6958",
+   "seed": 6958,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 102,
+   "duration_s": 6.83,
+   "entry": {
+    "remaining_m": 0.8527,
+    "lateral_m": 0.0972,
+    "heading_err_rad": -0.02209
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "wide_noalign3_seed7538__pickup": {
+   "run": "wide_noalign3_seed7538",
+   "seed": 7538,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 122,
+   "duration_s": 8.2,
+   "entry": {
+    "remaining_m": 0.8369,
+    "lateral_m": 0.0787,
+    "heading_err_rad": 0.0238
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "wide_noalign3_seed7538__place": {
+   "run": "wide_noalign3_seed7538",
+   "seed": 7538,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 100,
+   "duration_s": 6.7,
+   "entry": {
+    "remaining_m": 0.8427,
+    "lateral_m": 0.0637,
+    "heading_err_rad": -0.02989
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "wide_noalign3_seed7682__pickup": {
+   "run": "wide_noalign3_seed7682",
+   "seed": 7682,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 124,
+   "duration_s": 8.33,
+   "entry": {
+    "remaining_m": 0.8342,
+    "lateral_m": 0.0807,
+    "heading_err_rad": 0.0245
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "wide_noalign3_seed7682__place": {
+   "run": "wide_noalign3_seed7682",
+   "seed": 7682,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 100,
+   "duration_s": 6.7,
+   "entry": {
+    "remaining_m": 0.8393,
+    "lateral_m": 0.0988,
+    "heading_err_rad": -0.02709
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "wide_noalign3_seed7791__place": {
+   "run": "wide_noalign3_seed7791",
+   "seed": 7791,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 101,
+   "duration_s": 6.77,
+   "entry": {
+    "remaining_m": 0.8474,
+    "lateral_m": 0.0921,
+    "heading_err_rad": -0.02389
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "wide_noalign3_seed8046__pickup": {
+   "run": "wide_noalign3_seed8046",
+   "seed": 8046,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 112,
+   "duration_s": 7.53,
+   "entry": {
+    "remaining_m": 0.8387,
+    "lateral_m": 0.0726,
+    "heading_err_rad": 0.0234
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "wide_noalign3_seed8046__place": {
+   "run": "wide_noalign3_seed8046",
+   "seed": 8046,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 101,
+   "duration_s": 6.77,
+   "entry": {
+    "remaining_m": 0.8396,
+    "lateral_m": 0.0744,
+    "heading_err_rad": -0.02179
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "wide_noalign3_seed8104__pickup": {
+   "run": "wide_noalign3_seed8104",
+   "seed": 8104,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 115,
+   "duration_s": 7.73,
+   "entry": {
+    "remaining_m": 0.8284,
+    "lateral_m": 0.087,
+    "heading_err_rad": 0.0295
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "wide_noalign3_seed8104__place": {
+   "run": "wide_noalign3_seed8104",
+   "seed": 8104,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 97,
+   "duration_s": 6.57,
+   "entry": {
+    "remaining_m": 0.8146,
+    "lateral_m": 0.0919,
+    "heading_err_rad": -0.03589
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "wide_noalign3_seed8857__pickup": {
+   "run": "wide_noalign3_seed8857",
+   "seed": 8857,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 111,
+   "duration_s": 7.47,
+   "entry": {
+    "remaining_m": 0.8212,
+    "lateral_m": 0.0856,
+    "heading_err_rad": 0.0328
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "wide_noalign3_seed8857__place": {
+   "run": "wide_noalign3_seed8857",
+   "seed": 8857,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 99,
+   "duration_s": 6.63,
+   "entry": {
+    "remaining_m": 0.8342,
+    "lateral_m": 0.0866,
+    "heading_err_rad": -0.03429
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "wide_noalign3_seed9033__pickup": {
+   "run": "wide_noalign3_seed9033",
+   "seed": 9033,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 112,
+   "duration_s": 7.53,
+   "entry": {
+    "remaining_m": 0.8365,
+    "lateral_m": 0.061,
+    "heading_err_rad": 0.0217
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "wide_noalign3_seed9033__place": {
+   "run": "wide_noalign3_seed9033",
+   "seed": 9033,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 100,
+   "duration_s": 6.7,
+   "entry": {
+    "remaining_m": 0.8362,
+    "lateral_m": 0.0723,
+    "heading_err_rad": -0.02739
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "wide_noalign3_seed9480__place": {
+   "run": "wide_noalign3_seed9480",
+   "seed": 9480,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 100,
+   "duration_s": 6.77,
+   "entry": {
+    "remaining_m": 0.8426,
+    "lateral_m": 0.0282,
+    "heading_err_rad": -0.01719
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "wide_one_8104e__place": {
+   "run": "wide_one_8104e",
+   "seed": 8104,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 102,
+   "duration_s": 6.9,
+   "entry": {
+    "remaining_m": 0.8537,
+    "lateral_m": 0.0497,
+    "heading_err_rad": -0.01399
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "wide_one_8104f__pickup": {
+   "run": "wide_one_8104f",
+   "seed": 8104,
+   "type": "pickup",
+   "skill_id": "004:dock_linear",
+   "instruction": "Drive forward and insert the fork tines into the pallet pockets.",
+   "num_frames": 112,
+   "duration_s": 7.53,
+   "entry": {
+    "remaining_m": 0.8487,
+    "lateral_m": 0.0296,
+    "heading_err_rad": 0.0037
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 3.141592653589793,
+    "stop": -6.882416904441411,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  },
+  "wide_one_8104f__place": {
+   "run": "wide_one_8104f",
+   "seed": 8104,
+   "type": "place",
+   "skill_id": "013:dock_linear",
+   "instruction": "Drive forward and place the pallet into the rack slot.",
+   "num_frames": 100,
+   "duration_s": 6.7,
+   "entry": {
+    "remaining_m": 0.844,
+    "lateral_m": 0.0402,
+    "heading_err_rad": -0.02139
+   },
+   "dock_spec": {
+    "line": 15.628233253665396,
+    "axis": "x",
+    "direction": 0.0,
+    "stop": 4.027583095558592,
+    "speed": 0.35
+   },
+   "rear_borderline_frames": 0,
+   "rear_hard_violation_frames": 0
+  }
+ }
+}
