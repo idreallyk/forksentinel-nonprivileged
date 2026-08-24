@@ -4,7 +4,7 @@ Run inside the openpi environment::
 
     export HF_LEROBOT_HOME=/root/autodl-tmp/lerobot
     uv run python vla_bench/remote/convert_lerobot.py \
-        --package /root/autodl-tmp/forklift_dock_v1
+        --package /root/autodl-tmp/forklift_insert_v1
 
 Only the *train* split is converted: openpi has no validation consumer, and the
 comparison protocol trains both models on exactly the same train frames (the

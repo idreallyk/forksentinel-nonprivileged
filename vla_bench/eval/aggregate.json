@@ -1,0 +1,46 @@
+{
+  "vla_eval_oft_insert_A4": {
+    "n": 30,
+    "success": 1,
+    "rate": 0.0333,
+    "gate_passed": 24,
+    "hard0": 1,
+    "terminal": {
+      "standstill": 4,
+      "lifted": 24,
+      "timeout": 2
+    }
+  },
+  "vla_eval_oft_insert_A7": {
+    "n": 20,
+    "success": 0,
+    "rate": 0.0,
+    "gate_passed": 18,
+    "hard0": 0,
+    "terminal": {
+      "standstill": 2,
+      "lifted": 18
+    }
+  },
+  "vla_eval_pi05_insert_A4": {
+    "n": 30,
+    "success": 0,
+    "rate": 0.0,
+    "gate_passed": 30,
+    "hard0": 0,
+    "terminal": {
+      "lifted": 30
+    }
+  },
+  "vla_eval_pi05_insert_A7": {
+    "n": 20,
+    "success": 0,
+    "rate": 0.0,
+    "gate_passed": 19,
+    "hard0": 0,
+    "terminal": {
+      "standstill": 1,
+      "lifted": 19
+    }
+  }
+}

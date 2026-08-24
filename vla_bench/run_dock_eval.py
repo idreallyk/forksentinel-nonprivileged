@@ -128,6 +128,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(add_help=False)
     parser.add_argument("--policy", required=True, choices=("oft", "pi05", "depth"))
     parser.add_argument("--server", default="http://127.0.0.1:8000")
+    parser.add_argument("--skill", default="dock", choices=("dock", "insert"),
+                        help="dock=old pre-dock slices; insert=full align_insert_lift")
     parser.add_argument("--phases", default="pickup,place")
     parser.add_argument("--n-trials", type=int, default=30)
     parser.add_argument("--timeout-s", type=float, default=60.0)
@@ -148,12 +150,16 @@ def main() -> None:
     out_dir = Path(remaining[remaining.index("--out") + 1])
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    phases = [p.strip() for p in custom.phases.split(",") if p.strip()]
-    if not phases or any(p not in ("pickup", "place") for p in phases):
-        raise SystemExit(f"bad --phases: {custom.phases}")
+    if custom.skill == "insert":
+        phases = ["insert"]
+    else:
+        phases = [p.strip() for p in custom.phases.split(",") if p.strip()]
+        if not phases or any(p not in ("pickup", "place") for p in phases):
+            raise SystemExit(f"bad --phases: {custom.phases}")
 
     config = {
         "policy": custom.policy,
+        "skill": custom.skill,
         "server": custom.server,
         "phases": phases,
         "n_trials": custom.n_trials,

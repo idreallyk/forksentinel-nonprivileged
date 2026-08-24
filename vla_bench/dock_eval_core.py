@@ -32,6 +32,19 @@ import numpy as np
 
 PICKUP_INSTRUCTION = "Drive forward and insert the fork tines into the pallet pockets."
 PLACE_INSTRUCTION = "Drive forward and place the pallet into the rack slot."
+INSERT_INSTRUCTION = (
+    "Align with ground slot {slot} of rack row R3, insert the forks, "
+    "and lift the loaded pallet clear of the floor."
+)
+
+VLA_INSERT_LIFT = -0.145
+VLA_LIFT_COMMAND_MAX = 0.05
+VLA_DT = 1.0 / 60.0
+INSERT_IC_RANGES = {
+    "easy": ((0.025, 0.04), (1.0, 1.5), (0.58, 0.62)),
+    "medium": ((0.04, 0.055), (1.5, 2.0), (0.60, 0.64)),
+    "hard": ((0.055, 0.07), (2.0, 2.5), (0.62, 0.66)),
+}
 
 REAR_BOX = {"front": 0.0, "rear": 0.90, "half_width": 0.65, "clearance": 0.0}
 REAR_BOX_HARD = {"front": 0.0, "rear": 0.85, "half_width": 0.65, "clearance": 0.0}
@@ -528,6 +541,280 @@ def score_place(sim: Sim, geometry: dict, rest_pallet) -> dict:
     }
 
 
+# --------------------------------------------------------------- insert skill
+def insert_instruction(ns) -> str:
+    return INSERT_INSTRUCTION.format(slot=int(ns["args"].src_slot))
+
+
+def sample_insert_ics(cfg: dict, n: int) -> list:
+    """Same stratified start as collect_episode._vla_v3_sample_initial_perturbation."""
+    ics = []
+    for index in range(n):
+        seed = int(cfg["seed_base"]) + index
+        rng = np.random.RandomState(seed)
+        difficulty = ("easy", "medium", "medium", "hard", "hard")[seed % 5]
+        lateral_range, yaw_range, approach_range = INSERT_IC_RANGES[difficulty]
+        lateral = float(rng.uniform(*lateral_range))
+        yaw_deg = float(rng.uniform(*yaw_range))
+        lateral *= -1.0 if int(rng.randint(0, 2)) == 0 else 1.0
+        yaw_deg *= -1.0 if int(rng.randint(0, 2)) == 0 else 1.0
+        ics.append({
+            "difficulty": difficulty,
+            "approach": float(rng.uniform(*approach_range)),
+            "lateral": lateral,
+            "heading_err": math.radians(yaw_deg),
+        })
+    return ics
+
+
+def insert_world_pose(ns, ic: dict):
+    src_x, src_y = float(ns["SRC"][0]), float(ns["SRC"][1])
+    arc_end_x = (src_x + float(ns["RACK_HALF_DEPTH"]) + 0.10) + float(ns["FORK_TIP"])
+    heading = wrap(math.pi + float(ic["heading_err"]))
+    return arc_end_x + float(ic["approach"]), src_y + float(ic["lateral"]), heading
+
+
+def insert_proprio(sim: Sim, prev_fwd: float):
+    jp = sim.robot.get_joint_positions()
+    return [float(jp[sim.ns["I_LIFT"]]),
+            float(jp[sim.ns["I_SWIVEL"]]),
+            float(prev_fwd)]
+
+
+def measured_forward_velocity(prev_pose, pose, dt: float) -> float:
+    if prev_pose is None or dt <= 1e-6:
+        return 0.0
+    x0, y0, _, heading0 = prev_pose
+    x1, y1, _, _ = pose
+    return ((x1 - x0) * math.cos(heading0) + (y1 - y0) * math.sin(heading0)) / dt
+
+
+def run_insert_policy_phase(sim: Sim, monitor: StepMonitor, client,
+                            instruction: str, timeout_s: float,
+                            chunk: int) -> dict:
+    """Closed-loop align_insert_lift: lift action is vertical velocity."""
+    steer_max = float(sim.ns["STEER_MAX"])
+    insert_floor = float(sim.ns.get("VLA_INSERT_LIFT", VLA_INSERT_LIFT))
+    insert_ceil = float(sim.ns.get("VLA_LIFT_COMMAND_MAX", VLA_LIFT_COMMAND_MAX))
+    dt = float(sim.ns.get("DT", VLA_DT))
+    deadline = sim.sim_time + timeout_s
+    t_start = sim.sim_time
+    history = deque()
+    outcome = {"terminal": None, "policy_calls": 0, "success_hold": 0}
+    client.reset(instruction)
+
+    lift_cmd = float(sim.robot.get_joint_positions()[sim.ns["I_LIFT"]])
+    prev_pose = None
+    prev_fwd = 0.0
+    saw_low_forks = False
+    physical_start = None
+    success_hold = 0
+    src_y = float(sim.ns["SRC"][1])
+
+    while True:
+        sim.align_render()
+        rgb = sim.ego_rgb()
+        state = insert_proprio(sim, prev_fwd)
+        actions = client.act(rgb, state, instruction)
+        outcome["policy_calls"] += 1
+        for action in actions[:chunk]:
+            v = float(np.clip(action[0], -0.8, 0.8))
+            steer = float(np.clip(action[1], -steer_max, steer_max))
+            lift_vel = float(np.clip(action[2], -0.30, 0.30))
+            pose_before = sim.pose()
+            for _ in range(4):
+                lift_cmd = float(np.clip(lift_cmd + lift_vel * dt, insert_floor, insert_ceil))
+                sim.step(v, steer, lift=lift_cmd, n=1)
+            pose = sim.pose()
+            prev_fwd = measured_forward_velocity(pose_before, pose, 4.0 * dt)
+            prev_pose = pose
+
+            jp = sim.robot.get_joint_positions()
+            fork_h = float(jp[sim.ns["I_LIFT"]])
+            if fork_h <= insert_floor + 0.02:
+                saw_low_forks = True
+            if saw_low_forks and lift_vel > 0.03 and physical_start is None:
+                pallet_pos, _ = sim.pallet.get_world_pose()
+                box_pos, _ = sim.box.get_world_pose()
+                physical_start = {
+                    "pallet_z": float(pallet_pos[2]),
+                    "box_z": float(box_pos[2]),
+                    "fork": fork_h,
+                }
+                sim.ns["phase_name"] = "vla_eval:insert:lift"
+
+            if physical_start is not None:
+                pallet_pos, _ = sim.pallet.get_world_pose()
+                box_pos, _ = sim.box.get_world_pose()
+                lifted = (
+                    float(pallet_pos[2]) - physical_start["pallet_z"] >= 0.06
+                    and float(box_pos[2]) - physical_start["box_z"] >= 0.06
+                    and fork_h >= 0.015
+                )
+                success_hold = success_hold + 1 if lifted else 0
+            outcome["success_hold"] = success_hold
+
+            x, y, _yaw, heading = pose
+            now = sim.sim_time
+            history.append((now, x, y))
+            while history and now - history[0][0] > 3.0:
+                history.popleft()
+            runaway = (abs(y - src_y) > 0.80
+                       or abs(wrap(heading - math.pi)) > math.radians(50.0))
+            stalled = False
+            if now - t_start > 6.0 and len(history) > 10:
+                t0, x0, y0 = history[0]
+                if (now - t0 >= 2.9 and math.hypot(x - x0, y - y0) < 0.01
+                        and abs(v) < 0.02 and abs(lift_vel) < 0.01):
+                    stalled = True
+            if success_hold >= 5:
+                outcome["terminal"] = "lifted"
+            elif runaway:
+                outcome["terminal"] = "runaway"
+            elif now > deadline:
+                outcome["terminal"] = "timeout"
+            elif stalled:
+                outcome["terminal"] = "standstill"
+            if outcome["terminal"]:
+                break
+        if outcome["terminal"]:
+            break
+
+    sim.step(0.0, 0.0, n=12)
+    outcome["duration_s"] = round(sim.sim_time - t_start, 2)
+    outcome["saw_low_forks"] = saw_low_forks
+    outcome["physical_start"] = physical_start
+    return outcome
+
+
+def score_insert(sim: Sim, physical_start) -> dict:
+    if physical_start is None:
+        return {
+            "gate_passed": False,
+            "checks": {"policy_lifted": False},
+            "pallet_rise_m": None,
+            "box_rise_m": None,
+        }
+    pallet_pos, _ = sim.pallet.get_world_pose()
+    box_pos, _ = sim.box.get_world_pose()
+    forward, lateral, height = sim.pallet_rel_to_base()
+    tilt = sim.pallet_tilt_deg()
+    pallet_rise = float(pallet_pos[2]) - float(physical_start["pallet_z"])
+    box_rise = float(box_pos[2]) - float(physical_start["box_z"])
+    box_xy = math.hypot(float(box_pos[0]) - float(pallet_pos[0]),
+                        float(box_pos[1]) - float(pallet_pos[1]))
+    jp = sim.robot.get_joint_positions()
+    fork_h = float(jp[sim.ns["I_LIFT"]])
+    checks = {
+        "policy_lifted": True,
+        "pallet_rise_ok": pallet_rise >= 0.06,
+        "box_rise_ok": box_rise >= 0.06,
+        "fork_up": fork_h >= 0.015,
+        "tilt_ok": tilt <= 8.0,
+        "box_on_pallet": box_xy <= 0.35,
+        "still_on_tines": 1.1 <= forward <= 2.4 and abs(lateral) <= 0.30,
+    }
+    return {
+        "gate_passed": all(checks.values()),
+        "checks": checks,
+        "pallet_rise_m": round(pallet_rise, 4),
+        "box_rise_m": round(box_rise, 4),
+        "fork_height_m": round(fork_h, 4),
+        "pallet_forward_m": round(forward, 4),
+        "pallet_lateral_m": round(lateral, 4),
+        "pallet_height_m": round(height, 4),
+        "pallet_tilt_deg": round(tilt, 3),
+    }
+
+
+def run_insert_eval(ns, cfg, sim: Sim, static_map, client, out_dir: str) -> None:
+    log = sim.log
+    instruction = insert_instruction(ns)
+    ics = sample_insert_ics(cfg, int(cfg["n_trials"]))
+    src_x, src_y = float(ns["SRC"][0]), float(ns["SRC"][1])
+    geometry = {
+        "direction": math.pi, "line": src_y,
+        "rack_face": src_x + float(ns["RACK_HALF_DEPTH"]),
+        "stop": src_x, "slot_xy": (src_x, src_y),
+    }
+    monitor = StepMonitor(sim, static_map, geometry)
+    results_path = os.path.join(out_dir, "vla_eval_results.jsonl")
+    results = []
+    slot_tag = f"R3s{ns['args'].src_slot}"
+
+    for index, ic in enumerate(ics):
+        trial_id = f"{cfg['policy']}_{slot_tag}_insert_{index:03d}"
+        ns["phase_name"] = f"vla_eval:insert:{index:03d}"
+        record = index < int(cfg.get("record_trials", 0))
+        row = {
+            "trial_id": trial_id, "policy": cfg["policy"], "phase": "insert",
+            "skill": "align_insert_lift", "slot": slot_tag, "index": index,
+            "instruction": instruction,
+            "ic": {k: (round(float(v), 5) if isinstance(v, (int, float)) else v)
+                   for k, v in ic.items()},
+            "recorded": record,
+        }
+        t_wall = time.time()
+        try:
+            reset_for_trial(sim)
+            x, y, heading = insert_world_pose(ns, ic)
+            sim.teleport(x, y, heading)
+            arm_pickup(sim)
+            sim.align_render()
+            monitor.reset()
+            monitor.install()
+            ns["recording"] = bool(record)
+            try:
+                phase_out = run_insert_policy_phase(
+                    sim, monitor, client, instruction,
+                    float(cfg["timeout_s"]), int(cfg.get("chunk", 8)))
+            finally:
+                ns["recording"] = False
+                monitor.uninstall()
+            row.update({k: v for k, v in phase_out.items() if k != "physical_start"})
+            row["rear_borderline_frames"] = monitor.strict
+            row["rear_hard_violation_frames"] = monitor.hard
+            row["entry"] = monitor.entry
+            row["control_frames"] = monitor.frames
+            score = score_insert(sim, phase_out.get("physical_start"))
+            row["score"] = score
+            row["success"] = bool(
+                score["gate_passed"]
+                and monitor.hard == 0
+                and row.get("terminal") == "lifted")
+        except Exception as exc:  # noqa: BLE001
+            ns["recording"] = False
+            monitor.uninstall()
+            ns["command"](0.0, 0.0)
+            row["success"] = False
+            row["error"] = f"{type(exc).__name__}: {exc}"
+            log(f"[vla_eval] trial {trial_id} errored: {row['error']}")
+        row["wall_s"] = round(time.time() - t_wall, 1)
+        results.append(row)
+        with io.open(results_path, "a", encoding="utf-8") as f:
+            f.write(json.dumps(row, ensure_ascii=False) + "\n")
+        log(f"[vla_eval] {trial_id}: success={row.get('success')} "
+            f"terminal={row.get('terminal')} hold={row.get('success_hold')} "
+            f"hard_violations={row.get('rear_hard_violation_frames')} "
+            f"wall={row['wall_s']}s")
+
+    wins = sum(1 for r in results if r.get("success"))
+    summary = {
+        "insert": {"n": len(results), "success": wins,
+                   "rate": round(wins / max(1, len(results)), 4)},
+        "skill": "align_insert_lift",
+        "policy": cfg["policy"],
+        "slot": slot_tag,
+        "instruction": instruction,
+    }
+    if client is not None:
+        summary["policy_latency"] = client.latency_stats()
+    with io.open(os.path.join(out_dir, "vla_eval_summary.json"), "w",
+                 encoding="utf-8") as f:
+        json.dump(summary, f, ensure_ascii=False, indent=1)
+    log(f"[vla_eval] SUMMARY: {summary}")
+
+
 # --------------------------------------------------------------- main entry
 def run_eval(ns) -> None:
     cfg_path = os.environ.get("FORKSENTINEL_VLA_EVAL_CONFIG")
@@ -558,6 +845,11 @@ def run_eval(ns) -> None:
         client = PolicyClient(cfg["server"], timeout_s=float(cfg.get("server_timeout_s", 120)))
 
     out_dir = ns["OUT"]
+    if cfg.get("skill") == "insert":
+        if cfg["policy"] == "depth":
+            raise RuntimeError("insert skill is for OFT/pi0.5; depth baseline stays on --skill dock")
+        run_insert_eval(ns, cfg, sim, static_map, client, out_dir)
+        return
     results_path = os.path.join(out_dir, "vla_eval_results.jsonl")
     results = []
 

@@ -74,6 +74,15 @@ def test_core_imports_and_ic_pairing():
     assert abs(x - geo["pickup"]["nominal_start"]) < 1e-6
     assert abs(y - (15.628 + 0.02)) < 1e-9
     assert abs(abs(heading) - math.pi) < 1e-9
+    i1 = core.sample_insert_ics({"seed_base": 0}, 5)
+    i2 = core.sample_insert_ics({"seed_base": 0}, 5)
+    assert i1 == i2, "insert IC sampling not deterministic"
+    assert i1[0]["difficulty"] == "easy"
+    ns2 = {"SRC": [-8.862, 15.628], "RACK_HALF_DEPTH": 0.6, "FORK_TIP": 2.146}
+    x, y, heading = core.insert_world_pose(ns2, {
+        "approach": 0.60, "lateral": 0.03, "heading_err": 0.0})
+    assert abs(x - ((-8.862 + 0.6 + 0.10) + 2.146 + 0.60)) < 1e-6
+    assert abs(y - (15.628 + 0.03)) < 1e-9
 
 
 def test_policy_client_encoding():

@@ -28,7 +28,7 @@ STATE = {}
 LOCK = threading.Lock()
 
 
-def load(checkpoint: str, unnorm_key: str):
+def load(checkpoint: str, unnorm_key: str, load_in_8bit: bool = False):
     from experiments.robot.openvla_utils import (
         get_action_head,
         get_processor,
@@ -51,7 +51,7 @@ def load(checkpoint: str, unnorm_key: str):
         use_film=False,
         num_images_in_input=1,
         use_proprio=True,
-        load_in_8bit=False,
+        load_in_8bit=load_in_8bit,
         load_in_4bit=False,
         center_crop=True,
         num_open_loop_steps=NUM_ACTIONS_CHUNK,
@@ -94,6 +94,12 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def do_GET(self):
+        if self.path.split("?")[0] == "/health":
+            self._reply({"ok": True, "policy": "openvla-oft"})
+            return
+        self._reply({"error": f"unknown route {self.path}"}, 404)
+
     def do_POST(self):
         length = int(self.headers.get("Content-Length", 0))
         try:
@@ -119,12 +125,14 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--checkpoint", required=True)
     parser.add_argument("--unnorm-key", default="forklift_dock")
-    parser.add_argument("--host", default="127.0.0.1")
+    parser.add_argument("--host", default="0.0.0.0")
     parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument("--load-in-8bit", action="store_true",
+                        help="bitsandbytes int8 so the 24GB laptop GPU can share with Isaac")
     args = parser.parse_args()
 
     print(f"loading OpenVLA-OFT from {args.checkpoint} ...")
-    load(args.checkpoint, args.unnorm_key)
+    load(args.checkpoint, args.unnorm_key, load_in_8bit=args.load_in_8bit)
 
     print("warmup inference ...")
     dummy = np.zeros((256, 256, 3), dtype=np.uint8)

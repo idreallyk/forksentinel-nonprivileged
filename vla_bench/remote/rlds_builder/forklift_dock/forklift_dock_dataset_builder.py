@@ -3,14 +3,14 @@
 Build on the training machine (OFT conda env, which already has tensorflow +
 tensorflow_datasets)::
 
-    export FORKLIFT_DOCK_DATA=/root/autodl-tmp/forklift_dock_v1
+    export FORKLIFT_DOCK_DATA=/root/autodl-tmp/forklift_insert_v1
     cd vla_bench/remote/rlds_builder/forklift_dock
     tfds build --data_dir ~/tensorflow_datasets
 
-The package directory is the output of vla_bench/extract_dock_segments.py
-(manifest.json + segments/*.jsonl + images/ at 256x256).  Episodes = dock
-segments; splits follow the manifest's seed-level train/val split, so both
-models train on exactly the same frames.
+The package directory is the output of vla_bench/extract_align_insert.py
+(manifest.json + segments/*.jsonl + images/ at 256x256).  Episodes =
+align_insert_lift successes; splits follow the manifest's seed-level
+train/val split, so both models train on exactly the same frames.
 """
 
 import io
@@ -26,15 +26,18 @@ def _package_root() -> str:
     root = os.environ.get("FORKLIFT_DOCK_DATA")
     if not root or not os.path.isdir(root):
         raise RuntimeError(
-            "set FORKLIFT_DOCK_DATA to the extracted forklift_dock_v1 package dir")
+            "set FORKLIFT_DOCK_DATA to the extracted forklift_insert_v1 package dir")
     return root
 
 
 class ForkliftDock(tfds.core.GeneratorBasedBuilder):
-    """Forklift dock_linear insert segments (ego RGB + 3-dim proprio/action)."""
+    """Forklift align_insert_lift episodes (ego RGB + 3-dim proprio/action)."""
 
-    VERSION = tfds.core.Version("1.0.0")
-    RELEASE_NOTES = {"1.0.0": "Initial release."}
+    VERSION = tfds.core.Version("1.1.0")
+    RELEASE_NOTES = {
+        "1.0.0": "dock_linear slices from atomic runs.",
+        "1.1.0": "382 successful VLA-v3 align_insert_lift episodes.",
+    }
 
     def _info(self) -> tfds.core.DatasetInfo:
         return self.dataset_info_from_configs(
@@ -47,11 +50,11 @@ class ForkliftDock(tfds.core.GeneratorBasedBuilder):
                             doc="Ego (fork-mounted) RGB, squashed 848x480 -> 256x256."),
                         "state": tfds.features.Tensor(
                             shape=(3,), dtype=np.float32,
-                            doc="[lift_height_m, swivel_rad, wheel_vel_rad_s]"),
+                            doc="[fork_height_m, steering_angle_rad, actual_forward_velocity_mps]"),
                     }),
                     "action": tfds.features.Tensor(
                         shape=(3,), dtype=np.float32,
-                        doc="[v_m_s, steer_rad, lift_target_m] absolute commands"),
+                        doc="[v_m_s, steer_rad, fork_vertical_velocity_mps]"),
                     "discount": tfds.features.Scalar(dtype=np.float32),
                     "reward": tfds.features.Scalar(dtype=np.float32),
                     "is_first": tfds.features.Scalar(dtype=np.bool_),
