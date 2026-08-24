@@ -1,0 +1,26 @@
+{
+  "note": "Pipeline smoke: one insert trial against AutoDL OFT :8000 via SSH tunnel.",
+  "policy": "oft",
+  "skill": "align_insert_lift",
+  "slot": "R3s4",
+  "seed_base": 20260822,
+  "n": 1,
+  "success": 0,
+  "rate": 0.0,
+  "trial": {
+    "trial_id": "oft_R3s4_insert_000",
+    "terminal": "standstill",
+    "policy_calls": 31,
+    "wall_s": 56.1,
+    "hard_violations": 10,
+    "latency_mean_s": 0.205,
+    "latency_p95_s": 0.272,
+    "ic": {
+      "difficulty": "medium",
+      "approach": 0.63701,
+      "lateral": 0.05469,
+      "heading_err": -0.0328
+    }
+  },
+  "pipeline_ok": true
+}

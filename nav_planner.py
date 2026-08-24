@@ -50,6 +50,68 @@ def wrap(angle: float) -> float:
     return (angle + math.pi) % (2.0 * math.pi) - math.pi
 
 
+def nearest_heading(reference: float, desired: float) -> float:
+    """``desired`` expressed on the branch nearest to ``reference``."""
+    return float(reference) + wrap(float(desired) - float(reference))
+
+
+def heading_bins_nearest(desired: float) -> list[float]:
+    """72 lattice headings, nearest to ``desired`` first."""
+    step = 2.0 * math.pi / HEADING_BINS
+    bins = [wrap(-math.pi + (index + 0.5) * step)
+            for index in range(HEADING_BINS)]
+    bins.sort(key=lambda heading: abs(wrap(heading - desired)))
+    return bins
+
+
+def nearest_free_heading(costmap, x: float, y: float, desired: float, *,
+                         footprint: dict | None = None,
+                         reference: float | None = None):
+    """Free heading at ``(x, y)``, nearest to ``desired`` then ``reference``.
+
+    The requested insert heading is kept when that footprint is free.  If it
+    is not -- the 6 m aisle handoff projected along west/east lands in the
+    opposite rack -- walk the heading lattice from the start heading outward
+    and take the first free bin.
+    """
+    footprint = dict(footprint or {})
+    desired = wrap(desired)
+    if costmap.pose_is_free(x, y, desired, **footprint):
+        return desired
+    preferred = wrap(reference if reference is not None else desired)
+    for heading in heading_bins_nearest(preferred):
+        if costmap.pose_is_free(x, y, heading, **footprint):
+            return heading
+    return None
+
+
+def resolve_planning_goal(costmap, start, goal, handoff: float, *,
+                          footprint: dict | None = None):
+    """Choose a reachable planning pose from ``start`` toward ``goal``.
+
+    Returns ``((x, y, heading), used_handoff)`` or ``None`` if no free
+    heading exists at the goal cell.
+    """
+    footprint = dict(footprint or {})
+    x, y = float(goal[0]), float(goal[1])
+    desired = nearest_heading(start[2], goal[2])
+    heading = nearest_free_heading(
+        costmap, x, y, desired, footprint=footprint, reference=start[2])
+    if heading is None:
+        return None
+    remaining = max(0.0, float(handoff))
+    while remaining > 1e-6:
+        track = (x - remaining * math.cos(heading),
+                 y - remaining * math.sin(heading),
+                 heading)
+        if costmap.pose_is_free(*track, **footprint):
+            return track, remaining
+        remaining = max(0.0, remaining - 0.5)
+    if costmap.pose_is_free(x, y, heading, **footprint):
+        return (x, y, heading), 0.0
+    return None
+
+
 @dataclass(order=True, frozen=True)
 class _QueueEntry:
     priority: float

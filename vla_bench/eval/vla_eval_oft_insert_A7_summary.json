@@ -1,0 +1,16 @@
+{
+ "insert": {
+  "n": 20,
+  "success": 0,
+  "rate": 0.0
+ },
+ "skill": "align_insert_lift",
+ "policy": "oft",
+ "slot": "R3s7",
+ "instruction": "Align with ground slot 7 of rack row R3, insert the forks, and lift the loaded pallet clear of the floor.",
+ "policy_latency": {
+  "n": 625,
+  "mean_s": 0.298,
+  "p95_s": 0.607
+ }
+}

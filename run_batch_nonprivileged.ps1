@@ -10,7 +10,8 @@
 param(
     [int]$Start = 0,
     [int]$Count = 25,
-    [string]$Tag = "batch1"
+    [string]$Tag = "batch1",
+    [string]$ExtraArgs = ""
 )
 $d = $PSScriptRoot
 $seeds = @(8104, 4271, 1517, 9033, 2648, 7791, 3364, 5920, 6183, 4406,
@@ -30,8 +31,12 @@ foreach ($i in $Start..$last) {
         $status = (Get-Content $metaPath -Raw | ConvertFrom-Json).status
         if ($status -ne "running") { "skip seed $s ($status)"; continue }
     }
+    $extra = @()
+    if ($ExtraArgs) {
+        $extra = $ExtraArgs.Split(" ", [System.StringSplitOptions]::RemoveEmptyEntries)
+    }
     & C:\isaacsim\python.bat run_atomic_fulltask.py --row 3 --src-slot 4 --dst-slot 4 `
         --seed $s --out $out --no-assist --no-video --physical-cargo `
-        --nonprivileged-nav --depth-dock --place-dock --no-truth-gates *> $log
+        --nonprivileged-nav --depth-dock --place-dock --no-truth-gates @extra *> $log
     "[{0}/{1}] seed {2} exit={3}" -f ($i - $Start + 1), ($last - $Start + 1), $s, $LASTEXITCODE
 }

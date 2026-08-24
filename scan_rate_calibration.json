@@ -1,0 +1,21 @@
+{
+ "schema": "forksentinel_scan_rate_gate_v1",
+ "computed_utc": "2026-08-17T19:46:35+00:00",
+ "floor_hz": 7.07,
+ "gap": {
+  "below": 4.142,
+  "above": 9.995
+ },
+ "nominal_hz": 10.0,
+ "runs": 84,
+ "live": {
+  "runs": 48,
+  "slowest_hz": 9.995,
+  "estimator_error_mm": 56.9
+ },
+ "slow": {
+  "runs": 36,
+  "fastest_hz": 4.142,
+  "estimator_error_mm": 165.9
+ }
+}

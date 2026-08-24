@@ -10,6 +10,10 @@ than to the recipe.  Only the target frame changes:
     python train_place_head.py --label place  --out-dir place_head
     python train_place_head.py --label pickup --out-dir pickup_r3_head \\
         --cache-dir pickup_r3_cache
+    python train_place_head.py --label pickup --out-dir pickup_r3_wide_head \\
+        --cache-dir pickup_r3_wide_cache \\
+        --episodes C:/Users/70650/Desktop/Forklift_DATACOLLECTION/episodes_pickup_r3 \\
+                   C:/Users/70650/Desktop/Forklift_DATACOLLECTION/episodes_pickup_r3_wide
 
 Splits are by episode, never by frame: frames within an episode are 15 Hz
 samples of one trajectory, so a frame-level split would leak the answer.
@@ -96,16 +100,30 @@ def episode_payload(episode: Path, height: int, width: int, label: str):
     return depths, targets
 
 
+def list_episodes(episode_roots: list[Path]) -> list[Path]:
+    episodes: list[Path] = []
+    seen: set[str] = set()
+    for root in episode_roots:
+        if not root.is_dir():
+            raise SystemExit(f"episode root missing: {root}")
+        for episode in sorted(p for p in root.iterdir() if p.is_dir()):
+            if episode.name in seen:
+                raise SystemExit(f"duplicate episode id {episode.name}")
+            seen.add(episode.name)
+            episodes.append(episode)
+    return episodes
+
+
 def build_cache(cache_dir: Path, height: int, width: int, test_every: int,
-                episodes_dir: Path, label: str):
+                episode_roots: list[Path], label: str):
     cache_dir.mkdir(parents=True, exist_ok=True)
     index_path = cache_dir / "index.json"
     if index_path.is_file():
         return json.loads(index_path.read_text(encoding="utf-8"))
 
-    episodes = sorted(p for p in episodes_dir.iterdir() if p.is_dir())
+    episodes = list_episodes(episode_roots)
     if not episodes:
-        raise SystemExit(f"no {label} episodes under {episodes_dir}")
+        raise SystemExit(f"no {label} episodes under {episode_roots}")
 
     # Held out by episode, striped so every destination slot appears on both
     # sides of the split rather than one slot landing entirely in test.
@@ -197,7 +215,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out-dir", type=Path, required=True)
     parser.add_argument("--label", choices=("place", "pickup"), default="place")
-    parser.add_argument("--episodes", type=Path, default=None)
+    parser.add_argument("--episodes", type=Path, nargs="*", default=None,
+                        help="one or more episode roots; mixed in one cache")
     parser.add_argument("--cache-dir", type=Path, default=HERE / "place_cache")
     parser.add_argument("--init-from", type=Path, default=None,
                         help="checkpoint to fine-tune from (the pickup head)")
@@ -212,10 +231,11 @@ def main() -> int:
     parser.add_argument("--cache-only", action="store_true")
     args = parser.parse_args()
     args.out_dir.mkdir(parents=True, exist_ok=True)
-    episodes_dir = Path(args.episodes or DEFAULT_EPISODES[args.label])
+    episode_roots = [Path(p) for p in (args.episodes or
+                                       [DEFAULT_EPISODES[args.label]])]
 
     index = build_cache(args.cache_dir, args.height, args.width,
-                        args.test_every, episodes_dir, args.label)
+                        args.test_every, episode_roots, args.label)
     print(json.dumps({name: split["frames"]
                       for name, split in index["splits"].items()}), flush=True)
     if args.cache_only:
@@ -309,7 +329,7 @@ def main() -> int:
                     "initialised_from": initialised_from,
                     "reference_frame": REFERENCE_FRAMES[args.label],
                     "label": args.label,
-                    "episodes_dir": str(episodes_dir),
+                    "episodes_dir": [str(p) for p in episode_roots],
                 }, str(args.out_dir / f"{args.label}_head_best.pt"))
 
     (args.out_dir / "history.json").write_text(

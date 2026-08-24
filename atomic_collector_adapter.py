@@ -24,7 +24,9 @@ from atomic_skills import (
     nav_to_pose_spec,
 )
 from costmap import build_from_mesh
-from nav_planner import PurePursuit, gear_changes, path_length, plan, wrap
+from nav_planner import (
+    PurePursuit, gear_changes, path_length, plan, resolve_planning_goal, wrap,
+)
 
 
 ADAPTER_SCHEMA = "forksentinel_atomic_collector_adapter_v1"
@@ -296,6 +298,24 @@ def install_atomic_collector(namespace: Mapping[str, Any], mesh_path: str | Path
 
     def nav_to_pose_callback(spec, runtime, _context):
         goal = spec.goal_pose
+        # A fast turn can leave the scan-matched heading tens of degrees out,
+        # and the stationary gate then freezes that error right where the
+        # transit is about to be planned (three batch seeds tracked a
+        # hard-right arc into the rack island from exactly this state).
+        # Settle first: forced refinements on fresh scans, wide yaw window,
+        # stops at the first small correction.
+        estimator = ns.get("_NONPRIV")
+        if estimator is not None and getattr(estimator, "enabled", False):
+            runtime.set_progress("settle_estimate")
+            settled = estimator.settle()
+            if settled is not None:
+                # Truth comparison is telemetry only; nothing steers on it.
+                tx, ty, _tyaw, theading = truth_pose()
+                sx, sy, _syaw, sheading = ns["get_pose"]()
+                instrumented_log(
+                    f"导航前位姿整定: {settled}, 整定后估计-真值偏差 "
+                    f"{math.hypot(sx - tx, sy - ty):.3f}m / "
+                    f"{math.degrees(wrap(sheading - theading)):+.2f}deg")
         start_pose = ns["get_pose"]()
         start = (float(start_pose[0]), float(start_pose[1]), float(start_pose[3]))
         params = dict(spec.params)
@@ -307,11 +327,17 @@ def install_atomic_collector(namespace: Mapping[str, Any], mesh_path: str | Path
         # controller follows, hand off this far short of the goal so the Stanley
         # law has runway to null it instead of arriving with no distance left.
         handoff = float(params.get("terminal_handoff_m", 0.0))
-        tracking_goal = (
-            goal[0] - handoff * math.cos(goal[2]),
-            goal[1] - handoff * math.sin(goal[2]),
-            goal[2],
-        )
+        footprint = {"clearance": planning_clearance}
+        resolved = resolve_planning_goal(
+            static_map, start, goal, handoff, footprint=footprint)
+        if resolved is None:
+            return SkillOutcome(
+                ok=False,
+                reason="Hybrid A* found no path after 0 expansions",
+                details={"planner_expansions": 0,
+                         "planning_goal": None},
+            )
+        tracking_goal, handoff = resolved
         runtime.set_progress("planning", allow_reverse=allow_reverse, loaded=loaded)
         runtime.checkpoint()
         path, expansions = plan(
@@ -330,7 +356,7 @@ def install_atomic_collector(namespace: Mapping[str, Any], mesh_path: str | Path
                 spec.heading_tolerance_rad or math.radians(5.0))),
             steer_samples=int(params.get("steer_samples", 5)),
             allow_reverse=allow_reverse,
-            footprint={"clearance": planning_clearance},
+            footprint=footprint,
         )
         if not path:
             return SkillOutcome(
@@ -469,6 +495,7 @@ def install_atomic_collector(namespace: Mapping[str, Any], mesh_path: str | Path
         steer_max = float(ns["STEER_MAX"])
         steer_sign = float(ns["steer_sign"])
         step_dt = float(ns["DT"])
+        previous_error = None
         for index in range(int(max_passes)):
             _x, _y, _yaw, heading = ns["get_pose"]()
             error = float(wrap(target_heading - heading))
@@ -477,14 +504,52 @@ def install_atomic_collector(namespace: Mapping[str, Any], mesh_path: str | Path
                     "fine_heading_trim_done", passes=index,
                     heading_error_deg=math.degrees(error))
                 return error
+            if (previous_error is not None
+                    and abs(error) > abs(previous_error) + math.radians(0.5)):
+                # A pass that leaves the heading worse means the shuttle's
+                # premise failed, and repeating it compounds the damage:
+                # loaded, the drive wheel spins on the forward leg (weight on
+                # the front rollers), the mirrored reverse leg then yaws the
+                # opposite way, and reval8_8104's skill 012 walked 6 deg out
+                # to 66 deg in exactly eight such passes.
+                runtime.set_progress(
+                    "fine_heading_trim_diverged", passes=index,
+                    heading_error_deg=math.degrees(error))
+                return error
+            previous_error = error
             runtime.set_progress(
                 "fine_heading_trim", pass_index=index,
                 heading_error_deg=math.degrees(error))
             steer = max(-steer_max, min(steer_max, 3.0 * error))
             leg_steps = max(1, int(shuttle_m / (speed * step_dt)))
-            for velocity, applied in ((speed, steer), (-speed, -steer)):
-                for _ in range(leg_steps):
-                    ns["step"](velocity, steer_sign * applied)
+            # Let the steering reach the commanded angle at a standstill
+            # before each leg moves: the leg is shorter than the actuator's
+            # swing, and with the wheel still travelling the mirrored legs
+            # mostly cancel -- measured 0.1 deg per pass against the
+            # kinematic 1.3 (reval3_8104), which is why eight passes could
+            # not close a 5.4 deg entry error.
+            for _ in range(30):
+                ns["step"](0.0, steer_sign * steer)
+            leg_start_x, leg_start_y, _yaw, _h = ns["get_pose"]()
+            for _ in range(leg_steps):
+                ns["step"](speed, steer_sign * steer)
+            leg_end_x, leg_end_y, _yaw, _h = ns["get_pose"]()
+            moved = math.hypot(leg_end_x - leg_start_x, leg_end_y - leg_start_y)
+            if moved < 0.5 * shuttle_m:
+                # The forward leg stalled.  Running the mirrored reverse leg
+                # now would contribute only its own yaw -- the opposite of
+                # the intended direction -- so stop here instead.
+                ns["step"](0.0, 0.0, n=5)
+                runtime.set_progress(
+                    "fine_heading_trim_stalled", pass_index=index,
+                    forward_leg_moved_m=round(moved, 4),
+                    heading_error_deg=math.degrees(error))
+                _x, _y, _yaw, heading = ns["get_pose"]()
+                return float(wrap(target_heading - heading))
+            for _ in range(30):
+                ns["step"](0.0, steer_sign * -steer)
+            for _ in range(leg_steps):
+                ns["step"](-speed, steer_sign * -steer)
             ns["step"](0.0, 0.0, n=5)
         _x, _y, _yaw, heading = ns["get_pose"]()
         return float(wrap(target_heading - heading))
@@ -556,13 +621,28 @@ def install_atomic_collector(namespace: Mapping[str, Any], mesh_path: str | Path
                     arm_physical_cargo()
                 runtime.set_progress("depth_guided_dock")
 
+            # skip_align is only safe after the measured preturn→insert arc.
+            # An in-place yaw at the insert X sweeps the rear into the
+            # opposite rack (wide_noalign2 seed 8104).  If the body is still
+            # slanted, keep the align law -- do not turn here.
+            insert_heading = float(params.get("direction", spec.goal_pose[2]))
+            heading_error = abs(wrap(ns["get_pose"]()[3] - insert_heading))
+            skip_align = (bool(params.get("skip_align", False))
+                          and heading_error <= math.radians(12.0))
+
             report = controller.dock(
                 insert_height=float(params["depth_insert_height_m"]),
                 timeout_s=float(params.get("controller_timeout_s", 45.0)),
                 on_lower=_arm,
                 settle_steps=int(params.get("settle_steps", 60)),
+                skip_align=skip_align,
             )
-            instrumented_log(f"深度制导对接: {report}")
+            # The per-command trace belongs in meta.json, not in the log: it is
+            # a few hundred rows and would bury the line that says what
+            # happened.
+            instrumented_log("深度制导对接: " + str(
+                {k: v for k, v in report.items()
+                 if k not in ("trace", "trace_columns")}))
             position_error, heading_error = _pose_error(
                 truth_pose(), spec.goal_pose)
             return SkillOutcome(
@@ -982,17 +1062,27 @@ def install_atomic_collector(namespace: Mapping[str, Any], mesh_path: str | Path
 
     def atomic_checkpoint() -> None:
         executor.checkpoint("control")
+        # Only nav uses this box.  At the dock and the post-acquire turn the
+        # forks (and the carried pallet) legitimately overlap the rack cell,
+        # so the conservative rectangle fails poses that are physically fine
+        # (8104d lost a completed pickup to it at the measured arc pose).
+        # The opposite-rack hit came from an in-place yaw at the mouth, which
+        # is no longer commanded anywhere.
         if executor.active_skill == "nav_to_pose":
             x, y, _yaw, heading = truth_pose()
             if not static_map.pose_is_free(x, y, heading):
                 message = (
                     "executed nav footprint left the collision-free map at "
                     f"({x:.3f}, {y:.3f}, {math.degrees(heading):.1f}deg)")
-                if truth_gates_advisory:
-                    if not state.get("_footprint_reported"):
-                        state["_footprint_reported"] = True
-                        record_advisory("footprint", message)
-                    return
+                if truth_gates_advisory and not state.get("_footprint_reported"):
+                    state["_footprint_reported"] = True
+                    record_advisory("footprint", message)
+                # A crash is a physical outcome, not a truth-gated decision:
+                # once the vehicle is off the collision-free map the episode
+                # is already lost, and letting it grind on only wastes wall
+                # time and batters the scene (reval7_8104 spent another 133 s
+                # pushing into the rack before its own timeout).  Stop in both
+                # modes; the advisory record above keeps the batch accounting.
                 raise RuntimeError(message)
 
     ns["_ATOMIC_STATE"] = state
@@ -1155,14 +1245,23 @@ def build_fulltask_specs(namespace: Mapping[str, Any]):
             require_cargo_before=False, require_cargo_after=False,
         ),
         SkillSpec(
-            "dock_linear", (dock_a_x, src_y, west), timeout_s=95.0,
-            max_steps=5700, position_tolerance_m=0.14,
+            "dock_linear", (dock_a_x, src_y, west), timeout_s=265.0,
+            max_steps=16000, position_tolerance_m=0.14,
             heading_tolerance_rad=math.radians(7.0),
             params={"line": src_y, "axis": "x", "direction": west,
                     "stop": dock_a_x, "speed": 0.35,
                     # 0.62 m of extra standoff at the align phase's 0.08-0.15
-                    # m/s needs the budget to grow with it.
-                    "controller_timeout_s": 75.0,
+                    # m/s needs the budget to grow with it.  The retries need
+                    # more still, and the budget is sized from what they have
+                    # been measured to cost and to buy rather than guessed at.
+                    # The nav hand-off varies by 5-25 cm along the aisle; each
+                    # trim/back-off/approach cycle costs ~25 s and takes about
+                    # a quarter off the cross-track, so the widest hand-off
+                    # seen needs seven cycles to reach the gate.  180 s bought
+                    # six of them and cut reval13_9033 off mid-convergence at
+                    # 20.5 mm, having walked 117 -> 96 -> 63 -> 58 -> 59 -> 33
+                    # -> 20.5: the loop was working, the clock was not.
+                    "controller_timeout_s": 240.0,
                     # Only this dock.  The head was trained facing an unloaded
                     # pallet; at the destination the carried load fills the ego
                     # camera and there is nothing left for it to measure.  It
@@ -1174,7 +1273,10 @@ def build_fulltask_specs(namespace: Mapping[str, Any]):
                     # destination.  7 mm of mast is second-order against the
                     # 139 mm the approach was off by.
                     "depth_insert_height_m": -0.141,
-                    "settle_steps": 60},
+                    "settle_steps": 60,
+                    # After align_to_pose: if the head already reads inside
+                    # the insertion ceiling, skip the align law and insert.
+                    "skip_align": bool(getattr(ns["args"], "skip_align", False))},
             allow_assist=legacy_assist_allowed,
             require_cargo_before=False, require_cargo_after=False,
         ),
@@ -1257,7 +1359,12 @@ def build_fulltask_specs(namespace: Mapping[str, Any]):
             params={"turn_velocity": ns["V_TURN"], "snap_frames": 90,
                     "loaded": True,
                     "turn_overshoot_rad": math.radians(5.66),
-                    "heading_trim_tolerance_rad": math.radians(2.0)},
+                    "heading_trim_tolerance_rad": math.radians(2.0),
+                    # Loaded, 0.18 m/s stalls: the load transfers weight onto
+                    # the front rollers and the drive wheel just spins (the
+                    # dock B spec below documents the same at 0.20 m/s).
+                    # 0.35 m/s carries enough momentum for the trim legs.
+                    "heading_trim_speed": 0.35},
             allow_assist=True, require_cargo_before=True,
             require_cargo_after=True,
         ),
@@ -1325,6 +1432,12 @@ def build_fulltask_specs(namespace: Mapping[str, Any]):
             require_cargo_before=False, require_cargo_after=False,
         ),
     ]
+    if bool(getattr(ns["args"], "no_align", False)):
+        # This aisle cannot take a 90 deg yaw at the insert X: the rear
+        # corner sweeps into the opposite rack (wide_noalign2 seed 8104).
+        # Keep the measured preturn→west / preturn→east arc.  --no-align
+        # only skips the insert-phase align law, same as --skip-align.
+        specs = _skip_insert_align(specs)
     if bool(getattr(ns["args"], "no_truth_gates", False)):
         # Strip every pose postcondition.  The error is still computed against
         # ground truth and recorded -- that is the measurement -- but it no
@@ -1340,6 +1453,23 @@ def build_fulltask_specs(namespace: Mapping[str, Any]):
             for spec in specs
         ]
     return specs
+
+
+def _skip_insert_align(specs: list) -> list:
+    """Keep the aisle turn; skip the insert-phase align law if the head is in.
+
+    Planning straight to an insert-facing pose, then yawing at the pocket,
+    puts the rear into the opposite cabinet.  The north→west / north→east
+    motion stays on align_to_pose, which starts 1.8 m south of the slot.
+    """
+    rewritten = []
+    for spec in specs:
+        if spec.name == "dock_linear":
+            params = dict(spec.params)
+            params["skip_align"] = True
+            spec = dataclasses.replace(spec, params=params)
+        rewritten.append(spec)
+    return rewritten
 
 
 def integration_metadata(namespace: Mapping[str, Any]) -> dict[str, Any]:

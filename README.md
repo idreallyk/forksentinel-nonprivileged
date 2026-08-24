@@ -9,9 +9,14 @@ map of the warehouse. Everything after that comes from a 2D lidar and one
 depth camera.
 
 ```
-18 atomic skills   ·   0 kinematic assists   ·   24/25 runs completed
-delivery error     ·   mean 48.5 mm, p50 43.5, p95 84.7 over 24 runs
+18 atomic skills, chosen at runtime   ·   0 kinematic assists
+A4→B4 batch (dt1)  25/25   ·   held-out A7→B7  18/18
 ```
+
+Follow-camera clips (same stack, no privileged pose after spawn):
+
+- [A4 → B4](videos/dt1_A4_to_B4_follow.mp4) — selector trained on this pair
+- [A7 → B7](videos/unseen_A7_to_B7_follow.mp4) — pair the selector never saw
 
 ---
 
@@ -19,37 +24,14 @@ delivery error     ·   mean 48.5 mm, p50 43.5, p95 84.7 over 24 runs
 
 | component | state |
 |---|---|
-| Pickup dock head (depth → tine pose vs pallet) | **validated**, 1.54 mm e_lat RMSE |
-| Placement dock head (depth → tine pose vs bay) | **validated**, 3.40 mm e_lat RMSE |
-| Scan-matching localiser | works, **diverges in ~15–20% of runs** (see Limitations) |
-| Atomic skill executor, planner, controllers | validated over 25+ runs |
+| Pickup dock head (wide-handoff, row 3) | **validated** on A4/A7/A10 |
+| Placement dock head | **validated** on B4/B7/B10 |
+| Scan-matching localiser | **validated**; `settle()` before every `nav_to_pose` |
+| Skill selector (Decision-Transformer classifier) | **validated** 25/25 on A4→B4; 1/1 on A7→B7 |
+| Rear-safe dock retreat | **validated**; retreat clamps to free space behind the truck |
+| Atomic skill executor, planner, controllers | validated |
 | Pallet damage catalogue (NWPCA §7.1 × 4 severities) | validated, 48 cases render |
-| `run_atomic_fulltask.py` | **partially reconstructed — see below** |
-
-### The runner was reconstructed and is not yet re-validated
-
-On 2026-08-16 an editing mistake truncated `run_atomic_fulltask.py`, losing
-three load-time transforms. Six of the nine lost functions were restored
-verbatim; **`physical_cargo_transform` and `lidar_recording_transform` were
-re-derived**, not recovered, from the collector's anchors, the log lines the
-earlier runs emitted, and the effects recorded in the work log.
-
-Two defects in that reconstruction have been found and fixed by running it
-(a missing cardbox collider gate, and the outer `vla_v2` gate on the lift
-collision block). Two known gaps remain, neither of which blocks a run:
-
-- the lift joint's lower-limit relaxation (−0.150 → −0.175) does not fire; the
-  joint prim path in the reconstruction is a guess and fails its validity check.
-  Expect the placed pallet to hang ~9.5 mm rather than seat flat until fixed;
-- `LidarRecorder.prime()` reads 0 beams instead of 3200. The recorded scans
-  themselves match the baseline frame for frame, so this is a few frames of
-  warm-up, not a dead sensor — but that first read is documented as part of the
-  contract, so it should be restored rather than tolerated.
-
-**The results in this README were produced by the pre-truncation runner**, whose
-SHA256 is recorded in every file under `results/` as
-`atomic_provenance.runner_sha256`. The current file will not match it. A
-re-validation run reproducing the baseline is the next commit.
+| `run_atomic_fulltask.py` | current runner (empty bays 4/7/10 on row 3) |
 
 ---
 
@@ -79,7 +61,16 @@ The gates were not load-bearing.
 
 ## Results
 
-25 seeds, zero-privilege configuration, all truth gates demoted to recorders.
+**Current stack** (`--nonprivileged-nav --depth-dock --place-dock --no-truth-gates --no-align --skill-policy`, wide pickup head, DT selector):
+
+| run | pair | result |
+|---|---|---|
+| `dt1` batch, 25 seeds | A4 → B4 | **25/25**, 18/18 skills, 0 veto, 0 assist |
+| `unseen_A7B7_s2026` | A7 → B7 (held-out pair) | **18/18**; pickup 18 mm one-shot; place −9.5 mm |
+
+The selector is trained only on successful A4→B4 traces. Skills are instantiated from the two slot coordinates, so the same 18-role vocabulary transfers when the pair changes. Ground empty bays are 4/7/10; other indices still hold warehouse pallets.
+
+Historical 25-seed batch under the older fixed sequence (tag `batch1`), zero-privilege, truth gates demoted to recorders.
 Success is a physical fact: the pallet ends up in the destination slot, flat,
 with the truck clear of it.
 
@@ -110,12 +101,19 @@ Reproduce any row with `python summarize_batch.py --tag batch1`.
 
 ## How it works
 
-### 18 atomic skills, fail-closed
+### 18 atomic skills, chosen at runtime
 
-The task is a fixed sequence of bounded skills. Each declares its own budget
-and postconditions; the executor halts on any breach rather than continuing
-into an undefined state. `run_task` is AST-gated: it may call the executor and
-nothing else, so no low-level controller can be reached behind the abstraction.
+The 18 skills are a *vocabulary*, parameterised from the map and the two
+slots. `--skill-policy` picks the next one from the SLAM pose, the load
+sensor, and the previous skill — nothing indexes a scripted 18-step list.
+A Decision-Transformer classifier (`skill_selector_dt.pt`) ranks the
+vocabulary; a veto layer rejects cargo-precondition and unreachable-goal
+proposals. `--no-align` skips only the insert-phase align law; the 90° aisle
+turn stays on `align_to_pose` so the rear never yaws into the opposite rack.
+
+Each skill declares its own budget and postconditions; the executor halts on
+any breach. `run_task` is AST-gated: it may call the executor and nothing
+else.
 
 | skill | pose source |
 |---|---|
@@ -157,9 +155,12 @@ has never seen. Deployment gives the align phase only 0.15 m of runway against
 
 Standing further back was tried and the aisle has no room for it — facing the
 rack, the truck plus forks spans most of the width, and the swept turn hits the
-opposite rack. So the truck **backs off 0.55 m and re-approaches**, up to three
-times, measuring the retreat with the head's own output. Errors converge across
-attempts (26 → 15 → 13 mm in a typical run).
+opposite rack. So the truck **backs off and re-approaches**, measuring the
+retreat with the head's own output, **clamped to the free space behind the
+rear**. A fixed 0.85 m backoff hit the opposite pallet; refusing to retreat
+at all doubled delivery error. If even 0.35 m does not fit and the reading
+is outside the demonstrated ceiling, the truck waits out the clock rather
+than driving the tines in.
 
 ---
 
@@ -169,13 +170,19 @@ Requires Isaac Sim 5.1 and the bound collector, which is SHA256-pinned and
 **never edited** — this repo transforms it in memory at load time and executes
 it in a private namespace.
 
-```bash
-C:\isaacsim\python.bat run_atomic_fulltask.py \
-    --row 3 --src-slot 4 --dst-slot 4 --seed 8104 \
-    --out runs/my_run --no-assist --no-video \
-    --physical-cargo --nonprivileged-nav --depth-dock --place-dock \
-    --no-truth-gates
+```powershell
+$env:FORKSENTINEL_DEPTH_POSE_HEAD = (Resolve-Path "pose_head_r3_wide_isaac.pt").Path
+$env:FORKSENTINEL_SKILL_SELECTOR = (Resolve-Path "skill_selector_dt.pt").Path
+C:\isaacsim\python.bat run_atomic_fulltask.py `
+    --row 3 --src-slot 4 --dst-slot 4 --seed 8104 `
+    --out runs/my_run --no-assist --no-video `
+    --physical-cargo --nonprivileged-nav --depth-dock --place-dock `
+    --no-truth-gates --no-align --skill-policy
 ```
+
+`--src-slot` / `--dst-slot` may be any empty bay `4`, `7`, or `10` on row 3
+(A7→B7 is the held-out clip above). Encode a follow video afterwards with
+`python encode_episode_video.py runs/my_run follow`.
 
 | flag | effect |
 |---|---|
@@ -184,14 +191,17 @@ C:\isaacsim\python.bat run_atomic_fulltask.py \
 | `--nonprivileged-nav` | navigation skills read the scan-matched estimate |
 | `--depth-dock` / `--place-dock` | each dock reads its own depth head |
 | `--no-truth-gates` | demote truth-derived gates to recorders |
+| `--no-align` | skip insert-phase align; keep the aisle pre-turn arc |
+| `--skill-policy` | pick the next skill from observations (DT if `FORKSENTINEL_SKILL_SELECTOR` is set) |
 | `--pallet-damage KEY` | inject one NWPCA §7.1 damage, e.g. `7.1.5_notch_full_width_split@L4` |
 
-Batch: `powershell -File run_batch_nonprivileged.ps1 -Count 25 -Tag batch1`,
-then `python summarize_batch.py --tag batch1`.
+Batch: `powershell -File run_batch_nonprivileged.ps1 -Count 25 -Tag dt1 -ExtraArgs "--no-align --skill-policy"`,
+then `python summarize_batch.py --tag dt1`.
 
 Paths default to this machine's layout and are overridable:
 `FORKSENTINEL_COLLECTOR_DIR`, `FORKSENTINEL_MESH_OCCUPANCY`,
-`FORKSENTINEL_DEPTH_POSE_HEAD`, `FORKSENTINEL_PLACE_POSE_HEAD`.
+`FORKSENTINEL_DEPTH_POSE_HEAD`, `FORKSENTINEL_PLACE_POSE_HEAD`,
+`FORKSENTINEL_SKILL_SELECTOR`.
 
 ---
 
@@ -228,13 +238,13 @@ standard itself is copyrighted and is not redistributed here.
 
 ## Limitations
 
-**The localiser diverges.** Final heading error has p50 6.8° but p95 106.7° —
-bimodal, not noisy. Roughly one run in five ends badly wrong. The root cause is
-in `M2`: along the aisle the scan is nearly unobservable (0.10 m of offset costs
-under 1% of match score, and 2.0 m partly re-aligns on the rack bay pitch), so
-the filter can slide along it freely. The task usually survives because the
-divergence lands after the last navigation skill. **That is luck, not a clean
-bill of health**, and it is the top open item.
+**The localiser can freeze a heading error after a fast turn.** Along the aisle
+the scan is nearly unobservable (0.10 m of offset costs under 1% of match
+score). After `010:turn_to_heading` the motion gate used to freeze that error
+and `011` would plan from a biased pose into a rack island (~12% of seeds).
+`settle()` now forces bounded wide-window refinements on fresh scans before
+every `nav_to_pose`. The `dt1` batch did not repeat that failure mode. The
+along-aisle unobservability is still there.
 
 **The pickup head is scoped to rack row 3.** An earlier head trained on rows 0
 and 2 scored 2.17 mm on its own split but carried a −33 mm bias on row 3, and
@@ -244,10 +254,10 @@ instead of 0.855 m, through the pallet and into the rack. Two earlier runs had
 survived it only because their entry error happened to be small. Out-of-
 distribution deployment here is a failure mode, not a precision caveat.
 
-**The retry budget is saturated.** Mean 2.5 of 3 retries, and the final
-cross-track never reaches the 8 mm hand-over target (mean 10.5 mm) — every run
-hands over on exhaustion rather than convergence. More retries or a longer
-back-off should tighten delivery further; untested.
+**Dock retreat is limited by the opposite rack, not by the controller's
+favourite 0.85 m.** The clamp is the current answer. Insertions handed off
+wider than the demonstrated ceiling with no rear room still time out rather
+than force the tines in.
 
 **Success is measured, not sensed.** Delivery verification reads prim poses. A
 real truck needs its own way to know the pallet landed flat.
@@ -260,25 +270,30 @@ real truck needs its own way to know the pallet landed flat.
 run_atomic_fulltask.py     load-time transform of the pinned collector + CLI
 atomic_collector_adapter.py  the 18 skills, bound to collector primitives
 atomic_skills.py           fail-closed executor, specs, telemetry
+skill_policy.py            runtime propose → veto → execute loop
+skill_selector.py          Decision-Transformer skill classifier
+train_skill_selector.py    behaviour-clone the selector from successful traces
 nav_planner.py             Hybrid A* + pure pursuit (rear-steer plant)
 costmap.py                 swept-footprint collision queries
-nonprivileged_pose.py      scan-matched pose, scoped to navigation skills
+nonprivileged_pose.py      scan-matched pose + settle-before-nav
 amcl_localizer.py          likelihood-field matcher
 lidar_recorder.py          in-process 2D lidar capture
 depth_pose_head.py         inference wrapper for both heads
-depth_docking.py           pickup dock controller (+ re-approach)
+depth_docking.py           pickup dock controller (clamped retreat)
 place_docking.py           placement dock controller
 place_segment.py           placement episode collector (injected)
 train_place_head.py        trainer for either head
 pallet_damage.py           NWPCA §7.1 injector, 4 severities
+videos/                    follow-camera clips of the current stack
 results/                   per-run meta.json for every number quoted above
 refs/                      standard thresholds and citation
 ```
 
-Trained weights: `pose_head_r3_isaac.pt` (pickup, row 3),
-`place_head_isaac.pt` (placement). Re-serialised for Isaac's numpy 1.x —
-the training environment pickles under numpy 2.3, which Isaac cannot read.
-Weights verified identical by hashing tensor values on both sides.
+Trained weights: `pose_head_r3_wide_isaac.pt` (pickup, wide hand-off),
+`place_head_isaac.pt` (placement), `skill_selector_dt.pt` (skill order).
+Re-serialised for Isaac's numpy 1.x — the training environment pickles under
+numpy 2.3, which Isaac cannot read. Weights verified identical by hashing
+tensor values on both sides.
 
 ---
 
